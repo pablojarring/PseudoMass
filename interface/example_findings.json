@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.1",
+  "study_id": "ejemplo_estudio_001",
+  "patient_id": "ejemplo_paciente_001",
+  "dataset": "vindr_mammo",
+  "source": "proposed/vis001",
+  "breast_density": "c",
+  "images": [
+    {
+      "image_id": "ejemplo_img_L_CC",
+      "laterality": "L",
+      "view": "CC",
+      "findings": [
+        {
+          "finding_id": "f1",
+          "type": "mass",
+          "bbox": [1204, 988, 1392, 1170],
+          "score": 0.87,
+          "mask_path": "masks/ejemplo_img_L_CC_f1.png",
+          "birads": {
+            "shape": "irregular",
+            "margin": "spiculated",
+            "density": "high",
+            "category": "4C"
+          },
+          "features": {
+            "extractor": "mammo_clip",
+            "path": "features/ejemplo_img_L_CC_f1.npy"
+          }
+        }
+      ]
+    },
+    {
+      "image_id": "ejemplo_img_L_MLO",
+      "laterality": "L",
+      "view": "MLO",
+      "findings": [
+        {
+          "finding_id": "f2",
+          "type": "mass",
+          "bbox": [1150, 1320, 1350, 1515],
+          "score": 0.81,
+          "mask_path": null,
+          "birads": {
+            "shape": "irregular",
+            "margin": null,
+            "density": "high",
+            "category": "4B"
+          },
+          "features": null
+        }
+      ]
+    },
+    {
+      "image_id": "ejemplo_img_R_CC",
+      "laterality": "R",
+      "view": "CC",
+      "findings": []
+    },
+    {
+      "image_id": "ejemplo_img_R_MLO",
+      "laterality": "R",
+      "view": "MLO",
+      "findings": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Datos (pesados y con licencias que no permiten redistribuirlos)
+data/*/raw/*
+data/*/processed/*
+!data/**/.gitkeep
+
+# Pesos de modelos y checkpoints
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python y notebooks
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
