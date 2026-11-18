@@ -4,7 +4,7 @@
 
 **Autor:** Pablo Jarrín · **Tutor:** Noel Pérez Pérez · **USFQ, 2026**
 
-Paper IEEE de 6 páginas (`latex/main.pdf`), con la misma plantilla y las mismas reglas de Noel que el Entregable 2 v5.
+Paper IEEE de 7 páginas (`latex/main.pdf`), con la misma plantilla y las mismas reglas de Noel que el Entregable 2 v5.
 Esta vez la plantilla va completa: abstract, todas las secciones y conclusiones.
 
 ## Qué cambia frente al Entregable 2
@@ -51,3 +51,14 @@ BibTeX tomado de doi.org.
 
 - El Word de resumen de actividades para la firma de Noel no se hizo (el script de la v5 es `build_entregable_docx.py`).
 - Push a GitHub: el servidor no tiene credenciales. Los commits están en la rama local `entregable3` de `MammographyVLM`.
+
+## Cambios del 18/11 (tarde)
+
+- Redacción con la gramática de MassSeg-Framework (Zambrano et al. 2026): "the proposed framework", "as shown in Fig.", "A detailed description... is provided below",
+  "It should be noted that...", párrafo de organización del paper y conclusiones al estilo del artículo.
+- Nueva subsección **Comparison with one-stage detectors**: YOLO11-L/X y RT-DETR-X entrenados con los mismos datos. Fuentes: `exp048_ultra_digital/tabla_ultra.json`
+  y `exp041_factores_digital/tabla.csv` (sensibilidad a 1 FP/img, acierto por centro); el conjunto mixto H14 sale de `resultados_tesis.md` §3b. No se usan
+  las cifras de la reimplementación de MassSeg (exp018) porque se midieron en la prueba de CBIS (octubre).
+- **Validación cruzada entre bases** declarada como protocolo: contribución 2, *Training and test sets*, resultados y conclusiones.
+- **HD95** explicado en métricas (percentil 95, por qué no el máximo, unidades: 171 px ≈ un lado de la caja; predicción vacía = 724 px) y discutido con IC
+  (`exp064_e4_saml/val/tabla.md`). No es comparable con el HD95 de MassSeg (marco de 640 × 640).
