@@ -37,6 +37,20 @@ def _modulo(nombre: str):
     return m
 
 
+def regla_propia(P, bases=None):
+    """La linea base de `p9_figuras` usa el umbral de CBIS trasladado (regla a). El paper compara con la regla b (umbral de 1 FP/img
+    en la validacion de cada base) en los dos sistemas: se cambian el Dice guardado y el umbral del campeon a `campeon_propio`."""
+    def dice_guardado(base, rol):
+        b = np.load(P.VAL / "campeon_propio" / f"dice_por_masa_{base}_{rol}.npz", allow_pickle=True)
+        p = np.load(P.VAL / "ev10_propio" / f"dice_por_masa_{base}_{rol}.npz", allow_pickle=True)
+        return {"hallada": p["hallada"], "campeon": b["cascada_top__campeon"], "candidato": p["cascada_top__c_saml"]}
+    P.dice_guardado = dice_guardado
+    if bases is not None:
+        j = json.loads((P.VAL / "campeon_propio" / "evaluar_seg.json").read_text())
+        for base, b in bases.items():
+            b["umbral_campeon"] = j[f"umbral_{base}_{b['rol']}"]
+
+
 def figura_froc(ruta: Path) -> None:
     import matplotlib
 
@@ -229,6 +243,7 @@ def main(argv=None) -> None:
 
     device = "cuda:0"
     bases = P.cargar_bases(device)
+    regla_propia(P, bases)
     campeon_seg = bases["cbis"]["cv"].modelo
     cand_seg = S.conjunto([S.cargar_modelo(P.SAML / f"saml_s{k}" / "best.pt", device) for k in (1, 2, 3, 4)])
     items = []
@@ -258,7 +273,7 @@ def main(argv=None) -> None:
                 it[sis] = s
     figura_cualitativa(items, P, a.out / "qualitative.png")
     flujo = next(x for x in items if x["base"] == "tompei" and x["tipo"] == "hallada")
-    figura_flujo(flujo, P, a.out / "workflow.png")
+    figura_flujo(flujo, P, a.out / "workflow_simple.png")  # el flujo del paper lo dibuja e3_figuras2.py
     (a.out / "e3_figuras.json").write_text(json.dumps([{k: it[k] for k in ("base", "tipo", "id", "dice_campeon", "dice_candidato")} for it in items], indent=1))
     print("TERMINADO", flush=True)
 

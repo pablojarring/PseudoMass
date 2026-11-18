@@ -1,0 +1,38 @@
+[
+ {
+  "base": "tompei",
+  "tipo": "rescued",
+  "id": "D2-0141_L_MLO",
+  "k": 164
+ },
+ {
+  "base": "tompei",
+  "tipo": "rescued",
+  "id": "D1-1746_R_MLO",
+  "k": 155
+ },
+ {
+  "base": "tompei",
+  "tipo": "rescued",
+  "id": "D2-0426_R_MLO",
+  "k": 234
+ },
+ {
+  "base": "tompei",
+  "tipo": "median",
+  "id": "D2-0573_R_MLO",
+  "k": 274
+ },
+ {
+  "base": "cbis",
+  "tipo": "median",
+  "id": "P_00289_LEFT_CC",
+  "k": 30
+ },
+ {
+  "base": "cesm",
+  "tipo": "median",
+  "id": "P161_R_DM_MLO",
+  "k": 15
+ }
+]

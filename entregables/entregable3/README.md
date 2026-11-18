@@ -4,7 +4,7 @@
 
 **Autor:** Pablo Jarrín · **Tutor:** Noel Pérez Pérez · **USFQ, 2026**
 
-Paper IEEE de 7 páginas (`latex/main.pdf`), con la misma plantilla y las mismas reglas de Noel que el Entregable 2 v5.
+Paper IEEE de 10 páginas (`latex/main.pdf`), con la misma plantilla y las mismas reglas de Noel que el Entregable 2 v5.
 Esta vez la plantilla va completa: abstract, todas las secciones y conclusiones.
 
 ## Qué cambia frente al Entregable 2
@@ -62,3 +62,18 @@ BibTeX tomado de doi.org.
 - **Validación cruzada entre bases** declarada como protocolo: contribución 2, *Training and test sets*, resultados y conclusiones.
 - **HD95** explicado en métricas (percentil 95, por qué no el máximo, unidades: 171 px ≈ un lado de la caja; predicción vacía = 724 px) y discutido con IC
   (`exp064_e4_saml/val/tabla.md`). No es comparable con el HD95 de MassSeg (marco de 640 × 640).
+
+## Cambios del 18/11 (noche): por fases, figuras de casos base y huella computacional
+
+- **Método dividido en fases**: Fase 1 detección (EfficientNet-B5 con pesos de Mammo-CLIP, FPN, RPN, cabeza RoI; Platt; WBF; umbral a 1 FP/img,
+  con la regla, el porqué y los umbrales de cada base) y Fase 2 segmentación (2a pseudo-etiquetado con SAM ViT-L, paso a paso; 2b U-Net).
+- **Dice condicionado a la detección** (Tabla III): Dice sobre las masas halladas por cada sistema, más la diferencia pareada en las masas que hallan
+  los dos. Se usa la detección de mayor puntuación que acierta, la misma del Dice de extremo a extremo. Fuente: `exp064_e4_saml/dice_condicionado.json`
+  (`scripts/e3_dice_condicionado.py`). **Ojo:** la fila "Dice, masses found" de la versión anterior (0,758 → 0,812 en TOMPEI) usaba la mejor detección
+  (cota optimista que mira la anotación). Ya no se usa; la cifra correcta es 0,721 → 0,791.
+- **Figuras nuevas** (`scripts/e3_figuras2.py`): `crossdataset.png` (protocolo y Dice por base), `workflow.png` (flujo por fases), `baselines.png`
+  (los 74 detectores y la comparación pareada de la segmentación), `differences.png` (casos donde difieren, con regla fija).
+- **Corrección en las figuras cualitativas**: el guion P9 dibujaba la línea base con el umbral de CBIS trasladado (regla a). Ahora usa la regla b,
+  igual que las tablas (`regla_propia` en `scripts/e3_figuras.py`).
+- **Huella computacional** (Tabla V): `exp064_e4_saml/huella.json` (`scripts/e3_huella.py`; 30 imágenes de TOMPEI val_ext, H200 en bf16, CPU con 8 hilos).
+  GFLOPs = 2 × MAC (`torch.utils.flop_counter`). MassSeg: su Tabla 3 (2,624 M parámetros; 3,307 GFLOPs).
