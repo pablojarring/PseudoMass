@@ -1,0 +1,44 @@
+[
+ {
+  "base": "cbis",
+  "tipo": "hallada",
+  "id": "P_01556_LEFT_CC",
+  "dice_campeon": 0.876075699086715,
+  "dice_candidato": 0.8673627484001347
+ },
+ {
+  "base": "cbis",
+  "tipo": "no_hallada",
+  "id": "P_01687_RIGHT_CC",
+  "dice_campeon": 0.0,
+  "dice_candidato": 0.0
+ },
+ {
+  "base": "tompei",
+  "tipo": "hallada",
+  "id": "D2-0565_L_MLO",
+  "dice_campeon": 0.8791931005807637,
+  "dice_candidato": 0.8488055639552464
+ },
+ {
+  "base": "tompei",
+  "tipo": "no_hallada",
+  "id": "D2-0482_R_MLO",
+  "dice_campeon": 0.0,
+  "dice_candidato": 0.0
+ },
+ {
+  "base": "cesm",
+  "tipo": "hallada",
+  "id": "P295_L_DM_MLO",
+  "dice_campeon": 0.7686994591263137,
+  "dice_candidato": 0.8044448471942185
+ },
+ {
+  "base": "cesm",
+  "tipo": "no_hallada",
+  "id": "P143_L_DM_CC",
+  "dice_campeon": 0.0,
+  "dice_candidato": 0.0
+ }
+]
