@@ -9,8 +9,9 @@
 
 | Archivo | Qué es |
 |---|---|
-| `latex/main.tex`, `latex/biblio.bib`, `latex/main.pdf` | **Documento 2**: artículo IEEE, 12 páginas, 7 figuras, 5 tablas |
+| `latex/main.tex`, `latex/biblio.bib`, `latex/main.pdf` | **Documento 2**: artículo IEEE, 15 páginas, 7 figuras, 5 tablas y 77 referencias |
 | `Entregable3_Resumen_Actividades_Pablo_Jarrin.docx` | **Documento 1**, listo para la firma de Noel (sin firmar), fecha 21/11/2026 |
+| `fuentes.md` | **Todas las fuentes**: las 77 citadas, con DOI, editorial y si están fuera de la lista; las documentadas que no se citan, con el motivo |
 | `scripts/build_entregable_docx.py` | Genera el Word desde `plantilla_entregables.docx` (necesita `python-docx`) |
 | `scripts/compilar_latex_docker.sh` | Compila el LaTeX en Docker: `sh "Entregable3/version 2/scripts/compilar_latex_docker.sh"` |
 | `latex/images/` | `crossdataset.png` (Fig. 1), `overview.png` (Fig. 2, formato de Noel), `workflow.png` (Fig. 3), `froc.png` (Fig. 4), `baselines.png` (Fig. 5), `differences.png` (Fig. 6), `qualitative.png` (Fig. 7) |
@@ -67,7 +68,12 @@ En Overleaf hay que subir `main.tex`, `biblio.bib`, `IEEEtran.cls` e `images/`.
    - Por qué no contornos digitales reales: son las bases de validación. Habría que dejar una base fuera cada vez.
 8. **Título** aclarado: "…Using Digital Bounding Boxes and SAM Pseudo-Masks". El detector se entrena con cajas de película y digitales, y el segmentador con contornos de película y pseudo-máscaras digitales.
 9. **Tabla I** con sensibilidad a IoU ≥ 0,5: TOMPEI 0,547 → 0,744. En INbreast baja de 0,969 a 0,906, son dos masas, y se dice.
-10. **Fuentes revalidadas el 21/11**: los 21 trabajos citados resuelven en Crossref o DataCite con su título y año. ACR y OMS no tienen DOI y son las mismas del E1 firmado.
+10. **Fuentes revalidadas el 21/11** (primera pasada, sobre 21 fuentes): los 21 trabajos citados resuelven en Crossref o DataCite con su título y año. ACR y OMS no tienen DOI y son las mismas del E1 firmado.
+11. **Más fuentes (21/11, a pedido de Pablo)**: de 21 a **77 referencias citadas**. Todas salen de la documentación de la tesis (`novedad.md`, `comparacion_literatura.md`, `estado_del_arte_experimentos.md`) y se revalidaron en Crossref, DataCite o PMLR.
+    - Trabajos relacionados queda en cuatro párrafos: detección y conjuntos; generalización entre bases; cascadas y segmentación; supervisión con cajas y SAM.
+    - Se citan donde corresponde EfficientNet, FPN, RoI Align, Platt, YOLO, RT-DETR, ResNet, EMA, búsqueda genética, AdaBN, MedSAM, nnU-Net, UNet++, FROC, COCO, Dice, Hausdorff, bootstrap por paciente y las normas ISO.
+    - 12 son de editoriales fuera de la lista y llevan la marca para Noel.
+    - El detalle está en `fuentes.md`.
 
 ## Procedencia de las cifras
 

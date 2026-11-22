@@ -90,8 +90,10 @@ ACTIVIDADES = [
     "quedan. Se midieron los parámetros, las operaciones, el tiempo por mamografía en GPU y CPU "
     "y la memoria del sistema.",
 
-    "Reproducibilidad y validación de fuentes: se documentó paso a paso cómo reproducir el "
-    "sistema y se verificaron contra Crossref y DataCite todas las referencias citadas.",
+    "Revisión bibliográfica, reproducibilidad y validación de fuentes: se amplió la revisión "
+    "a 77 fuentes citadas sobre detección, segmentación, generalización entre bases, "
+    "supervisión con cajas y modelos fundacionales; todas se verificaron contra Crossref, "
+    "DataCite o la editorial, y se documentó paso a paso cómo reproducir el sistema.",
 
     "Redacción del documento: se actualizó el artículo con el método por fases, una figura "
     "general con el formato de referencia indicado por el tutor, la justificación empírica de "
