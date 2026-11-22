@@ -51,7 +51,7 @@ def regla_propia(P, bases=None):
             b["umbral_campeon"] = j[f"umbral_{base}_{b['rol']}"]
 
 
-def figura_froc(ruta: Path) -> None:
+def figura_froc(ruta: Path, rol: str = "val") -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -59,8 +59,9 @@ def figura_froc(ruta: Path) -> None:
 
     T = _modulo("tablas_tesis")
     malla = np.round(np.arange(0, 4.0001, 0.01), 2)
-    paneles = [(E4 / "val", "cbis_val", "cbis"), (E4 / "val", "tompei_val_ext", "tompei"), (E4 / "val", "cesm_val_ext", "cesm"),
-               (E4 / "inbreast" / "val", "cesm_val_ext", "inbreast")]  # en las salidas de INbreast la clave cesm_val_ext es INbreast
+    ext = "val_ext" if rol == "val" else "test_ext"
+    paneles = [(E4 / rol, f"cbis_{rol}", "cbis"), (E4 / rol, f"tompei_{ext}", "tompei"), (E4 / rol, f"cesm_{ext}", "cesm"),
+               (E4 / "inbreast" / rol, f"cesm_{ext}", "inbreast")]  # en las salidas de INbreast la clave cesm_* es INbreast
     fig, axs = plt.subplots(1, 4, figsize=(14, 3.6), sharey=True)
     for ax, (carpeta, clave, base) in zip(axs, paneles):
         b = json.loads((carpeta / "tabla.json").read_text())["bases"][clave]

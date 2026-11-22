@@ -16,8 +16,11 @@ from pathlib import Path
 import numpy as np
 
 E4 = Path("/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp064_e4_saml")
-BASES = {"CBIS-DDSM": (E4 / "val", "cbis_val"), "TOMPEI-CMMD": (E4 / "val", "tompei_val_ext"),
-         "CDD-CESM": (E4 / "val", "cesm_val_ext"), "INbreast": (E4 / "inbreast" / "val", "cesm_val_ext")}
+def bases(rol: str = "val") -> dict:
+    """Carpeta y clave de cada base; con `test`, las salidas de la prueba unica (enmienda 4 del protocolo, seccion 9.7)."""
+    ext = "val_ext" if rol == "val" else "test_ext"
+    return {"CBIS-DDSM": (E4 / rol, f"cbis_{rol}"), "TOMPEI-CMMD": (E4 / rol, f"tompei_{ext}"),
+            "CDD-CESM": (E4 / rol, f"cesm_{ext}"), "INbreast": (E4 / "inbreast" / rol, f"cesm_{ext}")}
 REPLICAS = 5000
 
 
@@ -44,8 +47,13 @@ def bloque(db, dp, h, g, hdb=None, hdp=None):
 
 
 def main():
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rol", choices=["val", "test"], default="val")
+    rol = ap.parse_args().rol
     res = {}
-    for nombre, (carpeta, clave) in BASES.items():
+    for nombre, (carpeta, clave) in bases(rol).items():
         b = np.load(carpeta / "campeon_propio" / f"dice_por_masa_{clave}.npz")
         p = np.load(carpeta / "ev10_propio" / f"dice_por_masa_{clave}.npz")
         g = np.asarray(p["grupos_cascada"]).astype(str)
@@ -66,7 +74,7 @@ def main():
               f"Fase 2 mismas cajas (n={f['n']}) {f['base']:.3f}->{f['prop']:.3f} {f['dif']:+.3f} {np.round(f['ic_dif'],3)} "
               f"HD95 {f['hd95_base']:.1f}->{f['hd95_prop']:.1f} {f['dif_hd95']:+.1f} {np.round(f['ic_dif_hd95'],1)} | "
               f"sistema ambos (n={s['n']}) {s['dif']:+.3f} HD95 {s['dif_hd95']:+.1f}", flush=True)
-    (E4 / "dice_condicionado.json").write_text(json.dumps(res, indent=1))
+    (E4 / ("dice_condicionado.json" if rol == "val" else "dice_condicionado_test.json")).write_text(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":

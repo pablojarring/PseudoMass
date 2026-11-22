@@ -22,22 +22,17 @@
 \renewcommand{\floatpagefraction}{0.75}
 
 % ============================================================================
-% ENTREGABLE 3 - version 2 (21/11/2026)
+% ENTREGABLE 3 - version 3, DOCUMENTO FINAL (22/11/2026)
 %
-% Cambios frente a la version 1 (ver README.md de esta version):
-%  - Fig. 2 nueva con el formato de referencia que dio Noel (1 Input, 2 Proposed
-%    Method con 2.1 Detection y 2.2 Segmentation, 3 Output; fila de desarrollo y
-%    fila de validacion externa). La deteccion y la segmentacion se evaluan como
-%    entes separados: la Fase 2 se mide con las MISMAS cajas para los dos
-%    segmentadores (cajas de la Fase 1 propuesta y caja anotada).
-%  - Comparacion de 10 frente a 4 detectores (Tabla IV) y por que 4.
-%  - Seccion "Design rationale": razon empirica e intuitiva de cada pieza.
-%  - "Data integrity": auditoria de fuga (exp064_e4_saml/auditoria_fuga.json).
-%  - "Limitations": lo que preguntaria un revisor.
-%  - Correccion: TOMPEI-CMMD val SI guio el diseno de la Fase 2; se declara.
-%
-% TODAS LAS CIFRAS SON DE VALIDACION. La prueba unica sigue cerrada.
-% Cifras de INbreast: [INbreast: permiso en tramite].
+% Igual que la version 2 (figura con el formato de Noel, fases evaluadas por
+% separado, 10 vs 4 detectores, justificacion del diseno, auditoria de fuga,
+% 77 fuentes), mas los RESULTADOS DE PRUEBA: la prueba unica se abrio el
+% 21-22/11/2026 con la enmienda 4 del protocolo registrada antes
+% (TESIS/AUTONOMO/repo/docs/protocolo_prueba.md seccion 9, commit c318f10).
+% Las tablas I-V y las Fig. 1 (abajo), 4 y 5c-d son de PRUEBA; la seccion de
+% justificacion y la Fig. 5a-b, 6 y 7 son de validacion y lo dicen.
+% INbreast: uso en investigacion para la tesis (decision de Pablo del 21/11);
+% el permiso se tramitara si se publica como articulo.
 % Procedencia de cada cifra: README.md de esta version.
 % ============================================================================
 
@@ -61,7 +56,7 @@ nperez@usfq.edu.ec}
 \maketitle
 
 \begin{abstract}
-Most public mammograms with expert mass contours are digitised films, whereas hospitals acquire full-field digital images, and detection and segmentation models trained on film lose accuracy on digital mammograms. This work introduces a fully automatic two-phase framework that adapts such a cascade to digital mammography using only bounding boxes from a digital database. In Phase 1, four Faster R-CNN detectors with a mammography-pretrained EfficientNet-B5 backbone are trained on film and digital boxes, calibrated, fused, and thresholded at one false positive per image. In Phase 2, a U-Net is trained on film contours together with digital pseudo-masks that the Segment Anything Model draws inside the digital boxes. Each phase was evaluated as an independent entity, and the whole system was evaluated end to end, under a cross-dataset validation protocol on three digital databases never used for training: TOMPEI-CMMD, CDD-CESM, and INbreast. On TOMPEI-CMMD, Phase 1 raised the sensitivity at one false positive per image from 0.794 to 0.887, Phase 2 raised the Dice score conditioned on detection by 0.030 when both segmenters received the same boxes, and the end-to-end Dice score, which counts missed masses as zero, increased from 0.593 to 0.707. The end-to-end Dice score also increased by 0.067 on CDD-CESM and by 0.034 on INbreast, without loss on film. Four detectors performed as well as ten at less than half of the detection time, and Faster R-CNN outperformed YOLOv11 and RT-DETR detectors trained with the same data. These results show that digital bounding boxes are enough to carry most of a film-trained cascade to digital mammography, although they are validation results that must still be confirmed on the held-out test sets.
+Most public mammograms with expert mass contours are digitised films, whereas hospitals acquire full-field digital images, and detection and segmentation models trained on film lose accuracy on digital mammograms. This work introduces a fully automatic two-phase framework that adapts such a cascade to digital mammography using only bounding boxes from a digital database. In Phase 1, four Faster R-CNN detectors with a mammography-pretrained EfficientNet-B5 backbone are trained on film and digital boxes, calibrated, fused, and thresholded at one false positive per image. In Phase 2, a U-Net is trained on film contours together with digital pseudo-masks that the Segment Anything Model draws inside the digital boxes. Each phase was evaluated as an independent entity, and the whole system end to end, under a cross-dataset protocol whose held-out test sets were opened only once, after the analysis had been registered: CBIS-DDSM on film, and TOMPEI-CMMD, CDD-CESM, and INbreast, three digital databases never used for training. On the 745 test masses of TOMPEI-CMMD, Phase 1 raised the sensitivity at one false positive per image from 0.817 to 0.905, Phase 2 raised the Dice score conditioned on detection by 0.030 when both segmenters received the same boxes, and the end-to-end Dice score, which counts missed masses as zero, increased from 0.594 to 0.707, while the 95th percentile Hausdorff distance (HD95) of the contours decreased from 98.7 to 74.7 pixels on the masses found by both systems. The end-to-end Dice score also increased by 0.056 on CDD-CESM and on INbreast, with all intervals above zero and within the ranges registered in advance, whereas on film the difference was $-$0.009 [$-$0.027, +0.009], so non-inferiority within a margin of 0.02 could not be demonstrated. Four detectors performed as well as ten at less than half of the detection time. These results show that digital bounding boxes are enough to carry most of a film-trained cascade to digital mammography.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -102,8 +97,8 @@ Training a segmenter from boxes is an active topic. In natural images, BoxInst l
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{images/crossdataset.png}
-\caption{Cross-dataset validation protocol. Top: the framework is trained once on CBIS-DDSM (digitised film, boxes and expert contours, green) and VinDr-Mammo (full-field digital, boxes only, yellow), and then validated, frozen, on three digital databases from other countries and hospitals that are never used for training. Each thumbnail is the first validation (or training) image with a single mass. Bottom: end-to-end Dice score (missed mass $=0$) of the film-only baseline and of the proposed framework on each database, with 95\% patient-level bootstrap intervals.}
+\includegraphics[width=\textwidth]{images/crossdataset_test.png}
+\caption{Cross-dataset validation protocol. Top: the framework is trained once on CBIS-DDSM (digitised film, boxes and expert contours, green) and VinDr-Mammo (full-field digital, boxes only, yellow), and then validated, frozen, on three digital databases from other countries and hospitals that are never used for training. Each thumbnail is the first validation (or training) image with a single mass. Bottom: end-to-end Dice score (missed mass $=0$) of the film-only baseline and of the proposed framework on the test set of each database, with 95\% patient-level bootstrap intervals.}
 \label{fig:cross}
 \end{figure*}
 
@@ -117,7 +112,7 @@ TOMPEI-CMMD adds mass contours \cite{Kashiwada2025} to the Chinese Mammography D
 
 CDD-CESM is a contrast-enhanced spectral mammography collection from Egypt, acquired on GE and Hologic units \cite{Khaled2022}. We use only its low-energy images, which are comparable to standard digital mammograms, and only masses annotated without ambiguity. The same 30/70 patient split gives 42 masses in 121 validation images from 59 patients.
 
-% [INbreast: permiso en tramite]
+% INbreast: uso en investigacion (ver cabecera)
 INbreast holds 410 full-field digital images from 115 cases, acquired in Portugal on a Siemens unit, with contours drawn by specialists \cite{Moreira2012}. It is the database most often used to compare mass segmentation methods. After the same 30/70 patient split, validation has 32 masses in 122 images from 15 patients with a mass. It was evaluated only after the framework had been frozen, so it did not take part in any design decision.
 
 \subsection{Baseline methods}
@@ -195,12 +190,12 @@ Each component was kept because a controlled experiment on validation data suppo
 Intensities are normalised image by image as described above, and VinDr-Mammo is resized to a long side of 1,280 pixels before training. Detectors are trained with horizontal flips and, in three of the four, with Cutout. The segmenter sees its window at a random scale between 0.72 and 1.39, so that the mass is not always of the same size or centred.
 
 \subsubsection{Training and test sets}
-The evaluation follows a cross-dataset validation protocol (Fig.~\ref{fig:cross}). Training uses only CBIS-DDSM training and VinDr-Mammo training, and the frozen framework is then validated on CBIS-DDSM validation (same database, film) and on TOMPEI-CMMD, CDD-CESM, and INbreast (different databases, countries, and hospitals). This protocol measures how the framework generalises to digital mammograms from sources it has never seen, which a split within a single database cannot reveal. All splits are made by patient, so no view of a mass falls on two sides. Every training choice (epoch, detectors, calibration) is made on CBIS-DDSM validation, and the detection threshold is fixed on the validation part of each database as described above. The test parts of the four evaluation databases are held out and will be evaluated only once, with the framework frozen.
+The evaluation follows a cross-dataset validation protocol (Fig.~\ref{fig:cross}). Training uses only CBIS-DDSM training and VinDr-Mammo training, and the frozen framework is then validated on CBIS-DDSM validation (same database, film) and on TOMPEI-CMMD, CDD-CESM, and INbreast (different databases, countries, and hospitals). This protocol measures how the framework generalises to digital mammograms from sources it has never seen, which a split within a single database cannot reveal. All splits are made by patient, so no view of a mass falls on two sides. Every training choice (epoch, detectors, calibration) is made on CBIS-DDSM validation, and the detection threshold is fixed on the validation part of each database as described above. The test parts of the four evaluation databases were held out during the whole development and evaluated only once, on 21 and 22 November 2026, with the framework frozen. Before opening them, the system, the thresholds, the primary analysis (the paired difference in end-to-end Dice, with each system's threshold fixed on the validation part of each database), a non-inferiority margin of 0.02 on film, and the expected range of each result were registered in a versioned protocol, and the hash of every model file and validation threshold was checked against a frozen record. The first run stopped before computing any metric because a library needed by the baseline detectors was missing from the software environment; it was resumed without any other change.
 
 The four detectors were chosen among six candidates by a rule defined before measuring the cascade, the highest mean sensitivity on the CBIS-DDSM validation FROC. The six candidates were the detectors trained after the effect of the digital boxes had been observed, and none of them was ever run on a test set. This choice also removed a risk of the earlier ten-detector ensemble, three of whose members had been evaluated on the CBIS-DDSM test set during an earlier stage of the project.
 
 \subsubsection{Data integrity}
-We audited the data flow for leakage with scripts that read the indices of every database and the training records of every model. The audit confirmed that (i) the CBIS-DDSM training, validation, and test sets share no patient (587, 104, and 201 patients); (ii) the validation and test parts of TOMPEI-CMMD, CDD-CESM, and INbreast share no patient; (iii) every VinDr-Mammo image used for training comes from its official training set; (iv) the training records of the four detectors and of the four U-Nets contain no test evaluation, and the U-Net training set contains exactly the 1,116 CBIS-DDSM training contours and the 945 pseudo-masks; and (v) no validation image is a near-duplicate of a training image, measured by the correlation of the fine detail of $64 \times 64$ thumbnails, whose maximum against the training images was 0.76 for TOMPEI-CMMD, 0.64 for CDD-CESM, 0.82 for INbreast, and 0.94 for CBIS-DDSM, the last one between two different breasts with similar film borders, checked visually. Three sources of optimism remain and are declared: the calibration and the four detectors were chosen on CBIS-DDSM validation, which is also reported; the threshold of each database is fixed with its own validation labels; and the TOMPEI-CMMD validation set guided the design of Phase 2. CDD-CESM was also used in design comparisons, although less often (63 of the 235 comparisons made after the digital databases were added, against 168 on TOMPEI-CMMD), and INbreast was evaluated only after the framework was frozen. For the ten-detector version, a nested cross-validation of the threshold inside each validation set changed the end-to-end Dice by at most 0.002 and did not change the sign of any difference.
+We audited the data flow for leakage with scripts that read the indices of every database and the training records of every model. The audit confirmed that (i) the CBIS-DDSM training, validation, and test sets share no patient (587, 104, and 201 patients); (ii) the validation and test parts of TOMPEI-CMMD, CDD-CESM, and INbreast share no patient; (iii) every VinDr-Mammo image used for training comes from its official training set; (iv) the training records of the four detectors and of the four U-Nets contain no test evaluation, and the U-Net training set contains exactly the 1,116 CBIS-DDSM training contours and the 945 pseudo-masks; and (v) no validation or test image is a near-duplicate of a training image, measured by the correlation of the fine detail of $64 \times 64$ thumbnails. The maximum correlation against the training images was 0.76 and 0.77 for the validation and test images of TOMPEI-CMMD, 0.64 and 0.68 for CDD-CESM, 0.82 and 0.81 for INbreast, and 0.94 and 0.97 for CBIS-DDSM; the two highest CBIS-DDSM pairs were checked visually and are different breasts with similar film borders. Three sources of optimism remain and are declared: the calibration and the four detectors were chosen on CBIS-DDSM validation, which is also reported; the threshold of each database is fixed with its own validation labels; and the TOMPEI-CMMD validation set guided the design of Phase 2. CDD-CESM was also used in design comparisons, although less often (63 of the 235 comparisons made after the digital databases were added, against 168 on TOMPEI-CMMD), and INbreast was evaluated only after the framework was frozen. For the ten-detector version, a nested cross-validation of the threshold inside each validation set changed the end-to-end Dice by at most 0.002 and did not change the sign of any difference.
 
 \subsubsection{Model configuration}
 Each detector is trained for 24 epochs with SGD (momentum 0.9, learning rate 0.01 or 0.005), batches of two images with gradient accumulation of two, 200 warm-up steps, and an exponential moving average of the weights (decay 0.998) \cite{Polyak1992}; the epoch with the best validation sensitivity is kept. This recipe comes from an earlier genetic search with elitism over the training settings of the detector, in the spirit of regularised evolution \cite{Real2019}. The segmenter is trained for 60 epochs with AdamW (learning rate $3 \times 10^{-4}$, one-cycle schedule) on binary cross-entropy plus Dice loss, and the epoch with the best validation Dice is kept.
@@ -222,147 +217,169 @@ The code is written in Python 3.12 with PyTorch 2.6 and runs on NVIDIA H200 GPUs
 \section{Results and Discussion}
 \label{sec:results}
 
-As described in the experimental setup section, the proposed framework was trained on CBIS-DDSM and VinDr-Mammo and validated on four databases. This section presents a proof of concept on the validation sets; the test sets remain held out. Under the cross-dataset validation protocol, CBIS-DDSM measures performance on the training domain, whereas TOMPEI-CMMD, CDD-CESM, and INbreast measure generalisation to unseen digital databases. The results are presented phase by phase and then for the whole system.
+The test sets were evaluated once, on 21 and 22 November 2026, after the system, the thresholds, the primary analysis, the non-inferiority margin, and the expected results had been registered. Unless stated otherwise, every figure in this section comes from those test sets: 378 masses of CBIS-DDSM (film, training domain), 745 of TOMPEI-CMMD, 176 of CDD-CESM, and 83 of INbreast (digital databases never used for training). Validation results are used only to explain design decisions and to check whether the test confirmed them. The results are presented phase by phase and then for the whole system.
 
-% Fuente: exp064_e4_saml/val/tabla.md e inbreast/val/tabla.md (regla "propio").
-% INbreast: [INbreast: permiso en tramite].
+% Fuente: exp064_e4_saml/test/tabla.md e inbreast/test/tabla.md (regla "propio"; abiertos el 21-22/11/2026).
+% INbreast: uso en investigacion (decision de Pablo del 21/11; el permiso se tramitara si se publica).
 \begin{table*}[!t]
 \centering
-\caption{Phase 1, detection evaluated alone on the validation sets, baseline $\rightarrow$ proposed. A mass is found at IoU $\geq 0.1$ unless stated. 95\% patient-level intervals of the proposed framework in brackets.}
+\caption{Phase 1, detection evaluated alone on the test sets, baseline $\rightarrow$ proposed. A mass is found at IoU $\geq 0.1$ unless stated. 95\% patient-level intervals of the proposed framework in brackets.}
 \label{tab:det}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \hline
 Metric & CBIS-DDSM (film) & TOMPEI-CMMD & CDD-CESM & INbreast \\
- & 202 masses & 320 masses & 42 masses & 32 masses \\ \hline
-Sensitivity at 0.75 FP/img & 0.851 $\rightarrow$ 0.866 [0.804, 0.909] & 0.741 $\rightarrow$ \textbf{0.863} [0.822, 0.903] & 0.810 $\rightarrow$ 0.857 [0.727, 0.970] & 0.969 $\rightarrow$ 0.969 [0.909, 1.000] \\
-Sensitivity at 1 FP/img & 0.871 $\rightarrow$ 0.876 [0.823, 0.926] & 0.794 $\rightarrow$ \textbf{0.887} [0.847, 0.922] & 0.833 $\rightarrow$ 0.881 [0.765, 1.000] & 0.969 $\rightarrow$ 0.969 [0.912, 1.000] \\
-Sensitivity at 1 FP/img, IoU $\geq 0.5$ & 0.757 $\rightarrow$ 0.802 [0.731, 0.860] & 0.547 $\rightarrow$ \textbf{0.744} [0.691, 0.795] & 0.524 $\rightarrow$ 0.667 [0.488, 0.844] & 0.969 $\rightarrow$ 0.906 [0.762, 1.000] \\
-FROC area, 0--1 FP/img & 0.763 $\rightarrow$ 0.769 [0.698, 0.832] & 0.610 $\rightarrow$ \textbf{0.772} [0.730, 0.813] & 0.680 $\rightarrow$ 0.764 [0.627, 0.904] & 0.905 $\rightarrow$ 0.945 [0.860, 1.000] \\
-mAP50 & 0.651 $\rightarrow$ 0.672 & 0.358 $\rightarrow$ 0.540 & 0.281 $\rightarrow$ 0.353 & 0.843 $\rightarrow$ 0.820 \\
-mAP50-95 & 0.265 $\rightarrow$ 0.263 & 0.143 $\rightarrow$ 0.241 & 0.125 $\rightarrow$ 0.156 & 0.426 $\rightarrow$ 0.480 \\
+ & 378 masses & 745 masses & 176 masses & 83 masses \\ \hline
+Sensitivity at 0.75 FP/img & 0.831 $\rightarrow$ 0.823 [0.779, 0.864] & 0.756 $\rightarrow$ \textbf{0.874} [0.849, 0.900] & 0.670 $\rightarrow$ 0.750 [0.676, 0.823] & 0.988 $\rightarrow$ 1.000 [1.000, 1.000] \\
+Sensitivity at 1 FP/img & 0.862 $\rightarrow$ 0.852 [0.814, 0.888] & 0.817 $\rightarrow$ \textbf{0.905} [0.883, 0.927] & 0.705 $\rightarrow$ 0.767 [0.693, 0.848] & 0.988 $\rightarrow$ 1.000 [1.000, 1.000] \\
+Sensitivity at 1 FP/img, IoU $\geq 0.5$ & 0.775 $\rightarrow$ 0.759 [0.711, 0.809] & 0.572 $\rightarrow$ \textbf{0.760} [0.728, 0.791] & 0.574 $\rightarrow$ 0.676 [0.594, 0.766] & 0.904 $\rightarrow$ 0.940 [0.882, 1.000] \\
+FROC area, 0--1 FP/img & 0.736 $\rightarrow$ 0.726 [0.684, 0.769] & 0.599 $\rightarrow$ \textbf{0.770} [0.744, 0.795] & 0.587 $\rightarrow$ 0.649 [0.576, 0.733] & 0.902 $\rightarrow$ 0.939 [0.907, 0.968] \\
+mAP50 & 0.677 $\rightarrow$ 0.661 & 0.316 $\rightarrow$ 0.537 & 0.385 $\rightarrow$ 0.481 & 0.733 $\rightarrow$ 0.809 \\
+mAP50-95 & 0.308 $\rightarrow$ 0.300 & 0.144 $\rightarrow$ 0.241 & 0.164 $\rightarrow$ 0.226 & 0.379 $\rightarrow$ 0.456 \\
 \hline
 \end{tabular}
 \end{table*}
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{images/froc.png}
-\caption{Phase 1, FROC curves on the validation sets, baseline (film only) against the proposed framework. A mass counts as found when a box overlaps it with IoU $\geq 0.1$. The dotted line marks the operating point of 1 FP/img, and the shaded band is the range over which the FROC area is computed.}
+\includegraphics[width=\textwidth]{images/froc_test.png}
+\caption{Phase 1, FROC curves on the test sets, baseline (film only) against the proposed framework. A mass counts as found when a box overlaps it with IoU $\geq 0.1$. The dotted line marks the operating point of 1 FP/img, and the shaded band is the range over which the FROC area is computed.}
 \label{fig:froc}
 \end{figure*}
 
 \subsection{Phase 1: detection}
-In the CBIS-DDSM film database (see Table~\ref{tab:det}), both systems achieved equivalent detection, with a sensitivity of 0.871 for the baseline and 0.876 for the proposed framework at 1 FP/img. In contrast, on the unseen digital databases, the improvement was substantial. In TOMPEI-CMMD, the proposed framework detected 88.7\% of the masses at 1 FP/img, compared with 79.4\% for the baseline, the FROC area increased from 0.610 to 0.772, and mAP50 from 0.358 to 0.540. With the stricter IoU of 0.5, the sensitivity increased from 0.547 to 0.744, which shows that the proposed boxes are not only more frequent but also better placed. In CDD-CESM, the sensitivity at 1 FP/img increased from 0.833 to 0.881 and the FROC area from 0.680 to 0.764, although with 42 masses the intervals are wide. In INbreast, both systems detected 31 of the 32 masses at the operating point, and the FROC area increased from 0.905 to 0.945; with IoU $\geq 0.5$, however, the proposed framework placed two boxes less precisely than the baseline (0.906 against 0.969), a difference of two masses that is within the intervals. As shown in Fig.~\ref{fig:froc}, the gain on the digital databases is maintained across the whole operating range and is largest at low false-positive rates, where the baseline loses most of its sensitivity.
+On the film test set (see Table~\ref{tab:det}), the proposed detection phase was slightly below the baseline, with a sensitivity of 0.852 against 0.862 at 1 FP/img and a FROC area of 0.726 against 0.736; the intervals overlap widely. On the unseen digital databases, the improvement was substantial. In TOMPEI-CMMD, the proposed framework detected 90.5\% of the 745 masses at 1 FP/img, compared with 81.7\% for the baseline [0.787, 0.845], and the FROC area increased from 0.599 [0.566, 0.630] to 0.770; the intervals of the two systems do not overlap. With the stricter IoU of 0.5, the sensitivity increased from 0.572 to 0.760, which shows that the proposed boxes are not only more frequent but also better placed. In CDD-CESM, the sensitivity at 1 FP/img increased from 0.705 to 0.767 and mAP50 from 0.385 to 0.481, and in INbreast the proposed framework found all 83 masses at the operating point, against 82 for the baseline, with the FROC area increasing from 0.902 to 0.939. As shown in Fig.~\ref{fig:froc}, the gain on the digital databases holds across the whole operating range and is largest at low false-positive rates, while the two curves overlap on film.
+
+These results are consistent with the reason that motivated Phase 1. A detector trained only on film learns what a mass looks like against the texture, contrast, and noise of digitised film; on a digital mammogram the same mass looks different, so the detector still proposes a box around it but with a lower score, often below the scores of some false boxes. Such a mass only appears when many false alarms are accepted, which is why the baseline curve on TOMPEI-CMMD rises slowly and only approaches the proposed curve at 2 to 4 FP/img. The score shift itself is visible in the thresholds: the threshold that gives one false positive per image on CBIS-DDSM validation produces 1.36 FP/img for the baseline and 1.68 FP/img for the proposed framework on the TOMPEI-CMMD test set, so the scores of both systems change from film to digital, and only a detector that has seen digital masses ranks them above the false boxes. Training with digital boxes therefore improves the ranking of the candidates more than the set of candidates, and the improvement is concentrated where the ranking matters most, at few false positives. On film, the proposed detectors lose a little sensitivity, which we attribute to two facts: half of their training images are digital, so film makes up only half of what they learn from, and the baseline is an ensemble of twelve detectors that was selected precisely for its performance on CBIS-DDSM.
 
 \subsection{Comparison with the baseline detectors and ensemble size}
 \label{sec:yolo}
 % Fuente: exp048_ultra_digital/tabla_ultra.json (YOLO11, RT-DETR) y exp041_factores_digital/tabla.csv (Faster R-CNN);
-% sensibilidad a 1 FP/img, acierto por centro, umbral de cada base; H14 en resultados_tesis.md 3b.
+% sensibilidad a 1 FP/img, acierto por centro, umbral de cada base; H14 en resultados_tesis.md 3b. Validacion.
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{images/baselines.png}
-\caption{Comparison with the baseline methods on the validation sets. (a, b) Phase 1: sensitivity at 1 FP/img (hit by centre) of every detector trained in this work, 66 Faster R-CNN and 8 YOLOv11 or RT-DETR detectors, grouped by family and coloured by whether VinDr-Mammo was used in training; stars mark the four detectors of the proposed framework. (c, d) Phase 2 evaluated alone: the baseline and the proposed segmenters receive the same boxes, (c) those of the proposed Phase 1, on the masses it finds, and (d) the annotated box. The paired difference and its 95\% patient-level interval are shown above each pair.}
+\includegraphics[width=\textwidth]{images/baselines_test.png}
+\caption{Comparison with the baseline methods. (a, b) Phase 1 during development (validation sets): sensitivity at 1 FP/img (hit by centre) of every detector trained in this work, 66 Faster R-CNN and 8 YOLOv11 or RT-DETR detectors, grouped by family and coloured by whether VinDr-Mammo was used in training; stars mark the four detectors of the proposed framework. (c, d) Phase 2 evaluated alone on the test sets: the baseline and the proposed segmenters receive the same boxes, (c) those of the proposed Phase 1, on the masses it finds, and (d) the annotated box. The paired difference and its 95\% patient-level interval are shown above each pair.}
 \label{fig:baselines}
 \end{figure*}
 
-Fig.~\ref{fig:baselines}a--b compares every detector trained in this work. Since MassSeg-Framework relies on YOLOv11 \cite{Zambrano2026}, we also trained YOLOv11-L, YOLOv11-X, and RT-DETR-X detectors with the same CBIS-DDSM and VinDr-Mammo data. At 1 FP/img on CBIS-DDSM validation, the YOLOv11 detectors achieved sensitivities between 0.713 and 0.733 and RT-DETR-X reached 0.802, whereas the six Faster R-CNN detectors with the Mammo-CLIP backbone trained with VinDr-Mammo achieved between 0.837 and 0.876. On TOMPEI-CMMD, the YOLOv11 detectors reached between 0.669 and 0.716, compared with 0.875 to 0.897 for Faster R-CNN. The figure also shows that adding VinDr-Mammo raises the sensitivity on TOMPEI-CMMD in every family, by 0.198 on average for the Ultralytics detectors, which confirms that the effect of the digital boxes does not depend on the architecture. Adding four Ultralytics detectors to the Faster R-CNN ensemble did not improve the end-to-end Dice score on CBIS-DDSM or TOMPEI-CMMD. For these reasons, the final framework uses only Faster R-CNN detectors with the Mammo-CLIP backbone.
+The choice of the detector family was made during development, on the validation sets. Fig.~\ref{fig:baselines}a--b compares every detector trained in this work. Since MassSeg-Framework relies on YOLOv11 \cite{Zambrano2026}, we also trained YOLOv11-L, YOLOv11-X, and RT-DETR-X detectors with the same CBIS-DDSM and VinDr-Mammo data. At 1 FP/img on CBIS-DDSM validation, the YOLOv11 detectors achieved sensitivities between 0.713 and 0.733 and RT-DETR-X reached 0.802, whereas the six Faster R-CNN detectors with the Mammo-CLIP backbone trained with VinDr-Mammo achieved between 0.837 and 0.876. On TOMPEI-CMMD, the YOLOv11 detectors reached between 0.669 and 0.716, compared with 0.875 to 0.897 for Faster R-CNN. The figure also shows that adding VinDr-Mammo raises the sensitivity on TOMPEI-CMMD in every family, by 0.198 on average for the Ultralytics detectors, which confirms that the effect of the digital boxes does not depend on the architecture. Adding four Ultralytics detectors to the Faster R-CNN ensemble did not improve the end-to-end Dice score on CBIS-DDSM or TOMPEI-CMMD. For these reasons, the final framework uses only Faster R-CNN detectors with the Mammo-CLIP backbone.
 
-% Fuente: exp057_prueba_unica_saml/val/tabla.md y exp059_inbreast/val/tabla.md (diez detectores, mismo segmentador c_saml);
-% exp064_e4_saml (cuatro); tiempos: exp064_e4_saml/huella.json.
+% Fuente: exp057_prueba_unica_saml/{val,test}/tabla.md y exp059_inbreast/{val,test}/tabla.md (diez detectores, mismo segmentador c_saml);
+% exp064_e4_saml/{val,test} (cuatro); tiempos y parametros: exp064_e4_saml/huella.json.
 \begin{table}[!t]
 \centering
-\caption{Ten against four detectors (same segmenter), validation sets. Detection time per mammogram on one H200 GPU.}
+\caption{Ten against four detectors (same segmenter) on the validation and test sets. Sensitivity at 1 FP/img (IoU $\geq 0.1$) and end-to-end Dice. Detection time per mammogram on one H200 GPU.}
 \label{tab:ens}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llcc}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llcccc}
 \hline
-Database & Metric & 10 detectors & 4 detectors \\ \hline
-CBIS-DDSM & Sensitivity at 1 FP/img & 0.871 & 0.876 \\
- & FROC area & 0.763 & 0.769 \\
- & End-to-end Dice & 0.688 & 0.696 \\
-TOMPEI-CMMD & Sensitivity at 1 FP/img & 0.903 & 0.887 \\
- & FROC area & 0.772 & 0.772 \\
- & End-to-end Dice & 0.713 & 0.707 \\
-CDD-CESM & Sensitivity at 1 FP/img & 0.881 & 0.881 \\
- & FROC area & 0.751 & 0.764 \\
- & End-to-end Dice & 0.615 & 0.623 \\
-INbreast & Sensitivity at 1 FP/img & 0.969 & 0.969 \\
- & FROC area & 0.957 & 0.945 \\
- & End-to-end Dice & 0.840 & 0.839 \\ \hline
-\multicolumn{2}{l}{Detector parameters (M)} & 448 & 179 \\
-\multicolumn{2}{l}{Detection time per mammogram} & 0.46 s & 0.19 s \\
+ & & \multicolumn{2}{c}{Validation} & \multicolumn{2}{c}{Test} \\
+Database & Metric & 10 det. & 4 det. & 10 det. & 4 det. \\ \hline
+CBIS-DDSM & Sensitivity & 0.871 & 0.876 & 0.852 & 0.852 \\
+ & End-to-end Dice & 0.688 & 0.696 & 0.686 & 0.684 \\
+TOMPEI-CMMD & Sensitivity & 0.903 & 0.887 & 0.911 & 0.905 \\
+ & End-to-end Dice & 0.713 & 0.707 & 0.713 & 0.707 \\
+CDD-CESM & Sensitivity & 0.881 & 0.881 & 0.773 & 0.767 \\
+ & End-to-end Dice & 0.615 & 0.623 & 0.581 & 0.578 \\
+INbreast & Sensitivity & 0.969 & 0.969 & 1.000 & 1.000 \\
+ & End-to-end Dice & 0.840 & 0.839 & 0.878 & 0.861 \\ \hline
+\multicolumn{2}{l}{Detector parameters (M)} & 448 & 179 & 448 & 179 \\
+\multicolumn{2}{l}{Detection time per mammogram} & 0.46 s & 0.19 s & 0.46 s & 0.19 s \\
 \hline
 \end{tabular}
 \end{table}
 
-We first built the detection phase as an ensemble of ten Faster R-CNN detectors, all the members trained with VinDr-Mammo that were available at the time. Table~\ref{tab:ens} compares it with the four-detector version. The differences are small and go in both directions: on TOMPEI-CMMD the ten detectors found 1.6 more masses out of every hundred at 1 FP/img, but the FROC area was identical (0.772) and the end-to-end Dice differed by 0.006; on the other three databases the four-detector version was equal or slightly better. In other words, the six additional detectors did not add measurable accuracy, while they multiplied the detection time by 2.4 and the number of detector parameters from 179 to 448 million. We therefore kept four detectors for reasons of computational cost, and, as explained in Section~\ref{sec:setup}, because they could be chosen among detectors that had never been run on a test set.
+We first built the detection phase as an ensemble of ten Faster R-CNN detectors, all the members trained with VinDr-Mammo that were available at the time, and reduced it to four for reasons of computational cost before evaluating the four-detector version. Table~\ref{tab:ens} compares both versions. The differences are small: on the validation sets they went in both directions, and on the test sets the ten detectors were equal or slightly better, by at most 0.006 of sensitivity and 0.017 of end-to-end Dice, the latter on the 83 masses of INbreast. The six additional detectors therefore add little accuracy while multiplying the detection time by 2.4 and the number of detector parameters from 179 to 448 million. Four detectors were also chosen among detectors that had never been run on a test set (Section~\ref{sec:setup}).
 
-% Fuente: exp064_e4_saml/dice_condicionado.json (scripts/e3_dice_condicionado.py).
+% Fuente: exp064_e4_saml/dice_condicionado_test.json (scripts/e3_dice_condicionado.py --rol test).
 \begin{table*}[!t]
 \centering
-\caption{Phase 2, segmentation evaluated alone on the validation sets. Both segmenters receive the same boxes: left, the boxes of the proposed Phase 1, on the masses it finds (Dice conditioned on detection); right, the annotated box. Baseline $\rightarrow$ proposed, with the paired difference and its 95\% patient-level interval.}
+\caption{Phase 2, segmentation evaluated alone on the test sets. Both segmenters receive the same boxes: left, the boxes of the proposed Phase 1, on the masses it finds (Dice conditioned on detection); right, the annotated box. Baseline $\rightarrow$ proposed, with the paired difference and its 95\% patient-level interval.}
 \label{tab:seg}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lccccc}
 \hline
  & \multicolumn{3}{c}{Same Phase-1 boxes (conditioned on detection)} & & Annotated box \\
 Database (masses) & Dice & Dice difference & HD95 difference (px) & & Dice (difference) \\ \hline
-CBIS-DDSM (177 / 202) & 0.793 $\rightarrow$ 0.794 & +0.001 [$-$0.006, +0.009] & 0.0 [$-$2.1, +2.1] & & 0.841 $\rightarrow$ 0.821 ($-$0.021 [$-$0.032, $-$0.010]) \\
-TOMPEI-CMMD (286 / 320) & 0.761 $\rightarrow$ 0.791 & \textbf{+0.030} [+0.022, +0.039] & \textbf{$-$3.4} [$-$6.0, $-$0.9] & & 0.780 $\rightarrow$ 0.811 (+0.030 [+0.022, +0.040]) \\
-CDD-CESM (37 / 42) & 0.671 $\rightarrow$ 0.707 & \textbf{+0.036} [+0.007, +0.068] & \textbf{$-$10.7} [$-$22.0, $-$1.0] & & 0.737 $\rightarrow$ 0.706 ($-$0.032 [$-$0.099, +0.026]) \\
-INbreast (31 / 32) & 0.841 $\rightarrow$ 0.866 & \textbf{+0.024} [+0.005, +0.045] & $-$4.0 [$-$9.4, +1.2] & & 0.872 $\rightarrow$ 0.877 (+0.005 [$-$0.012, +0.024]) \\
+CBIS-DDSM (317 / 378) & 0.813 $\rightarrow$ 0.816 & +0.003 [$-$0.003, +0.010] & +0.4 [$-$1.2, +2.1] & & 0.838 $\rightarrow$ 0.827 ($-$0.011 [$-$0.018, $-$0.004]) \\
+TOMPEI-CMMD (680 / 745) & 0.744 $\rightarrow$ 0.774 & \textbf{+0.030} [+0.025, +0.036] & \textbf{$-$4.2} [$-$5.8, $-$2.5] & & 0.789 $\rightarrow$ 0.816 (+0.026 [+0.021, +0.032]) \\
+CDD-CESM (141 / 176) & 0.709 $\rightarrow$ 0.722 & +0.013 [$-$0.001, +0.029] & $-$2.1 [$-$6.8, +1.7] & & 0.717 $\rightarrow$ 0.686 ($-$0.031 [$-$0.054, $-$0.010]) \\
+INbreast (83 / 83) & 0.832 $\rightarrow$ 0.861 & \textbf{+0.029} [+0.015, +0.045] & $-$2.7 [$-$6.7, +1.3] & & 0.877 $\rightarrow$ 0.897 (+0.021 [+0.010, +0.032]) \\
 \hline
 \end{tabular}
 \end{table*}
 
 \subsection{Phase 2: segmentation}
-Table~\ref{tab:seg} evaluates the segmentation as an independent entity, giving both segmenters exactly the same boxes. With the boxes of the proposed Phase 1, which is the realistic setting, the proposed segmenter matched the baseline on film (+0.001) and improved the Dice conditioned on detection on the three digital databases: by 0.030 on TOMPEI-CMMD, 0.036 on CDD-CESM, and 0.024 on INbreast, with intervals that exclude zero. HD95 decreased by 3.4, 10.7, and 4.0 pixels, respectively; on TOMPEI-CMMD, from 74.7 to 71.3 pixels, about 0.44 to 0.42 of the box side.
+Table~\ref{tab:seg} evaluates the segmentation as an independent entity on the test sets, giving both segmenters exactly the same boxes. With the boxes of the proposed Phase 1, which is the realistic setting, the proposed segmenter matched the baseline on film (+0.003) and improved the Dice conditioned on detection by 0.030 on TOMPEI-CMMD and by 0.029 on INbreast, with intervals above zero; on CDD-CESM the gain was smaller (+0.013) and its interval touches zero. On TOMPEI-CMMD, HD95 decreased by 4.2 pixels, from 80.1 to 76.0.
 
-With the annotated box, the picture is more mixed and worth reading carefully. The proposed segmenter improved on TOMPEI-CMMD by the same 0.030, did not differ on INbreast or CDD-CESM, and lost 0.021 on film. Three observations explain this pattern. First, the baseline segmenter was trained only on CBIS-DDSM masks, which were produced by an algorithm, so when it receives the exact CBIS-DDSM box it reproduces that particular annotation style very well; in the proposed segmenter, part of the training set consists of digital pseudo-masks with a different style. Second, on CDD-CESM the annotated contours are rounded hand-drawn shapes, so the Dice with the exact box rewards round masks more than accurate borders (see the limitations below). Third, the proposed segmenter was trained with random window scales and on SAM masks drawn inside exact boxes, which makes it more tolerant to the imprecise boxes of a detector; this is why it gains with detected boxes on CDD-CESM and INbreast even where it does not gain with the annotated box. Since the framework always works with detected boxes, the conditioned comparison is the one that reflects its behaviour in practice, and the annotated-box comparison is reported so that the trade-off on film is visible.
+With the annotated box, the proposed segmenter improved on TOMPEI-CMMD (+0.026) and INbreast (+0.021), and lost on film ($-$0.011) and on CDD-CESM ($-$0.031). Three observations explain this pattern. First, the baseline segmenter was trained only on CBIS-DDSM masks, which were produced by an algorithm, so when it receives the exact CBIS-DDSM box it reproduces that particular annotation style very well; in the proposed segmenter, part of the training set consists of digital pseudo-masks with a different style. Second, on CDD-CESM the annotated contours are rounded hand-drawn shapes, so the Dice with the exact box rewards round masks more than accurate borders (see the limitations below). Third, the proposed segmenter was trained with random window scales and on SAM masks drawn inside exact boxes, which makes it more tolerant to the imprecise boxes of a detector; this is why it does better with detected boxes than with annotated ones on CDD-CESM. Since the framework always works with detected boxes, the conditioned comparison is the one that reflects its behaviour in practice, and the annotated-box comparison is reported so that the trade-off on film is visible. These test results reproduce the validation pattern (Section~\ref{sec:rationale}), with a smaller gain on CDD-CESM.
 
 \begin{table}[!t]
 \centering
-\caption{Split of the end-to-end Dice gain between Phase 1 (detector) and Phase 2 (segmenter), with 95\% patient-level intervals.}
+\caption{Split of the end-to-end Dice gain on the test sets between Phase 1 (detector) and Phase 2 (segmenter), with 95\% patient-level intervals.}
 \label{tab:split}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccc}
 \hline
 Database & Phase 1 & Phase 2 & Total \\ \hline
-CBIS-DDSM & +0.005 & +0.001 & +0.006 \\
- & [$-$0.017, +0.027] & [$-$0.005, +0.008] & [$-$0.018, +0.030] \\
-TOMPEI-CMMD & +0.088 & +0.027 & +0.115 \\
- & [+0.065, +0.111] & [+0.020, +0.034] & [+0.091, +0.139] \\
-CDD-CESM & +0.035 & +0.032 & +0.067 \\
- & [+0.016, +0.056] & [+0.006, +0.063] & [+0.035, +0.106] \\
-INbreast & +0.011 & +0.024 & +0.034 \\
- & [$-$0.008, +0.033] & [+0.005, +0.044] & [+0.008, +0.069] \\
+CBIS-DDSM & $-$0.012 & +0.002 & $-$0.009 \\
+ & [$-$0.028, +0.005] & [$-$0.003, +0.008] & [$-$0.027, +0.009] \\
+TOMPEI-CMMD & +0.086 & +0.028 & +0.113 \\
+ & [+0.071, +0.101] & [+0.023, +0.033] & [+0.097, +0.130] \\
+CDD-CESM & +0.046 & +0.010 & +0.056 \\
+ & [+0.020, +0.071] & [$-$0.001, +0.024] & [+0.027, +0.086] \\
+INbreast & +0.026 & +0.029 & +0.056 \\
+ & [+0.011, +0.043] & [+0.015, +0.045] & [+0.035, +0.078] \\
 \hline
 \end{tabular}
 \end{table}
 
 \subsection{Contribution of each phase to the whole system}
-To quantify how much each phase contributes to the final result, the proposed detector was also combined with the baseline segmenter (see Table~\ref{tab:split}). In TOMPEI-CMMD, approximately three quarters of the end-to-end improvement came from Phase 1 (+0.088) and one quarter from Phase 2 (+0.027). In INbreast, the opposite pattern was observed, as expected for a database where both detectors already find almost every mass. Phase 1 contributes in two ways: it finds more masses, and its boxes are better placed. With the same baseline segmenter, the Dice of the found masses on TOMPEI-CMMD was 0.721 with the baseline boxes and 0.761 with the proposed boxes. It should be noted that the intervals of the Phase 2 gain account for the sampling of patients but not for the variation between training runs. When the seed variance of the segmenter is included, its effect becomes smaller and less certain, so the detection gain is the more robust of the two.
+To quantify how much each phase contributes to the final result, the proposed detector was also combined with the baseline segmenter (see Table~\ref{tab:split}). In TOMPEI-CMMD, approximately three quarters of the end-to-end improvement came from Phase 1 (+0.086) and one quarter from Phase 2 (+0.028); in CDD-CESM the gain came mostly from Phase 1, and in INbreast it was shared equally, as expected for a database where both detectors already find almost every mass. Phase 1 contributes in two ways: it finds more masses, and its boxes are better placed. With the same baseline segmenter, the Dice of the found masses on TOMPEI-CMMD was 0.703 with the baseline boxes and 0.744 with the proposed boxes. On film, the small loss of the whole system comes from Phase 1 ($-$0.012), not from the segmenter. It should be noted that the intervals of the Phase 2 gain account for the sampling of patients but not for the variation between training runs; the four seeds of the segmenter gave end-to-end Dice values within 0.010 of each other on TOMPEI-CMMD.
+
+% Fuente: exp064_e4_saml/test/tabla.md (filas "igual regla" y "registrada"); predicciones: docs/protocolo_prueba.md seccion 9.6 (commit c318f10).
+\begin{table*}[!t]
+\centering
+\caption{Whole system on the test sets, baseline $\rightarrow$ proposed: end-to-end Dice (missed mass $=0$) with the paired difference and its 95\% patient-level interval, compared with the result registered before opening the test sets, and HD95 (pixels of the $512 \times 512$ window) of the masses found by both systems.}
+\label{tab:pred}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccl}
+\hline
+Database & End-to-end Dice & Difference [95\% CI] & Registered expectation & Outcome & HD95, found by both (px) \\ \hline
+CBIS-DDSM (film) & 0.693 $\rightarrow$ 0.684 & $-$0.009 [$-$0.027, +0.009] & non-inferior ($\delta = 0.02$) & inconclusive & 46.6 $\rightarrow$ 46.7 \\
+TOMPEI-CMMD & 0.594 $\rightarrow$ 0.707 & +0.113 [+0.097, +0.130] & +0.05 to +0.13 & confirmed & 98.7 $\rightarrow$ \textbf{74.7} \\
+CDD-CESM & 0.522 $\rightarrow$ 0.578 & +0.056 [+0.027, +0.086] & +0.02 to +0.10 & confirmed & 113.1 $\rightarrow$ \textbf{100.5} \\
+INbreast & 0.805 $\rightarrow$ 0.861 & +0.056 [+0.035, +0.078] & 0 to +0.07 & confirmed & 59.7 $\rightarrow$ \textbf{46.6} \\
+\hline
+\end{tabular}
+\end{table*}
 
 \subsection{Whole system and cross-dataset validation}
-Fig.~\ref{fig:cross} (bottom) summarises the cross-dataset validation with the end-to-end Dice score, which combines both phases. On the training domain, the two systems are equivalent (0.690 and 0.696; difference +0.006 [$-$0.018, +0.030]). On the three unseen digital databases, the baseline drops to 0.593 on TOMPEI-CMMD and 0.556 on CDD-CESM, whereas the proposed framework keeps 0.707 and 0.623. The paired differences are +0.115 [+0.091, +0.139] on TOMPEI-CMMD, +0.067 [+0.035, +0.106] on CDD-CESM, and +0.034 [+0.008, +0.069] on INbreast, and all of them exclude zero. With the CBIS-DDSM threshold transferred unchanged to every database, the differences are practically the same (+0.114, +0.067, and +0.034), so the conclusion does not depend on fixing the threshold with the labels of each database. The INbreast result is the cleanest external check, because that database was evaluated only after the framework was frozen, but with only 15 patients it should be considered indicative.
+Table~\ref{tab:pred} and Fig.~\ref{fig:cross} (bottom) summarise the cross-dataset evaluation with the end-to-end Dice score, which combines both phases. On the three unseen digital databases, the baseline reached 0.594 on TOMPEI-CMMD, 0.522 on CDD-CESM, and 0.805 on INbreast, whereas the proposed framework reached 0.707, 0.578, and 0.861. The paired differences were +0.113 [+0.097, +0.130], +0.056 [+0.027, +0.086], and +0.056 [+0.035, +0.078]; all three intervals are above zero and all three values fall inside the ranges registered before opening the test sets. The gain on TOMPEI-CMMD, the database that guided part of the design, was almost identical to its validation value (+0.115); on CDD-CESM it was slightly smaller than in validation (+0.067), and INbreast, which never influenced any decision, showed a larger gain than in validation (+0.034).
+
+The size and the source of the gain differ between databases, and the differences follow from what each database is. TOMPEI-CMMD shows the largest gain because the baseline loses the most there: at the operating point it misses almost one mass in five (18.3\%), the proposed detection phase halves that proportion (9.5\%), and its boxes are better placed, so three quarters of the gain come from detection. CDD-CESM shows a smaller gain for three reasons: its low-energy images come from contrast-enhanced spectral acquisitions on GE and Hologic units, an appearance that differs from both CBIS-DDSM and VinDr-Mammo, whose images are mostly Siemens and Planmed; its contours are rounded hand-drawn shapes that limit how much a better border can raise the Dice; and its 176 masses come from only 50 patients, so its intervals are wide. INbreast is the opposite case for detection, since both systems find almost every mass, so its gain comes from the contour, with Phase 2 contributing as much as Phase 1; its images were acquired on a Siemens unit, the manufacturer of most VinDr-Mammo images, and its detailed contours, drawn and validated by specialists, reward an accurate border.
+
+The contours of the whole system also became more accurate on the digital databases. Over the masses found by both systems, HD95 decreased by 24.0 [20.1, 27.8] pixels on TOMPEI-CMMD, from 98.7 to 74.7, that is, from about 0.58 to 0.44 of the box side; by 12.6 [5.7, 21.9] pixels on CDD-CESM; and by 13.1 [7.6, 19.0] pixels on INbreast, while on film it did not change (+0.0 [$-$2.2, +1.9]). Most of this reduction comes from the better-placed boxes of Phase 1: with the same boxes, the segmenter alone reduced HD95 by only 4.2 pixels on TOMPEI-CMMD (Table~\ref{tab:seg}). In other words, when the box is closer to the true mass, the window that the U-Net receives is better centred and scaled, and the border it draws is closer to the expert contour. With the CBIS-DDSM threshold transferred unchanged to every database, the differences were $-$0.009, +0.112, +0.072, and +0.056, so the conclusion does not depend on fixing the threshold with the labels of each database.
+
+On film, the difference was $-$0.009 [$-$0.027, +0.009]. The registered criterion required the lower bound of the interval to stay above $-$0.02 to claim non-inferiority; since it reached $-$0.027, non-inferiority could not be demonstrated, although a loss larger than 0.02 was not shown either. The result is therefore inconclusive: on the training domain, the proposed framework is equivalent to the baseline within about 0.03 of Dice, and a small loss cannot be excluded. Table~\ref{tab:split} attributes it to Phase 1, which is consistent with the slightly lower film sensitivity in Table~\ref{tab:det}. The ten-detector version registered before this work showed the same pattern ($-$0.008 [$-$0.025, +0.010] on film, and +0.119, +0.059, and +0.073 on the digital databases), and its own registered expectations for TOMPEI-CMMD and CDD-CESM were also met.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{images/differences.png}
-\caption{Validation cases where the two systems differ, chosen by a fixed rule. (a--c) Three TOMPEI-CMMD masses found by the proposed framework and missed by the baseline, drawn at random among images with a single mass. (d--f) The mass found by both systems whose paired Dice difference is closest to the median of its database. Below each panel, the Dice and HD95 of that mass.}
+\caption{Validation cases (not test cases) where the two systems differ, chosen by a fixed rule. (a--c) Three TOMPEI-CMMD masses found by the proposed framework and missed by the baseline, drawn at random among images with a single mass. (d--f) The mass found by both systems whose paired Dice difference is closest to the median of its database. Below each panel, the Dice and HD95 of that mass.}
 \label{fig:diff}
 \end{figure*}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{images/qualitative.png}
-\caption{Baseline (top) and proposed framework (bottom) on six validation images chosen by a fixed rule: for each database, one mass found and one mass missed by the proposed framework, drawn at random among images with a single mass. Below each panel, the Dice of that mass.}
+\caption{Baseline (top) and proposed framework (bottom) on six validation images (not test images) chosen by a fixed rule: for each database, one mass found and one mass missed by the proposed framework, drawn at random among images with a single mass. Below each panel, the Dice of that mass.}
 \label{fig:qualitative}
 \end{figure*}
 
 \subsection{Qualitative results}
-Fig.~\ref{fig:diff} shows where the two systems differ. In the three TOMPEI-CMMD cases (a--c), the baseline produced no box above its threshold, while the proposed framework found the mass and outlined it with a Dice between 0.43 and 0.94. Case (b) shows a weaker result: the detected box is larger than the mass and shifted to one side, so the predicted contour extends into the adjacent tissue (Dice 0.43, HD95 115 pixels). For the median cases (d--f), the differences are small on film (e) and larger on digital images (d, f), where the proposed contour follows the expert annotation more closely. Fig.~\ref{fig:qualitative}, chosen with a different random rule, shows that when both systems find the mass (a--c) their contours are similar, and that the masses missed by the proposed framework (d--f) are also missed by the baseline; in all three cases the mass is hard to tell apart from the surrounding tissue at this scale. Most of the remaining error therefore lies in Phase 1 and in masses of low visibility.
+Fig.~\ref{fig:diff} shows, on validation images, where the two systems differ. In the three TOMPEI-CMMD cases (a--c), the baseline produced no box above its threshold, while the proposed framework found the mass and outlined it with a Dice between 0.43 and 0.94. Case (b) shows a weaker result: the detected box is larger than the mass and shifted to one side, so the predicted contour extends into the adjacent tissue (Dice 0.43, HD95 115 pixels). For the median cases (d--f), the differences are small on film (e) and larger on digital images (d, f), where the proposed contour follows the expert annotation more closely. Fig.~\ref{fig:qualitative}, chosen with a different random rule, shows that when both systems find the mass (a--c) their contours are similar, and that the masses missed by the proposed framework (d--f) are also missed by the baseline; in all three cases the mass is hard to tell apart from the surrounding tissue at this scale. Most of the remaining error therefore lies in Phase 1 and in masses of low visibility.
 
 \subsection{Computational footprint}
 \label{sec:footprint}
@@ -391,16 +408,16 @@ Training time & 4 $\times$ 67 min & 4 $\times$ 26--33 min \\
 Table~\ref{tab:footprint} summarises the hardware requirements. On a single H200 GPU, Phase 1 takes 0.19 s per mammogram and Phase 2 0.14 s per detected mass, so a mammogram with one mass is processed in about 0.33 s with a peak memory of 2.8 GB. Detection time grows linearly with the number of detectors, which is the main reason for keeping four instead of ten (Table~\ref{tab:ens}). On a CPU with eight threads, the framework still runs in about 29 s per mammogram, which is acceptable for offline reading but not for interactive use. Training takes about 4.5 GPU hours for the detectors, 2 hours for the segmenters, and less than 10 minutes to generate the SAM pseudo-masks. The framework is considerably heavier than MassSeg-Framework, whose YOLOv11-nano detector has 2.6 M parameters and 3.3 GFLOPs at $640 \times 640$ pixels \cite{Zambrano2026}. This cost buys the higher input resolution and the higher sensitivity of Faster R-CNN shown in Fig.~\ref{fig:baselines}, and it remains within the capacity of a single workstation GPU.
 
 \subsection{Comparison with previous work}
-Since no published work uses the same images, these comparisons only indicate an order of magnitude. Garrucho et al. detected 76.5\% of the masses at 0.75 FP/img on an external digital database using the same hit criterion \cite{Garrucho2022}, whereas the proposed framework detected 86.3\% and 85.7\% on two external digital databases; Agarwal et al. needed fine-tuning on the target vendor to reach 0.91 at 1.69 FP/img \cite{Agarwal2020}, whereas the proposed framework reached 0.887 at 1 FP/img on TOMPEI-CMMD without any target image in training. MassSeg-Framework reported a Dice score of 0.721 on INbreast after training on INbreast \cite{Zambrano2026}, while the proposed framework achieved an end-to-end Dice score of 0.839 and a conditioned Dice of 0.866 on our INbreast validation split without using any INbreast image for training. On TOMPEI-CMMD, Vicentini et al. reported a mean Dice of 0.87 for a Mask R-CNN developed with images of that database and CSAW-CC \cite{Vicentini2026}; the proposed framework, which never saw TOMPEI-CMMD in training, reached 0.791 conditioned on detection and 0.811 with the annotated box. Dice values reported on crops of the annotated lesion \cite{Baccouche2021} measure an easier task than the end-to-end Dice used here. It should be noted that a fair comparison requires the held-out test sets, which will be evaluated only once.
+Since no published work uses the same test images, these comparisons only indicate an order of magnitude. Garrucho et al. detected 76.5\% of the masses at 0.75 FP/img on an external digital database using the same hit criterion \cite{Garrucho2022}, whereas the proposed framework detected 87.4\%, 75.0\%, and 100\% on the three external digital test sets. Agarwal et al. needed fine-tuning on the target vendor to reach 0.91 at 1.69 FP/img \cite{Agarwal2020}, whereas the proposed framework reached 0.905 at 1 FP/img on TOMPEI-CMMD without any target image in training. MassSeg-Framework reported a Dice score of 0.721 on INbreast and 0.700 on CBIS-DDSM, each after training on that database and with its own split \cite{Zambrano2026}; the proposed framework reached an end-to-end Dice score of 0.861 on the INbreast test set without using any INbreast image for training, and 0.684 on the official CBIS-DDSM test set. On TOMPEI-CMMD, Vicentini et al. reported a mean Dice of 0.87 for a Mask R-CNN developed with images of that database and CSAW-CC \cite{Vicentini2026}; the proposed framework, which never saw TOMPEI-CMMD in training, reached 0.774 conditioned on detection and 0.816 with the annotated box. Dice values reported on crops of the annotated lesion \cite{Baccouche2021} measure an easier task than the end-to-end Dice used here.
 
 \subsection{Limitations}
-Several limitations should be considered when reading these results. First, all figures come from validation sets, and part of the design, in particular the recipe of Phase 2 and the decision to add digital boxes, was guided by the TOMPEI-CMMD validation set and, to a lesser extent, by CDD-CESM, so their gains may be optimistic; INbreast, which was evaluated only after the framework was frozen, is the most independent check, and it confirmed the direction of the effect. Second, the threshold of each database is fixed with its own validation labels, although the transferred CBIS-DDSM threshold leads to the same conclusions. Third, CDD-CESM and INbreast are small, so their intervals are wide. Fourth, TOMPEI-CMMD shares one acquisition vendor with VinDr-Mammo, so it should be described as a different database and not as a different vendor; CDD-CESM, acquired on GE and Hologic units, is the only external database with clearly different equipment. Fifth, the databases were annotated by different teams with different styles, which limits the Dice that any model can reach on each of them. CDD-CESM is the extreme case: its contours are rounded hand-drawn shapes, and the ellipse inscribed in the annotated box already reaches a Dice of 0.818 there, above both segmenters, so this database is informative for detection but weak for judging contour quality. Sixth, the SAM pseudo-masks were filtered by a simple rule but not checked one by one. Finally, the hit criterion of IoU $\geq 0.1$ is lenient; with IoU $\geq 0.5$ the sensitivities drop (Table~\ref{tab:det}), and the end-to-end Dice would drop accordingly. One natural question is why the segmenter was not trained with real digital contours: the digital databases that have them are precisely the external validation sets, and using them for training would remove the cross-dataset evaluation. A leave-one-database-out design would allow it and is left for future work.
+Several limitations should be considered when reading these results. First, part of the design, in particular the recipe of Phase 2 and the decision to add digital boxes, was guided by the TOMPEI-CMMD validation set and, to a lesser extent, by CDD-CESM; the test sets of both databases were disjoint by patient from their validation sets and confirmed the validation gains, but they come from the same sources. INbreast, which was evaluated only after the framework was frozen, is the most independent check. Second, non-inferiority on film was not demonstrated, and a small loss on the training domain cannot be excluded. Third, the threshold of each database is fixed with its own validation labels, although the transferred CBIS-DDSM threshold leads to the same conclusions. Fourth, CDD-CESM and INbreast are small (176 and 83 test masses), so their intervals are wide. Fifth, TOMPEI-CMMD shares one acquisition vendor with VinDr-Mammo, so it should be described as a different database and not as a different vendor; CDD-CESM, acquired on GE and Hologic units, is the only external database with clearly different equipment. Sixth, the databases were annotated by different teams with different styles, which limits the Dice that any model can reach on each of them. CDD-CESM is the extreme case: its contours are rounded hand-drawn shapes, and the ellipse inscribed in the annotated box already reaches a Dice of 0.818 on its validation set, above both segmenters, so this database is informative for detection but weak for judging contour quality. Seventh, the SAM pseudo-masks were filtered by a simple rule but not checked one by one. Eighth, the hit criterion of IoU $\geq 0.1$ is lenient; with IoU $\geq 0.5$ the sensitivities drop (Table~\ref{tab:det}), and the end-to-end Dice would drop accordingly. Ninth, the test set of CBIS-DDSM is not blind for the baseline, whose result on it had been measured in an earlier stage of the project. Finally, one natural question is why the segmenter was not trained with real digital contours: the digital databases that have them are precisely the external evaluation sets, and using them for training would remove the cross-dataset evaluation. A leave-one-database-out design would allow it and is left for future work.
 
 \section{Conclusions and Future Work}
 
-This work introduces a fully automatic two-phase framework for breast mass detection and segmentation in digital mammography that learns the digital domain from bounding boxes alone. Each phase was evaluated as an independent entity under a cross-dataset validation protocol, on three digital databases never used for training. In Phase 1, the digital boxes raised the sensitivity at one false positive per image on TOMPEI-CMMD from 0.794 to 0.887 and improved the placement of the boxes. In Phase 2, with both segmenters receiving the same boxes, the SAM pseudo-masks raised the Dice conditioned on detection by 0.024 to 0.036 on the three digital databases, at the cost of a small loss on film when the exact box is given. As a whole, the framework increased the end-to-end Dice score by 0.115, 0.067, and 0.034 with respect to a film-only cascade, without loss on film, and four Faster R-CNN detectors achieved the same performance as ten at less than half of the detection time. These results support the technical feasibility of the proposed framework, but they are limited to validation data and do not establish clinical efficacy.
+This work introduces a fully automatic two-phase framework for breast mass detection and segmentation in digital mammography that learns the digital domain from bounding boxes alone. Each phase was evaluated as an independent entity under a cross-dataset protocol whose test sets were opened once, after the analysis had been registered. In Phase 1, the digital boxes raised the sensitivity at one false positive per image on the 745 test masses of TOMPEI-CMMD from 0.817 to 0.905 and improved the placement of the boxes. In Phase 2, with both segmenters receiving the same boxes, the SAM pseudo-masks raised the Dice conditioned on detection by about 0.03 on TOMPEI-CMMD and INbreast. As a whole, the framework increased the end-to-end Dice score by 0.113, 0.056, and 0.056 on three digital databases never used for training and reduced the HD95 of the contours by 13 to 24 pixels, matching the expectations registered in advance, while on film it remained within about 0.03 of the film-only cascade without demonstrating non-inferiority. Four Faster R-CNN detectors performed as well as ten at less than half of the detection time and outperformed YOLOv11 and RT-DETR detectors trained with the same data. These results support the technical feasibility of the proposed framework, but they do not establish clinical efficacy, which would require a reader study.
 
-Future work will evaluate the frozen framework once on the held-out test sets. In addition, the framework will be assessed on mammograms from SIME, the local clinical partner, a leave-one-database-out design will be used to add real digital contours to the training of Phase 2, and lighter detectors will be explored to reduce the CPU time.
+Future work will use a leave-one-database-out design to add real digital contours to the training of Phase 2, recover the small loss on film, and explore lighter detectors to reduce the CPU time.
 
 \begin{small}
 \section*{Acknowledgment}

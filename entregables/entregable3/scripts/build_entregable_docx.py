@@ -46,7 +46,7 @@ ACTIVIDADES = [
 
     "Ampliación de la base de datos con colecciones digitales externas (A3): se descargaron, "
     "verificaron y prepararon TOMPEI-CMMD (contornos sobre CMMD, China), CDD-CESM (imágenes "
-    "de baja energía, Egipto) e INbreast (Portugal; permiso de uso en trámite). Cada una se "
+    "de baja energía, Egipto) e INbreast (Portugal). Cada una se "
     "dividió por paciente en una parte de validación (30 %) y una de prueba (70 %) que "
     "permanece cerrada.",
 
@@ -90,6 +90,13 @@ ACTIVIDADES = [
     "quedan. Se midieron los parámetros, las operaciones, el tiempo por mamografía en GPU y CPU "
     "y la memoria del sistema.",
 
+    "Evaluación final en las particiones de prueba (A4): con el sistema congelado y el análisis "
+    "registrado de antemano (sistema, umbrales, margen de no inferioridad y resultados esperados), "
+    "se abrieron una sola vez las particiones de prueba de CBIS-DDSM, TOMPEI-CMMD, CDD-CESM e "
+    "INbreast. En las tres bases digitales externas el Dice de extremo a extremo mejoró en 0,113, "
+    "0,056 y 0,056, con intervalos por encima de cero y dentro de lo previsto; en película la "
+    "diferencia fue de −0,009 [−0,027; +0,009], por lo que la no inferioridad quedó sin demostrar.",
+
     "Revisión bibliográfica, reproducibilidad y validación de fuentes: se amplió la revisión "
     "a 77 fuentes citadas sobre detección, segmentación, generalización entre bases, "
     "supervisión con cajas y modelos fundacionales; todas se verificaron contra Crossref, "
@@ -103,9 +110,9 @@ ACTIVIDADES = [
 
 INTRO_SECCIONES = (
     "Las secciones del documento final que se han desarrollado o actualizado durante este "
-    "período de trabajo son las que se enumeran a continuación. Todos los resultados son de "
-    "validación; las particiones de prueba siguen cerradas y se evaluarán una sola vez con el "
-    "sistema congelado."
+    "período de trabajo son las que se enumeran a continuación. Los resultados principales son "
+    "de las particiones de prueba, abiertas una sola vez con el sistema congelado y el análisis "
+    "registrado de antemano; la validación se usa para justificar las decisiones de diseño."
 )
 
 SECCIONES = [
@@ -127,16 +134,16 @@ SECCIONES = [
     "entrenamiento y validación, integridad de los datos, configuración de los modelos y "
     "métricas de cada fase y del sistema completo.",
 
-    "Resultados y discusión: detección, comparación con los detectores de referencia y "
-    "tamaño del conjunto, segmentación evaluada por separado, contribución de cada fase, "
-    "sistema completo, resultados cualitativos, huella computacional, comparación con "
-    "trabajos previos y limitaciones.",
+    "Resultados y discusión, con las particiones de prueba: detección, comparación con los "
+    "detectores de referencia y tamaño del conjunto, segmentación evaluada por separado, "
+    "contribución de cada fase, sistema completo frente a los resultados registrados, resultados "
+    "cualitativos, huella computacional, comparación con trabajos previos y limitaciones.",
 
     "Conclusiones y trabajo futuro.",
 ]
 
 TUTOR = "Noel Pérez Pérez"
-FECHA_DIA = "21"
+FECHA_DIA = "22"
 FECHA_MES = "noviembre"
 FECHA_ANIO = "2026"
 

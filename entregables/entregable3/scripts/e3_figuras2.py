@@ -33,6 +33,7 @@ EXP = F3.EXP
 E4 = F3.E4
 MIEMBROS = F3.MIEMBROS
 GRIS, NARANJA, AZUL, VERDE = "#7a7a7a", "#d17a00", "#1f4e79", "#2e7d32"
+DICE_JSON = "dice_condicionado.json"  # dice_condicionado_test.json para las figuras de la prueba
 BASES4 = {"CBIS-DDSM": (E4 / "val", "cbis_val"), "TOMPEI-CMMD": (E4 / "val", "tompei_val_ext"),
           "CDD-CESM": (E4 / "val", "cesm_val_ext"), "INbreast": (E4 / "inbreast" / "val", "cesm_val_ext")}
 
@@ -104,9 +105,9 @@ def figura_cross(miniaturas: dict, ruta: Path) -> None:
     ax.text(2.85, 8.5, "Training databases", ha="center", fontsize=12.5, weight="bold", color=VERDE)
     info = {"CBIS-DDSM": "USA, digitised film\n1,116 masses (train)\nboxes + expert contours",
             "VinDr-Mammo": "Vietnam, full-field digital\n2,394 images, 989 mass boxes\nboxes only (no contours)",
-            "TOMPEI-CMMD": "China, full-field digital\nMLO view, 2 hospitals\n320 masses (val.)",
-            "CDD-CESM": "Egypt, low-energy CESM\nGE and Hologic units\n42 masses (val.)",
-            "INbreast": "Portugal, full-field digital\nSiemens unit\n32 masses (val.)"}
+            "TOMPEI-CMMD": "China, full-field digital\nMLO view, 2 hospitals\n320 val. / 745 test masses",
+            "CDD-CESM": "Egypt, low-energy CESM\nGE and Hologic units\n42 val. / 176 test masses",
+            "INbreast": "Portugal, full-field digital\nSiemens unit\n32 val. / 83 test masses"}
     for k, (nombre, x) in enumerate((("CBIS-DDSM", 0.45), ("VinDr-Mammo", 3.0))):
         im, cj = miniaturas[nombre]
         a = mostrar(fig, W, H, x, 5.5, 2.2, 2.75, im)
@@ -124,7 +125,7 @@ def figura_cross(miniaturas: dict, ruta: Path) -> None:
         a.add_patch(Rectangle((cj[0], cj[1]), cj[2] - cj[0], cj[3] - cj[1], fc="none", ec="#00ff00", lw=1.4))
         ax.text(x + 0.92, 5.35, f"{nombre}\n" + info[nombre], ha="center", va="top", fontsize=8.6)
     flecha(ax, 8.6, 6.65, 9.2, 6.65, AZUL, lw=2)
-    ax.text(7.4, 5.55, "same-domain check:\nCBIS-DDSM validation\n(202 masses, film)", ha="center", va="top", fontsize=8.4, color=GRIS)
+    ax.text(7.4, 5.55, "same-domain check:\nCBIS-DDSM validation and test\n(202 / 378 masses, film)", ha="center", va="top", fontsize=8.4, color=GRIS)
     # panel inferior: Dice e2e
     s = series_e2e()
     b_ = fig.add_axes([0.08, 0.07, 0.86, 0.33])
@@ -136,11 +137,11 @@ def figura_cross(miniaturas: dict, ruta: Path) -> None:
             b_.text(x + (0.06 if d else -0.06), y, f"{y:.3f}", ha="left" if d else "right", va="center", fontsize=9, color=col)
     b_.axvspan(-0.5, 0.5, color=VERDE, alpha=0.06)
     b_.axvspan(0.5, 3.5, color=AZUL, alpha=0.05)
-    b_.text(0, 0.515, "training domain (film)", ha="center", fontsize=9, color=VERDE)
-    b_.text(2, 0.515, "unseen digital databases", ha="center", fontsize=9, color=AZUL)
+    b_.text(0, 0.462, "training domain (film)", ha="center", fontsize=9, color=VERDE)
+    b_.text(2.5, 0.462, "unseen digital databases", ha="center", fontsize=9, color=AZUL)
     b_.set_xticks(xs, list(BASES4), fontsize=10)
     b_.set_xlim(-0.5, 3.5)
-    b_.set_ylim(0.5, 0.9)
+    b_.set_ylim(0.45, 0.9)
     b_.set_ylabel("End-to-end Dice\n(missed mass = 0)", fontsize=10)
     b_.grid(axis="y", alpha=0.3)
     b_.legend(loc="upper left", fontsize=9.5, frameon=False)
@@ -311,7 +312,7 @@ def figura_baselines(ruta: Path) -> None:
         fam = "RT-DETR-X" if "rtdetr" in r["nombre"] else "YOLOv11-L/X"
         filas.append((fam, "_vd_" in r["nombre"], r["cbis_1"], r["tompei_1"], False))
     fams = ["YOLOv11-L/X", "RT-DETR-X", "Faster R-CNN\nResNet-50", "Faster R-CNN\nEffNet-B5\nImageNet", "Faster R-CNN\nEffNet-B5\nMammo-CLIP"]
-    c = json.load(open(E4 / "dice_condicionado.json"))
+    c = json.load(open(E4 / DICE_JSON))
     fig = plt.figure(figsize=(15, 8.2))
     rng = np.random.default_rng(0)
     for k, (col, titulo) in enumerate(((2, "(a) CBIS-DDSM validation (film)"), (3, "(b) TOMPEI-CMMD validation (unseen digital)"))):
