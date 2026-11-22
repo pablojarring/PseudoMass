@@ -1,79 +1,90 @@
-> **Esta es la `version 1`, la vigente** (18/11/2026).
+> **Esta es la `version 2`, la vigente** (21/11/2026). Se armó copiando `version 1` y aplicando lo que pidió Noel en persona
+> (formato de figura de referencia; detección y segmentación evaluadas como entes separados) y lo que pidió Pablo.
 
-# Entregable 3 — Proyecto Integrador (version 1)
+# Entregable 3 — Proyecto Integrador (version 2)
 
 **Autor:** Pablo Jarrín · **Tutor:** Noel Pérez Pérez · **USFQ, 2026**
 
-Paper IEEE de 10 páginas (`latex/main.pdf`), con la misma plantilla y las mismas reglas de Noel que el Entregable 2 v5.
-Esta vez la plantilla va completa: abstract, todas las secciones y conclusiones.
+## Qué hay aquí
 
-## Qué cambia frente al Entregable 2
+| Archivo | Qué es |
+|---|---|
+| `latex/main.tex`, `latex/biblio.bib`, `latex/main.pdf` | **Documento 2**: artículo IEEE, 12 páginas, 7 figuras, 5 tablas |
+| `Entregable3_Resumen_Actividades_Pablo_Jarrin.docx` | **Documento 1**, listo para la firma de Noel (sin firmar), fecha 21/11/2026 |
+| `scripts/build_entregable_docx.py` | Genera el Word desde `plantilla_entregables.docx` (necesita `python-docx`) |
+| `scripts/compilar_latex_docker.sh` | Compila el LaTeX en Docker: `sh "Entregable3/version 2/scripts/compilar_latex_docker.sh"` |
+| `latex/images/` | `crossdataset.png` (Fig. 1), `overview.png` (Fig. 2, formato de Noel), `workflow.png` (Fig. 3), `froc.png` (Fig. 4), `baselines.png` (Fig. 5), `differences.png` (Fig. 6), `qualitative.png` (Fig. 7) |
 
-- **Alcance:** solo detección y segmentación de masas (decisiones del 08/11 y del 15/11). Fuera la descripción BI-RADS y el LLM.
-- **Sistema:** cascada adaptada a mamografía digital. 4 Faster R-CNN EfficientNet-B5 (Mammo-CLIP) entrenados con CBIS-DDSM + cajas
-  de VinDr-Mammo, y una U-Net EfficientNet-B5 entrenada con contornos de CBIS-DDSM + pseudo-máscaras de SAM ViT-L sobre las cajas de VinDr.
-- **4 detectores** (decisión de Pablo del 18/11): `exp042_vd_cut_s11`, `cut_s13`, `cut_s12`, `top3_s4`. Son los 4 mejores, por la
-  sensibilidad media de la FROC en CBIS val, de los 6 detectores con VinDr que **nunca** midieron la prueba de CBIS. Así se evita el problema D5,
-  porque 3 de los 10 de E_V10 sí la midieron en octubre. La regla se fijó antes de medir la cascada.
-- **Bases:** CBIS-DDSM, VinDr-Mammo (solo entrenamiento), TOMPEI-CMMD, CDD-CESM e INbreast (las tres últimas solo como validación externa).
+En Overleaf hay que subir `main.tex`, `biblio.bib`, `IEEEtran.cls` e `images/`.
 
-## Todas las cifras son de validación
+## Cambios frente a la version 1
 
-La prueba única sigue cerrada y el candidato congelado (`estado/congelado.json`, E_V10 + `c_saml`) no se tocó. **Si la tesis pasa a 4 detectores,
-hay que recongelar con E_4 antes de abrir la prueba.**
+1. **Fig. 2 nueva con el formato de referencia de Noel** (foto de un artículo de mariquitas que nos dejó usar como modelo).
+   Tiene una cabecera ① Input, ② Proposed method y ③ Output, y dos filas:
+   - **Desarrollo**: 2.1 Detection, con la evaluación de detectores (74 → conjunto de 10 → 4), y 2.2 Segmentation, con la segmentación condicionada a la detección.
+   - **Validación cruzada entre bases**: el modelo congelado aplicado a las tres bases externas.
 
-Cifras de INbreast: **[INbreast: permiso en trámite]**, marcado en un comentario del `.tex`.
+   Script: `TESIS/AUTONOMO/repo/scripts/e3_figura_resumen.py`.
+2. **Detección y segmentación evaluadas como entes separados** (lo que pidió Noel). La Fase 2 se mide dando a los dos
+   segmentadores las **mismas cajas**, de dos formas (Tabla III y Fig. 5c-d):
+   - con las cajas de la Fase 1 propuesta, en las masas que halla (Dice condicionado a la detección);
+   - con la caja anotada.
+   - **Corrección importante:** la comparación de la versión 1 ("masas halladas por ambos sistemas") ponía a cada sistema con su propio detector. Mezclaba la calidad de la caja con la del segmentador: los −24,9 px de HD95 eran sobre todo mejores cajas. Ahora:
+     - con las mismas cajas, el segmentador propuesto gana +0,030 / +0,036 / +0,024 de Dice en TOMPEI / CDD-CESM / INbreast y queda igual en CBIS (+0,001);
+     - con la caja anotada gana en TOMPEI (+0,030), empata en INbreast y CDD-CESM y **pierde en película (−0,021)**.
 
-## Procedencia
+     El texto lo explica: las máscaras de CBIS las generó un algoritmo, los contornos de CDD-CESM son óvalos a mano, y el entrenamiento hace al segmentador tolerante a cajas imprecisas.
+3. **10 frente a 4 detectores** (Tabla II): misma precisión (diferencias pequeñas en los dos sentidos), con 0,46 s frente a 0,19 s de detección y 448 M frente a 179 M de parámetros. Además, los 4 nunca vieron la prueba (3 de los 10 sí).
+4. **Design rationale** (sección III-D): por qué cada pieza, con la intuición y la prueba empírica (todo en validación).
+   Por pieza:
+   - **Cajas digitales:** +0,191 frente a +0,071 si se pasan a estilo película; histograma y FDA empeoran.
+   - **Faster R-CNN y Mammo-CLIP:** Mammo-CLIP ayuda en película (0,842 frente a 0,807) pero no resuelve digital sin cajas (< 0,72).
+   - **Conjunto:** un solo detector pierde 0,015.
+   - **SAM como maestro y no en la cascada:** con la caja exacta, 0,837 frente a 0,780; con la caja detectada, pierde 0,04-0,07.
+   - **Elipse:** −0,034.
+   - **Contornos digitales reales (A15):** +0,041.
+   - **Codificador del detector:** +0,013.
+   - **Ventana:** cambia ±0,003.
+   - **Semillas:** de 0,702 a 0,711.
+5. **Integridad de los datos** (auditoría de fuga): `scripts/e3_auditoria_fuga.py` → `exp064_e4_saml/auditoria_fuga.json`, todo OK.
+   - Pacientes disjuntos en todas las bases.
+   - VinDr solo de su `training` oficial.
+   - Los 4 detectores sin prueba (`skip_test: true`; "no medida").
+   - Los 4 U-Net con "prueba no leída", 1.116 + 945 parches.
+   - Sin casi-duplicados entre bases: correlación del detalle fino de miniaturas de 64 × 64, máximo 0,76 en TOMPEI, 0,64 en CDD-CESM, 0,82 en INbreast y 0,94 en CBIS. El de CBIS se revisó a ojo: son mamas distintas, `auditoria_par_cbis.png`.
+6. **Corrección de honestidad**: la versión 1 decía que las bases externas no intervinieron en ninguna decisión salvo el umbral.
+   **Es falso**: TOMPEI val_ext (168 comparaciones) y CDD-CESM val_ext (63) guiaron decisiones de diseño (inventario N3,
+   `docs/capitulo_resultados.md` §6). INbreast solo se evaluó con el sistema congelado. Se declara en *Data integrity* y *Limitations*.
+7. **Limitations** (sección IV-I): lo que preguntaría un revisor.
+   - Solo validación.
+   - TOMPEI guió el diseño.
+   - El umbral usa las etiquetas de cada base; la validación cruzada anidada da ≤ 0,002 y el umbral trasladado da lo mismo.
+   - Bases pequeñas.
+   - TOMPEI comparte fabricante con VinDr.
+   - Estilos de anotación distintos.
+   - Pseudo-máscaras no revisadas una a una.
+   - IoU ≥ 0,1 laxo.
+   - Por qué no contornos digitales reales: son las bases de validación. Habría que dejar una base fuera cada vez.
+8. **Título** aclarado: "…Using Digital Bounding Boxes and SAM Pseudo-Masks". El detector se entrena con cajas de película y digitales, y el segmentador con contornos de película y pseudo-máscaras digitales.
+9. **Tabla I** con sensibilidad a IoU ≥ 0,5: TOMPEI 0,547 → 0,744. En INbreast baja de 0,969 a 0,906, son dos masas, y se dice.
+10. **Fuentes revalidadas el 21/11**: los 21 trabajos citados resuelven en Crossref o DataCite con su título y año. ACR y OMS no tienen DOI y son las mismas del E1 firmado.
+
+## Procedencia de las cifras
 
 | Dónde | Fuente |
 |---|---|
-| Tabla I, Tabla II, texto de resultados, abstract | `BreastMassFeatureExtraction/outputs/experiments/exp064_e4_saml/val/tabla.md` (CBIS, TOMPEI, CDD-CESM) e `inbreast/val/tabla.md`, regla `propio` (umbral de 1 FP/img en la validación de cada base) |
-| "10 detectores: 0,688 / 0,713 / 0,615 / 0,840" | `exp057_prueba_unica_saml/val/tabla.md` y `exp059_inbreast/val/tabla.md` |
-| "Subconjuntos: 4 a ≤ 0,003 de 10; 1 pierde 0,015" | `TESIS/AUTONOMO/repo/docs/resultados_tesis.md` §3c (P4, segmentador del campeón) |
-| "Con semillas el segmentador es menos seguro" | `resultados_tesis.md` §4 y `capitulo_resultados.md` §1 (+0,009 [−0,001; +0,019] con 6 semillas, E_V10) |
-| Bases: recuentos | `docs/capitulo_resultados.md` §2.1, `docs/r2_procedencia.md`; INbreast `avances.md` 16/11 |
-| 945 de 989 pseudo-máscaras; recetas; tiempos | `docs/reproducir.md` §3-4 |
-| Garrucho 0,765, MassSeg 0,721, Nguyen 0,439, Manolakis | `docs/comparacion_literatura.md` (todas leídas y con DOI comprobado) |
-| Figuras | `TESIS/AUTONOMO/repo/scripts/e3_figuras.py` (workflow, FROC, cualitativa; solo validación). Regla de selección de la Fig. 4: la de `p9_figuras.elegir` |
-| Evaluación | `TESIS/AUTONOMO/repo/scripts/e4_saml_val.sh` (tmux `e4`, 18/11, 43 min en la GPU 1) |
-
-Referencias nuevas en `biblio.bib`: Kirillov 2023 (SAM), Khaled 2022 (CDD-CESM), Cai 2023 (CMMD; **el primer autor es Cai, no Cui** como
-dicen algunos documentos del repo), Kashiwada 2025 (TOMPEI-CMMD, TCIA), Moreira 2012 (INbreast), Maier-Hein 2024, Manolakis 2025 y Nguyen 2026.
-BibTeX tomado de doi.org.
-
-## Compilar
-
-`sh "Entregable3/version 1/scripts/compilar_latex_docker.sh"` (Docker, imagen `texlive-ieee:local`). En Overleaf hay que subir `main.tex`, `biblio.bib`,
-`IEEEtran.cls` e `images/`.
+| Tablas I y IV, texto de detección y del sistema | `BreastMassFeatureExtraction/outputs/experiments/exp064_e4_saml/val/tabla.md` e `inbreast/val/tabla.md` (regla `propio`) |
+| Tabla III, Fig. 5c-d, texto de la Fase 2 | `exp064_e4_saml/dice_condicionado.json` (`TESIS/AUTONOMO/repo/scripts/e3_dice_condicionado.py`; bloques `fase2_mismas_cajas`, `caja_anotada`, `sistema_*`) |
+| Tabla II (10 detectores) | `exp057_prueba_unica_saml/val/tabla.md` y `exp059_inbreast/val/tabla.md`; tiempos y parámetros de `exp064_e4_saml/huella.json` |
+| Tabla V (huella) | `exp064_e4_saml/huella.json` (`scripts/e3_huella.py`); GFLOPs = 2 × MAC (`torch.utils.flop_counter`); entrenamiento de `docs/reproducir.md` |
+| Design rationale | `docs/resultados_tesis.md` §3a (cajas digitales, estilo película), §3c (tamaño del conjunto), §4 (elipse, codificador), §5 (A6 histograma, A7 FDA, H-3 ventana); `PLAN.md` A14 (SAM con caja exacta 0,837 / 0,780; con caja detectada −0,04 a −0,07) y A15 (+0,041); `exp041_factores_digital/tabla.csv` (Mammo-CLIP 0,842 / ImageNet 0,807 en CBIS; 0,688 / 0,719 en TOMPEI) |
+| Data integrity | `exp064_e4_saml/auditoria_fuga.json` (`scripts/e3_auditoria_fuga.py`); inventario N3 y validación cruzada anidada del umbral en `docs/capitulo_resultados.md` §6 |
+| Comparación con YOLO | `exp048_ultra_digital/tabla_ultra.json`, `exp041_factores_digital/tabla.csv`; H14 en `resultados_tesis.md` §5 |
+| Literatura | `docs/comparacion_literatura.md` (todo leído y con DOI comprobado); MassSeg: PDF en `Investigacionpreliminar/papers/` |
 
 ## Pendiente
 
-- El Word de resumen de actividades para la firma de Noel no se hizo (el script de la v5 es `build_entregable_docx.py`).
-- Push a GitHub: el servidor no tiene credenciales. Los commits están en la rama local `entregable3` de `MammographyVLM`.
-
-## Cambios del 18/11 (tarde)
-
-- Redacción con la gramática de MassSeg-Framework (Zambrano et al. 2026): "the proposed framework", "as shown in Fig.", "A detailed description... is provided below",
-  "It should be noted that...", párrafo de organización del paper y conclusiones al estilo del artículo.
-- Nueva subsección **Comparison with one-stage detectors**: YOLO11-L/X y RT-DETR-X entrenados con los mismos datos. Fuentes: `exp048_ultra_digital/tabla_ultra.json`
-  y `exp041_factores_digital/tabla.csv` (sensibilidad a 1 FP/img, acierto por centro); el conjunto mixto H14 sale de `resultados_tesis.md` §3b. No se usan
-  las cifras de la reimplementación de MassSeg (exp018) porque se midieron en la prueba de CBIS (octubre).
-- **Validación cruzada entre bases** declarada como protocolo: contribución 2, *Training and test sets*, resultados y conclusiones.
-- **HD95** explicado en métricas (percentil 95, por qué no el máximo, unidades: 171 px ≈ un lado de la caja; predicción vacía = 724 px) y discutido con IC
-  (`exp064_e4_saml/val/tabla.md`). No es comparable con el HD95 de MassSeg (marco de 640 × 640).
-
-## Cambios del 18/11 (noche): por fases, figuras de casos base y huella computacional
-
-- **Método dividido en fases**: Fase 1 detección (EfficientNet-B5 con pesos de Mammo-CLIP, FPN, RPN, cabeza RoI; Platt; WBF; umbral a 1 FP/img,
-  con la regla, el porqué y los umbrales de cada base) y Fase 2 segmentación (2a pseudo-etiquetado con SAM ViT-L, paso a paso; 2b U-Net).
-- **Dice condicionado a la detección** (Tabla III): Dice sobre las masas halladas por cada sistema, más la diferencia pareada en las masas que hallan
-  los dos. Se usa la detección de mayor puntuación que acierta, la misma del Dice de extremo a extremo. Fuente: `exp064_e4_saml/dice_condicionado.json`
-  (`scripts/e3_dice_condicionado.py`). **Ojo:** la fila "Dice, masses found" de la versión anterior (0,758 → 0,812 en TOMPEI) usaba la mejor detección
-  (cota optimista que mira la anotación). Ya no se usa; la cifra correcta es 0,721 → 0,791.
-- **Figuras nuevas** (`scripts/e3_figuras2.py`): `crossdataset.png` (protocolo y Dice por base), `workflow.png` (flujo por fases), `baselines.png`
-  (los 74 detectores y la comparación pareada de la segmentación), `differences.png` (casos donde difieren, con regla fija).
-- **Corrección en las figuras cualitativas**: el guion P9 dibujaba la línea base con el umbral de CBIS trasladado (regla a). Ahora usa la regla b,
-  igual que las tablas (`regla_propia` en `scripts/e3_figuras.py`).
-- **Huella computacional** (Tabla V): `exp064_e4_saml/huella.json` (`scripts/e3_huella.py`; 30 imágenes de TOMPEI val_ext, H200 en bf16, CPU con 8 hilos).
-  GFLOPs = 2 × MAC (`torch.utils.flop_counter`). MassSeg: su Tabla 3 (2,624 M parámetros; 3,307 GFLOPs).
+- **Push a GitHub**: el servidor no tiene credenciales. Los commits están en la rama local `entregable3` de `MammographyVLM`. Desde la laptop: `git push origin entregable3`.
+- **Firma de Noel** en el Word.
+- **INbreast**: confirmar el permiso; hasta entonces sus cifras llevan la marca en el `.tex`.
+- **Antes de abrir la prueba**: recongelar el candidato con los 4 detectores (`estado/congelado.json` sigue con los 10).

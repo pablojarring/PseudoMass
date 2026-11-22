@@ -332,30 +332,29 @@ def figura_baselines(ruta: Path) -> None:
          plt.Line2D([], [], marker="o", ls="", color=NARANJA, label="trained with VinDr-Mammo"),
          plt.Line2D([], [], marker="*", ls="", ms=11, color=NARANJA, mec="k", label="the four selected detectors")]
     fig.legend(handles=h, loc="upper center", ncol=3, fontsize=9.5, frameon=False, bbox_to_anchor=(0.5, 0.995))
-    # (c) Dice condicionado y (d) HD95 en masas halladas por ambos
+    # (c) y (d): Fase 2 como ente propio. Los dos segmentadores reciben las MISMAS cajas: (c) las de la Fase 1 propuesta, en las masas
+    # que halla (Dice condicionado a la deteccion); (d) la caja anotada (no depende del detector).
     nombres = list(c)
     xs = np.arange(len(nombres))
-    for k, (clave_b, clave_p, clave_ic, et, titulo) in enumerate((
-            ("dice_ambos_base", "dice_ambos_prop", "ic_dif_ambos", "Dice conditioned on detection", "(c) Dice of the masses found by both systems"),
-            ("hd95_ambos_base", "hd95_ambos_prop", "ic_dif_hd95_ambos", "HD95 (px, lower is better)", "(d) HD95 of the masses found by both systems"))):
+    for k, (bloque, titulo, nlab) in enumerate((
+            ("fase2_mismas_cajas", "(c) Phase 2 alone: Dice conditioned on detection, same Phase-1 boxes", True),
+            ("caja_anotada", "(d) Phase 2 alone: Dice with the annotated box", False))):
         a = fig.add_axes([0.06 + k * 0.48, 0.07, 0.42, 0.3])
-        vb = [c[n][clave_b] for n in nombres]
-        vp = [c[n][clave_p] for n in nombres]
-        a.bar(xs - 0.18, vb, 0.34, color=GRIS, label="Baseline (film-only cascade)")
-        a.bar(xs + 0.18, vp, 0.34, color=NARANJA, label="Proposed framework")
+        vb = [c[n][bloque]["base"] for n in nombres]
+        vp = [c[n][bloque]["prop"] for n in nombres]
+        a.bar(xs - 0.18, vb, 0.34, color=GRIS, label="Baseline segmenter (film only)")
+        a.bar(xs + 0.18, vp, 0.34, color=NARANJA, label="Proposed segmenter (+ SAM pseudo-masks)")
         for x, y0, y1, n in zip(xs, vb, vp, nombres):
-            lo, hi = c[n][clave_ic]
-            dif = y1 - y0
-            a.text(x, max(y0, y1) * 1.02, f"{dif:+.3f}" if k == 0 else f"{dif:+.1f}", ha="center", va="bottom", fontsize=8.6)
-            a.text(x, max(y0, y1) * 1.02 + (0.045 if k == 0 else 9), f"[{lo:+.3f}, {hi:+.3f}]" if k == 0 else f"[{lo:+.1f}, {hi:+.1f}]",
-                   ha="center", va="bottom", fontsize=7.2, color=GRIS)
-        a.set_xticks(xs, [f"{n}\n({c[n]['halladas_ambos']} masses)" for n in nombres], fontsize=8.5)
-        a.set_ylim(0.5 if k == 0 else 0, 1.0 if k == 0 else 145)
-        a.set_ylabel(et, fontsize=9.5)
-        a.set_title(titulo, fontsize=10.5)
+            lo, hi = c[n][bloque]["ic_dif"]
+            a.text(x, max(y0, y1) + 0.012, f"{y1 - y0:+.3f}", ha="center", va="bottom", fontsize=8.6)
+            a.text(x, max(y0, y1) + 0.052, f"[{lo:+.3f}, {hi:+.3f}]", ha="center", va="bottom", fontsize=7.2, color=GRIS)
+        a.set_xticks(xs, [f"{n}\n({c[n][bloque]['n']} masses)" for n in nombres], fontsize=8.5)
+        a.set_ylim(0.5, 1.0)
+        a.set_ylabel("Dice", fontsize=9.5)
+        a.set_title(titulo, fontsize=10)
         a.grid(axis="y", alpha=0.3)
         if k == 0:
-            a.legend(fontsize=8.5, loc="upper left", frameon=False)
+            a.legend(fontsize=8.2, loc="upper left", frameon=False)
     fig.savefig(ruta, dpi=200)
     plt.close(fig)
 
