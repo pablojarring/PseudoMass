@@ -1,0 +1,43 @@
+name: exp017_g2_01_0ae96635
+dataset: cbis_ddsm
+seed: 20260922
+split_from: exp002_segmentacion_roi_cbis
+images:
+  cache: cbis_detection_1536
+  long_side: 1536
+model:
+  arch: fasterrcnn_resnet50_fpn
+  weights: coco
+  init_from: exp017_pre_vindr_film
+training:
+  epochs: 24
+  batch_size: 2
+  accumulate: 2
+  lr: 0.01
+  warmup_steps: 200
+  workers: 6
+  skip_test: true
+evaluation:
+  fp_per_image:
+  - 0.25
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
+  bootstrap: 200
+segmenter:
+  config: exp005_lab_segmentacion.yaml
+  run: r1_enc_convnext_t
+  tta: true
+genome:
+  arch: r50
+  vindr: 'no'
+  ratio: 1.0
+  init: vindr_film
+  lr: 0.01
+  epochs: 24
+  ema: 0.0
+  cutout: 0.0
+  jitter: 0.0
+  trainable: 3
+  freeze: 0

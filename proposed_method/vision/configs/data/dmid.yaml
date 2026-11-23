@@ -1,0 +1,16 @@
+name: dmid
+role: desarrollo
+citation_key: Oza2024
+source:
+  paper_doi: 10.1007/s13534-023-00339-y
+  data_doi: 10.6084/m9.figshare.24522883.v2
+  license: CC BY 4.0
+layout:
+  metadata: raw/Metadata.xlsx
+  images: extract/tiff/TIFF Images
+  masks: extract/roi/ROI Masks
+  reports: extract/reports/Reports
+limitations:
+  - no publica identificador de paciente
+  - 8 bits en TIFF y en DICOM, sin pixel spacing
+  - no trae descriptor de forma, solo un proxy de margen de tres valores

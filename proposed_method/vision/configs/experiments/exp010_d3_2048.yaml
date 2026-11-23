@@ -1,0 +1,33 @@
+# Experimento 10 - OE2: ablacion del detector de la cascada sobre CBIS-DDSM (exp010_d3_2048).
+# Base: exp009 (Faster R-CNN R50-FPN, 1536 px). Cambia: {'images': {'cache': 'cbis_detection_2048', 'long_side': 2048}}.
+# El cuello de botella de la cascada es la deteccion (exp009): 21 % de masas sin encontrar.
+
+dataset: cbis_ddsm
+evaluation:
+  bootstrap: 200
+  fp_per_image:
+  - 0.25
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
+images:
+  cache: cbis_detection_2048
+  long_side: 2048
+model:
+  arch: fasterrcnn_resnet50_fpn
+  weights: coco
+name: exp010_d3_2048
+seed: 20260922
+segmenter:
+  config: exp005_lab_segmentacion.yaml
+  run: r1_enc_convnext_t
+  tta: true
+split_from: exp002_segmentacion_roi_cbis
+training:
+  accumulate: 2
+  batch_size: 2
+  epochs: 24
+  lr: 0.005
+  warmup_steps: 200
+  workers: 8

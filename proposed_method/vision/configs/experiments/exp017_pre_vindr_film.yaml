@@ -1,0 +1,25 @@
+# Experimento 17 (bucle 3) - preentrenamiento del detector en VinDr-Mammo con la simulacion
+# de pelicula de exp016 (domain.film). Igual que exp003 (R50-FPN, COCO, 1.280 px), pero cada
+# imagen de VinDr pasa por la transformacion antes de entrar al modelo. Sirve de punto de
+# partida ("init: vindr_film") para ajustar despues en CBIS-DDSM. Validacion: VinDr (transformada).
+name: exp017_pre_vindr_film
+dataset: vindr_mammo
+seed: 20260922
+images:
+  cache: vindr_detection_1280
+  long_side: 1280
+  transform: film
+model:
+  arch: fasterrcnn_resnet50_fpn
+  weights: coco
+training:
+  epochs: 24
+  batch_size: 2
+  accumulate: 2
+  lr: 0.005
+  warmup_steps: 200
+  workers: 8
+  skip_test: true
+evaluation:
+  fp_per_image: [0.25, 0.5, 1.0, 2.0, 4.0]
+  bootstrap: 200

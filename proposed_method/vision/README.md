@@ -1,22 +1,36 @@
 # proposed_method/vision/ — Pablo
 
-- **Entrada**: imágenes de `data/vision/processed/`.
-- **Salida**: `results/visNNN/findings_<split>.jsonl` en formato `interface/`, con
-  `source = "proposed/visNNN"`, además de las métricas del experimento.
+Código del método propuesto en la tesis (Entregable 3, versión 3, 22/11/2026):
+detección y segmentación de masas en mamografía. El sistema final es
+**E_4 + `c_saml`**, evaluado en `exp064_e4_saml`. El documento está en
+[`entregables/entregable3/`](../../entregables/entregable3/).
 
-## Etapas previstas
+## Qué hay aquí
 
-1. **Detección** de masas.
-2. **Segmentación** de cada masa detectada.
-3. **Caracterización BI-RADS** (forma, margen, densidad, categoría).
-4. **Extracción de características**: comparar familias de extractores según cuánto
-   de la información útil llega al LLM (campo `features` del contrato).
+| Ruta | Qué es |
+|---|---|
+| `src/massfeat/` | Paquete principal: datos y particiones, detectores, segmentación, evaluación y estadística |
+| `src/massfeat/autonomo/` | Etapa final de la tesis: segmentador con pseudo-máscaras de SAM (`pseudo_sam.py`), cascada detección → segmentación (`cascada_val.py`, `evaluar_seg.py`), prueba única (`prueba_unica.py`) y auditorías |
+| `src/detmax/` | Conjunto de detectores: WBF (`fuse.py`), reajuste de la caja con la máscara (`refine.py`), métricas COCO/FROC (`metrics.py`) y entrenamiento YOLO/RT-DETR. Ver su README |
+| `configs/experiments/` | Una configuración YAML por experimento |
+| `scripts/` | Guiones de cada experimento. Los del Entregable 3: `e4_saml_val.sh` (sistema final en validación), `apertura_prueba.sh` (prueba única), `e3_*.py` (figuras y auditorías) |
+| `scripts/detmax/` | Guiones del conjunto de detectores |
+| `tests/` | Pruebas unitarias (`pytest`) |
+| `docs/` | Capítulos de métodos y resultados, protocolo de la prueba, procedencia de los datos |
+| `notebooks/demo_cascada.ipynb` | Demostración de la cascada con imágenes de CBIS-DDSM |
+| `README_massfeat.md` | README original del paquete (incluye la etapa anterior de extracción de características) |
 
-Cuando `src/` crezca, se puede dividir por etapa: `detection/`, `segmentation/`,
-`birads/`, `features/`. De momento, empezar simple.
+## Instalar y probar
 
-## Registro de experimentos
+```bash
+cd proposed_method/vision
+python -m pip install -e ".[deep,seg,dev]"   # instala massfeat y detmax
+python -m pytest
+```
 
-| ID     | Config               | Descripción breve | Resultado principal | ¿Hallazgos exportados? |
-|--------|----------------------|-------------------|---------------------|------------------------|
-| vis001 | `configs/vis001.yaml` | [...]             | [...]               | [ ]                    |
+## Qué no está en el repositorio
+
+- **Las mamografías** (CBIS-DDSM, VinDr-Mammo, TOMPEI-CMMD, CDD-CESM e INbreast) y sus derivados, por tamaño y licencia. La ruta de cada base va en `configs/paths.yaml`, que se crea a partir de `configs/paths.example.yaml`.
+- **Los pesos entrenados** y las salidas de los experimentos (`outputs/`).
+- Algunos guiones tienen fijas las rutas absolutas del servidor donde se corrió (`/home/pdjarrin/...`). Para reproducirlos en otra máquina hay que cambiar esas rutas.
+- El código de `exp056` se corrió fuera de git y no está aquí (ver `docs/capitulo_resultados.md`).

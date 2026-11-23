@@ -1,0 +1,39 @@
+# Experimento 6 - OE3: que embedding de la masa deberia recibir el modelo de lenguaje
+#
+# Mismo protocolo que exp001 (validacion cruzada 5x5 agrupada por paciente,
+# sonda lineal identica, mascara anotada), ahora con LAS CUATRO familias y con
+# las decisiones de agrupamiento como ablaciones:
+#   - DINOv2: token CLS frente a promedio de parches dentro de la mascara.
+#   - Mammo-CLIP: promedio dentro de la mascara frente a ventana entera; b5 frente a b2.
+#   - Combinaciones: descriptores explicitos + el mejor profundo (lo explicito
+#     aporta forma del contorno, que las redes congeladas apenas codifican).
+# Los extractores ya calculados en exp001 se recalculan aqui (cache propia).
+
+name: exp006_embeddings
+dataset: cbis_ddsm
+patches: cbis_ddsm_patches
+seed: 20260922
+n_jobs: 24
+
+extractors:
+  - {name: shape_texture, label: explicitos, device: cpu, workers: 32}
+  - {name: cnn_resnet50, label: resnet50_imagenet, device: cuda}
+  - {name: dinov2, label: dinov2_mascara, device: cuda, pooling: mask}
+  - {name: dinov2, label: dinov2_cls, device: cuda, pooling: cls}
+  - {name: mammo_clip, label: mammoclip_b5_mascara, device: cuda, pooling: mask}
+  - {name: mammo_clip, label: mammoclip_b5_global, device: cuda, pooling: global}
+  - {name: mammo_clip, label: mammoclip_b2_mascara, device: cuda, pooling: mask, variant: b2}
+  - {name: combo, label: explicitos+mammoclip_b5, combine: [explicitos, mammoclip_b5_mascara]}
+  - {name: combo, label: explicitos+dinov2, combine: [explicitos, dinov2_mascara]}
+
+cv:
+  folds: 5
+  repeats: 5
+  stratify: target
+  group_by: patient_id
+
+options:
+  targets: [shape, margin, malignant]
+  classifier: logistic_regression
+  statistical_test: wilcoxon
+  multiple_comparison_correction: holm

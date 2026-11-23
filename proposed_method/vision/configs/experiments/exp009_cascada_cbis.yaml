@@ -1,0 +1,35 @@
+# Experimento 9 - OE2: cascada detector -> segmentador sobre CBIS-DDSM completa
+#
+# El Dice realista: el detector busca la masa en la mamografia entera, de su
+# caja sale la ventana y el segmentador del laboratorio la delinea. Se compara
+# con el Dice oraculo (ventana desde la caja anotada). Ver detection/cbis_cascade.py.
+# Particion: la de exp002 (validacion agrupada por paciente), prueba oficial.
+# CBIS-DDSM (masas) no trae imagenes negativas: FP/imagen solo sobre imagenes con masa.
+
+name: exp009_cascada_cbis
+dataset: cbis_ddsm
+seed: 20260922
+split_from: exp002_segmentacion_roi_cbis
+
+images:
+  cache: cbis_detection_1536
+  long_side: 1536
+
+model:
+  arch: fasterrcnn_resnet50_fpn
+  weights: coco
+
+training:
+  epochs: 24
+  batch_size: 2
+  accumulate: 2
+  lr: 0.005
+  warmup_steps: 200
+  workers: 8
+
+evaluation:
+  fp_per_image: [0.25, 0.5, 1.0, 2.0, 4.0]
+  bootstrap: 200
+
+# Segmentador de la cascada: se actualiza con el ganador del laboratorio.
+segmenter: {config: exp005_lab_segmentacion.yaml, run: r1_enc_convnext_t, tta: true}   # ganador del laboratorio (21/10)

@@ -1,0 +1,42 @@
+# Experimento 3 - OE2
+#
+# Primer detector de masas sobre la mamografia COMPLETA, con VinDr-Mammo. Es el
+# escenario realista que exp002 evito a proposito: el modelo no recibe la
+# localizacion, y casi todas las imagenes no tienen masa. El resultado se
+# reporta como FROC (sensibilidad frente a falsos positivos por imagen) sobre la
+# prueba oficial entera, 4.000 imagenes y 237 masas.
+#
+# Un solo modelo (Faster R-CNN con ResNet-50 FPN, preentrenado en COCO): es la
+# linea base de deteccion, no una comparacion de arquitecturas. VinDr no trae
+# mascaras, forma ni margen; este experimento solo mide localizacion.
+#
+# Pasos:  massfeat det-prepare <este yaml>   (CPU, decodifica y cachea)
+#         massfeat det-train   <este yaml>   (GPU, entrena y mide en prueba)
+
+name: exp003_detector_vindr
+dataset: vindr_mammo
+seed: 20260922
+
+images:
+  cache: vindr_detection_1280   # clave de paths.yaml
+  long_side: 1280               # lado mayor tras reducir; las masas de ~350 px quedan en ~100
+
+data:
+  val_fraction: 0.10            # de los estudios de entrenamiento, agrupado por estudio
+  train_negatives: 1500         # imagenes sin masa, fijas, elegidas al azar con la semilla
+
+model:
+  arch: fasterrcnn_resnet50_fpn
+  weights: coco
+
+training:
+  epochs: 24
+  batch_size: 2
+  accumulate: 2                 # lote efectivo 4
+  lr: 0.005                     # 0,02 por cada 16 imagenes es la receta de torchvision; lote efectivo 4
+  warmup_steps: 200
+  workers: 8
+
+evaluation:
+  fp_per_image: [0.25, 0.5, 1.0, 2.0, 4.0]
+  bootstrap: 200

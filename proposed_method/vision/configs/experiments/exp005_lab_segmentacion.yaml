@@ -1,0 +1,75 @@
+# Experimento 5 - OE2 y OE3: laboratorio de segmentacion
+#
+# Ronda 1: linea base reproducida dentro del laboratorio y una ablacion por
+# variable. Misma particion que exp002 (split.csv), mismos parches, 60 epocas.
+# Cada corrida sale con segmentacion, contorno, explicabilidad (con fidelidad)
+# y sonda del embedding. Ver src/massfeat/detection/seg_lab.py.
+#
+# La epoca se elige por Dice con ventana DESPLAZADA en validacion: es la cifra
+# que exige localizar, no la que regala el centrado.
+#
+# Rondas siguientes: el bucle de Claude anade corridas al final de `runs`
+# combinando lo que mejore en validacion, y repite lo prometedor con 3 semillas.
+
+name: exp005_lab_segmentacion
+patches: cbis_ddsm_patches
+split_from: exp002_segmentacion_roi_cbis
+seed: 20260922
+explain_n: 64
+
+training:
+  epochs: 60
+  batch_size: 16
+  lr: 0.0003
+  workers: 8
+
+runs:
+  # --- ronda 1 ---
+  - {name: r1_base, arch: Unet, encoder: resnet34}
+  - {name: r1_loss_focal_tversky, arch: Unet, encoder: resnet34, loss: focal_tversky}
+  - {name: r1_loss_boundary, arch: Unet, encoder: resnet34, loss: bce_dice_boundary}
+  - {name: r1_aug_strong, arch: Unet, encoder: resnet34, aug: strong}
+  - {name: r1_multitask, arch: Unet, encoder: resnet34, multitask: 0.3}
+  - {name: r1_enc_effb4, arch: Unet, encoder: efficientnet-b4}
+  - {name: r1_enc_convnext_t, arch: Unet, encoder: tu-convnext_tiny}
+  - {name: r1_unetpp_mt, arch: UnetPlusPlus, encoder: resnet34, multitask: 0.3}
+  - {name: r1_tta, arch: Unet, encoder: resnet34, tta: true}
+  # --- ronda 1b: preentrenamiento de dominio (mismo codificador, distinto origen de pesos) ---
+  - {name: r1_effb5_imagenet, arch: Unet, encoder: efficientnet-b5}
+  - {name: r1_effb5_mammoclip, arch: Unet, encoder: efficientnet-b5, weights: mammo_clip_b5}
+  - {name: r1_effb2_mammoclip, arch: Unet, encoder: efficientnet-b2, weights: mammo_clip_b2}
+  - {name: r1_effb5_mammoclip_mt, arch: Unet, encoder: efficientnet-b5, weights: mammo_clip_b5, multitask: 0.3}
+  # --- ronda 2: ruido entre semillas de la base y de los candidatos, y multitarea suave ---
+  - {name: r2_base_s2, arch: Unet, encoder: resnet34, seed: 2}
+  - {name: r2_base_s3, arch: Unet, encoder: resnet34, seed: 3}
+  - {name: r2_effb2_mammoclip_s2, arch: Unet, encoder: efficientnet-b2, weights: mammo_clip_b2, seed: 2}
+  - {name: r2_effb2_mammoclip_s3, arch: Unet, encoder: efficientnet-b2, weights: mammo_clip_b2, seed: 3}
+  - {name: r2_convnext_t_s2, arch: Unet, encoder: tu-convnext_tiny, seed: 2}
+  - {name: r2_convnext_t_s3, arch: Unet, encoder: tu-convnext_tiny, seed: 3}
+  - {name: r2_effb5_imagenet_s2, arch: Unet, encoder: efficientnet-b5, seed: 2}
+  - {name: r2_effb5_imagenet_s3, arch: Unet, encoder: efficientnet-b5, seed: 3}
+  - {name: r2_effb2_mammoclip_mt01, arch: Unet, encoder: efficientnet-b2, weights: mammo_clip_b2, multitask: 0.1}
+  - {name: r2_effb2_mammoclip_mt03, arch: Unet, encoder: efficientnet-b2, weights: mammo_clip_b2, multitask: 0.3}
+  # --- ronda 3: sobre el ganador de la ronda 2 (ConvNeXt-T: mejor contorno y Dice desplazado) ---
+  - {name: r3_convnext_s, arch: Unet, encoder: tu-convnext_small}
+  - {name: r3_convnext_s_s2, arch: Unet, encoder: tu-convnext_small, seed: 2}
+  - {name: r3_convnext_s_s3, arch: Unet, encoder: tu-convnext_small, seed: 3}
+  - {name: r3_convnext_t_boundary, arch: Unet, encoder: tu-convnext_tiny, loss: bce_dice_boundary}
+  - {name: r3_convnext_t_boundary_s2, arch: Unet, encoder: tu-convnext_tiny, loss: bce_dice_boundary, seed: 2}
+  - {name: r3_convnext_t_boundary_s3, arch: Unet, encoder: tu-convnext_tiny, loss: bce_dice_boundary, seed: 3}
+  # --- bucle 2: curva de aprendizaje del segmentador ganador (ConvNeXt-T), fraccion de pacientes ---
+  - {name: lc_convnext_t_f25, arch: Unet, encoder: tu-convnext_tiny, train_fraction: 0.25}
+  - {name: lc_convnext_t_f25_s2, arch: Unet, encoder: tu-convnext_tiny, train_fraction: 0.25, seed: 2}
+  - {name: lc_convnext_t_f50, arch: Unet, encoder: tu-convnext_tiny, train_fraction: 0.5}
+  - {name: lc_convnext_t_f50_s2, arch: Unet, encoder: tu-convnext_tiny, train_fraction: 0.5, seed: 2}
+  - {name: lc_convnext_t_f75, arch: Unet, encoder: tu-convnext_tiny, train_fraction: 0.75}
+  - {name: lc_convnext_t_f75_s2, arch: Unet, encoder: tu-convnext_tiny, train_fraction: 0.75, seed: 2}
+  # --- exp023 (23/10): los dos mejores casos base de exp002, con el protocolo del laboratorio y 3 semillas ---
+  # exp002 los midio con ventana centrada y una semilla (U-Net++ 0,835; U-Net sin preentrenar 0,832 en prueba);
+  # aqui salen con Dice desplazado, F1 de borde y explicabilidad, comparables con ConvNeXt-T.
+  - {name: b4_unetpp_r34, arch: UnetPlusPlus, encoder: resnet34}
+  - {name: b4_unetpp_r34_s2, arch: UnetPlusPlus, encoder: resnet34, seed: 2}
+  - {name: b4_unetpp_r34_s3, arch: UnetPlusPlus, encoder: resnet34, seed: 3}
+  - {name: b4_unet_r34_scratch, arch: Unet, encoder: resnet34, weights: null}
+  - {name: b4_unet_r34_scratch_s2, arch: Unet, encoder: resnet34, weights: null, seed: 2}
+  - {name: b4_unet_r34_scratch_s3, arch: Unet, encoder: resnet34, weights: null, seed: 3}

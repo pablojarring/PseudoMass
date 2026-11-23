@@ -1,0 +1,34 @@
+# Experimento 7 - OE3: como agrupar el embedding de la masa (sobre DINOv2, ganador de exp006)
+#
+# Hipotesis de docs/embedding_vlm.md: el promedio dentro de la mascara borra la
+# geometria del contorno, que es donde viven forma y margen. Se prueba:
+#   - region: interior / banda del contorno / interior+banda / +8 sectores angulares
+#   - profundidad: ultima capa frente a 4 capas (1/4, 1/2, 3/4, final)
+#   - escala del modelo (small, base, large) y resolucion (448 frente a 518)
+# Mismo protocolo que exp001/exp006. Ojo: las variantes con mas dimensiones
+# tienen ventaja de capacidad; la sonda es la misma regresion logistica con C=0,1.
+
+name: exp007_embedding_dinov2_pooling
+dataset: cbis_ddsm
+patches: cbis_ddsm_patches
+seed: 20260922
+n_jobs: 24
+
+extractors:
+  - {name: dinov2, label: base_mascara, device: cuda, pooling: mask}
+  - {name: dinov2, label: base_banda, device: cuda, pooling: band}
+  - {name: dinov2, label: base_mascara+banda, device: cuda, pooling: mask+band}
+  - {name: dinov2, label: base_mascara+banda+sectores, device: cuda, pooling: mask+band+sectors}
+  - {name: dinov2, label: base_multicapa_mascara, device: cuda, pooling: mask, layers: multi}
+  - {name: dinov2, label: base_multicapa_mascara+banda, device: cuda, pooling: mask+band, layers: multi}
+  - {name: dinov2, label: base_518_mascara, device: cuda, pooling: mask, image_size: 518}
+  - {name: dinov2, label: small_mascara, device: cuda, pooling: mask, size: small}
+  - {name: dinov2, label: large_mascara, device: cuda, pooling: mask, size: large}
+
+cv: {folds: 5, repeats: 5, stratify: target, group_by: patient_id}
+
+options:
+  targets: [shape, margin, malignant]
+  classifier: logistic_regression
+  statistical_test: wilcoxon
+  multiple_comparison_correction: holm

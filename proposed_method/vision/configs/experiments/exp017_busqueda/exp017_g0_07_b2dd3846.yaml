@@ -1,0 +1,43 @@
+name: exp017_g0_07_b2dd3846
+dataset: cbis_ddsm
+seed: 20260922
+split_from: exp002_segmentacion_roi_cbis
+images:
+  cache: cbis_detection_1536
+  long_side: 1536
+model:
+  arch: fasterrcnn_efficientnet_b5
+  weights: mammo_clip_b5
+  freeze_stages: 5
+training:
+  epochs: 24
+  batch_size: 2
+  accumulate: 2
+  lr: 0.005
+  warmup_steps: 200
+  workers: 6
+  skip_test: true
+evaluation:
+  fp_per_image:
+  - 0.25
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
+  bootstrap: 200
+segmenter:
+  config: exp005_lab_segmentacion.yaml
+  run: r1_enc_convnext_t
+  tta: true
+genome:
+  arch: effb5_mc
+  vindr: 'no'
+  ratio: 1.0
+  init: coco
+  lr: 0.005
+  epochs: 24
+  ema: 0.0
+  cutout: 0.0
+  jitter: 0.0
+  trainable: 3
+  freeze: 5

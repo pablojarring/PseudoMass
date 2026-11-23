@@ -1,0 +1,35 @@
+# Experimento 8 - OE3: entrenar el embedding para que conserve forma y margen
+#
+# DINOv2 ViT-B/14 (el mejor congelado en exp006) con cabezas de forma, margen y
+# malignidad sobre el promedio de tokens dentro de la mascara. Ver
+# src/massfeat/features/attribute_finetune.py. Particion oficial (validacion de
+# exp002); epoca y temperatura elegidas en validacion. Prueba con mascara
+# anotada y con la predicha por exp005/r1_base.
+
+name: exp008_atributos_dinov2
+runner: attr-run
+patches: cbis_ddsm_patches
+split_from: exp002_segmentacion_roi_cbis
+segmenter: {experiment: exp005_lab_segmentacion, run: r1_base}
+seed: 20260922
+
+training:
+  epochs: 30
+  batch_size: 32
+  lr_backbone: 0.00002
+  lr_heads: 0.001
+
+runs:
+  - {name: a0_congelado_sonda_lineal, baseline: true}
+  - {name: a1_cabezas_congelado, train_blocks: 0}
+  - {name: a2_ultimos4, train_blocks: 4}
+  - {name: a3_ultimos8, train_blocks: 8}
+  - {name: a4_completo, train_blocks: 12}
+  - {name: a5_ultimos4_sin_malignidad, train_blocks: 4, malignant_weight: 0.0}
+  # --- semillas: la diferencia con la linea base (+0,03-0,05) es del orden del ruido ---
+  - {name: a1_cabezas_congelado_s2, train_blocks: 0, seed: 2}
+  - {name: a1_cabezas_congelado_s3, train_blocks: 0, seed: 3}
+  - {name: a4_completo_s2, train_blocks: 12, seed: 2}
+  - {name: a4_completo_s3, train_blocks: 12, seed: 3}
+  - {name: a5_ultimos4_sin_malignidad_s2, train_blocks: 4, malignant_weight: 0.0, seed: 2}
+  - {name: a5_ultimos4_sin_malignidad_s3, train_blocks: 4, malignant_weight: 0.0, seed: 3}

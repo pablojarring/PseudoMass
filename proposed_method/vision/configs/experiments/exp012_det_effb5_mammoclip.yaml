@@ -1,0 +1,33 @@
+# Experimento 12 - bucle 2: backbone preentrenado en mamografia para el detector.
+# Faster R-CNN con codificador EfficientNet-B5 y FPN nuevo; mismo detector con pesos
+# Mammo-CLIP (UPMC) o ImageNet, para aislar el efecto del preentrenamiento de dominio.
+
+dataset: cbis_ddsm
+evaluation:
+  bootstrap: 200
+  fp_per_image:
+  - 0.25
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
+images:
+  cache: cbis_detection_1536
+  long_side: 1536
+model:
+  arch: fasterrcnn_efficientnet_b5
+  weights: mammo_clip_b5
+name: exp012_det_effb5_mammoclip
+seed: 20260922
+segmenter:
+  config: exp005_lab_segmentacion.yaml
+  run: r1_base
+  tta: false
+split_from: exp002_segmentacion_roi_cbis
+training:
+  accumulate: 2
+  batch_size: 2
+  epochs: 24
+  lr: 0.005
+  warmup_steps: 200
+  workers: 8

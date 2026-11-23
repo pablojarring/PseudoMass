@@ -1,0 +1,52 @@
+# exp042 (13/11/2026): detector pelicula + cajas digitales de VinDr. skip_test: la prueba esta bloqueada.
+dataset: cbis_ddsm
+evaluation:
+  bootstrap: 200
+  fp_per_image:
+  - 0.25
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
+genome:
+  arch: effb5_mc
+  cutout: 0.1
+  ema: 0.998
+  epochs: 24
+  freeze: 0
+  init: coco
+  jitter: 0.0
+  lr: 0.01
+  ratio: 1.0
+  trainable: 3
+  vindr: none
+images:
+  cache: cbis_detection_1536
+  extra_train:
+  - cache: vindr_detection_1280
+    ratio: 1.0
+    roles:
+    - train
+    - val
+    transform: none
+  long_side: 1536
+model:
+  arch: fasterrcnn_efficientnet_b5
+  weights: mammo_clip_b5
+name: exp042_vd_cut_s11
+seed: 11
+segmenter:
+  config: exp005_lab_segmentacion.yaml
+  run: r1_enc_convnext_t
+  tta: true
+split_from: exp002_segmentacion_roi_cbis
+training:
+  accumulate: 2
+  batch_size: 2
+  ema: 0.998
+  epochs: 24
+  lr: 0.01
+  skip_test: true
+  warmup_steps: 200
+  workers: 6
+  cutout: 0.1

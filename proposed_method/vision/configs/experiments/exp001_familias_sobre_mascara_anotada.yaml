@@ -1,0 +1,40 @@
+# Experimento 1 - OE3
+#
+# Compara familias de extraccion sobre la masa ya segmentada, usando la mascara
+# anotada en lugar de un detector. Eso aisla la pregunta de la tesis, que es
+# cuanta informacion conserva cada representacion, del error que introduciria un
+# detector todavia sin ajustar. El detector entra en el experimento siguiente.
+#
+# Protocolo (19/10/2026): validacion cruzada 5x5 agrupada por paciente sobre las
+# 1.6xx masas con parche, en lugar del 70/10/20 que tenia el borrador. Motivo:
+# Wilcoxon sobre 5 pliegues tiene p minimo de 0,0625 (exacto, bilateral) y nunca
+# puede salir significativo; con 5 repeticiones de 5 pliegues hay 25 pares. Los
+# 25 pares NO son independientes (comparten datos), asi que el p-valor es
+# orientativo: la lectura principal es la diferencia de medias con su intervalo.
+#
+# Comparable con la sonda lineal de exp002: mismos parches, misma ventana central
+# de 512 px, mismo clasificador. Alli el entrenamiento era el oficial y la prueba
+# el oficial; aqui todo el conjunto rota por los pliegues.
+
+name: exp001_familias_sobre_mascara_anotada
+dataset: cbis_ddsm
+patches: cbis_ddsm_patches
+seed: 20260922
+
+extractors:
+  - {name: shape_texture, device: cpu, workers: 32}
+  - {name: cnn_resnet50, device: cuda}
+  # - dinov2       # pendiente: pesos y decidir CLS o promedio de parches
+  # - mammo_clip   # pendiente: checkpoint
+
+cv:
+  folds: 5
+  repeats: 5
+  stratify: target           # estratifica por la etiqueta que se predice
+  group_by: patient_id       # nunca dos vistas de una paciente a ambos lados
+
+options:
+  targets: [shape, margin, malignant]   # malignant es secundario, para comparar con exp002
+  classifier: logistic_regression       # C=0.1, class_weight=balanced, sin ajustar en prueba
+  statistical_test: wilcoxon
+  multiple_comparison_correction: holm  # entre los tres objetivos

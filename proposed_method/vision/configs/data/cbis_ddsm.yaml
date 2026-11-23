@@ -1,0 +1,17 @@
+name: cbis_ddsm
+role: principal
+citation_key: Lee2017
+source:
+  paper_doi: 10.1038/sdata.2017.177
+  collection: https://www.cancerimagingarchive.net/collection/cbis-ddsm/
+layout:
+  csv_subdir: metadata-csv
+  csv_files:
+    - mass_case_description_train_set.csv
+    - mass_case_description_test_set.csv
+notes:
+  - descargar solo el subconjunto de masas (recortes y mascaras), no la coleccion completa
+  - los PatientID cuelgan de un subdirectorio, no de la raiz
+limitations:
+  - digitaliza mamografia de pelicula, no adquisicion digital directa
+  - no trae informe de radiologo

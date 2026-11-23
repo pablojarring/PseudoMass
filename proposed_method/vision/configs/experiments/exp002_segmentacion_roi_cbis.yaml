@@ -1,0 +1,34 @@
+# Experimento 2 - OE2
+#
+# Primera linea base de segmentacion de masas, a nivel de ROI: el modelo recibe
+# una ventana alrededor de la masa (la caja sale de la anotacion) y la delinea.
+# Sirve para tres cosas: tener un numero propio con el que comparar los de la
+# literatura, ver que arquitectura conviene antes de invertir en un metodo
+# propio, y producir las mascaras predichas que necesita el experimento 3.
+#
+# Los cuatro modelos comparten datos, particion, perdida y calendario. Lo unico
+# que cambia es la arquitectura, que es la variable que se compara.
+
+name: exp002_segmentacion_roi_cbis
+dataset: cbis_ddsm
+patches: cbis_ddsm_patches
+seed: 20260922
+
+split:
+  test: oficial            # la particion que publica CBIS-DDSM
+  val_fraction: 0.15       # del entrenamiento oficial, agrupado por paciente
+
+training:
+  epochs: 80
+  batch_size: 16
+  lr: 0.0003
+
+models:
+  # U-Net clasico con codificador convolucional: la referencia obligada.
+  - {name: unet_resnet34, arch: Unet, encoder: resnet34}
+  # Misma U-Net sin preentrenamiento: mide cuanto aporta ImageNet.
+  - {name: unet_resnet34_scratch, arch: Unet, encoder: resnet34, weights: null}
+  # Conexiones de salto anidadas.
+  - {name: unetpp_resnet34, arch: UnetPlusPlus, encoder: resnet34}
+  # Codificador transformador jerarquico.
+  - {name: segformer_mitb2, arch: Segformer, encoder: mit_b2}

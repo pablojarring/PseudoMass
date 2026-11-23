@@ -1,0 +1,36 @@
+# --- datos y productos -------------------------------------------------
+# Las mamografias viven fuera del repositorio. Ver configs/paths.example.yaml.
+outputs/
+# Solo la carpeta 'data' de la raiz. Sin la barra inicial git excluiria tambien
+# src/massfeat/data/ y configs/data/, que son codigo y configuracion.
+/data/
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.tar
+*.dcm
+*.tif
+*.tiff
+
+# Rutas locales: cada maquina guarda los datos en un sitio distinto.
+configs/paths.yaml
+
+# --- python ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- sistema -----------------------------------------------------------
+.DS_Store
+Thumbs.db
+.venv-yolo/
+runs/

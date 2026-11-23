@@ -1,0 +1,18 @@
+# Experimento 4 - OE2
+#
+# Los cuatro segmentadores de exp002, entrenados en CBIS-DDSM (pelicula
+# digitalizada), aplicados SIN reentrenar a las 1.226 masas de VinDr-Mammo
+# (mamografia digital directa). exp002 hizo esto solo con unet_resnet34; aqui se
+# repite con los cuatro, con la misma ventana construida desde la caja anotada.
+#
+# VinDr no trae mascaras, asi que no hay Dice: se mide la coherencia entre la
+# caja de la mascara predicha y la caja del radiologo. Para tener con que
+# compararla, se calcula igual sobre la prueba de CBIS-DDSM con su caja anotada.
+# El resultado de unet_resnet34 debe reproducir el de exp002 (control).
+
+name: exp004_transferencia_vindr
+source_experiment: exp002_segmentacion_roi_cbis.yaml
+dataset: vindr_mammo
+models: [unet_resnet34, unet_resnet34_scratch, unetpp_resnet34, segformer_mitb2]
+window: {size: 768, context: 3.0}
+batch_size: 8

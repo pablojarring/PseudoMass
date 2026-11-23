@@ -1,0 +1,38 @@
+# Experimento 13 - bucle 2: mas muestras de otra base. Detector entrenado con CBIS-DDSM +
+# VinDr-Mammo (entrenamiento y validacion de VinDr, con sus imagenes negativas).
+# Validacion y prueba: solo CBIS-DDSM, comparables con exp009.
+
+dataset: cbis_ddsm
+evaluation:
+  bootstrap: 200
+  fp_per_image:
+  - 0.25
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
+images:
+  cache: cbis_detection_1536
+  long_side: 1536
+  extra_train:
+  - cache: vindr_detection_1280
+    roles:
+    - train
+    - val
+model:
+  arch: fasterrcnn_resnet50_fpn
+  weights: coco
+name: exp013_det_cbis_vindr
+seed: 20260922
+segmenter:
+  config: exp005_lab_segmentacion.yaml
+  run: r1_base
+  tta: false
+split_from: exp002_segmentacion_roi_cbis
+training:
+  accumulate: 2
+  batch_size: 2
+  epochs: 24
+  lr: 0.005
+  warmup_steps: 200
+  workers: 8
