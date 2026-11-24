@@ -1,16 +1,39 @@
-# Datos (pesados y con licencias que no permiten redistribuirlos)
-data/*/raw/*
-data/*/processed/*
-!data/**/.gitkeep
+# --- datos y productos ---------------------------------------------------
+# Las mamografias y lo que se genera con ellas viven fuera del repositorio
+# (tamano y licencias). Las rutas se declaran en configs/paths.yaml.
+outputs/
+runs/
+/data/
+*.npy
+*.npz
+*.dcm
+*.tif
+*.tiff
 
 # Pesos de modelos y checkpoints
 *.pt
 *.pth
 *.ckpt
 *.safetensors
+*.tar
 
-# Python y notebooks
+# Rutas locales: cada maquina guarda los datos en un sitio distinto.
+configs/paths.yaml
+configs/entorno.local.sh
+
+# --- python ------------------------------------------------------------
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+build/
+dist/
 .venv/
+.venv-yolo/
+venv/
+.pytest_cache/
+.ruff_cache/
 .ipynb_checkpoints/
+
+# --- sistema -----------------------------------------------------------
+.DS_Store
+Thumbs.db
