@@ -32,6 +32,8 @@ from pathlib import Path
 
 import numpy as np
 
+from pseudomass import rutas
+
 # Valores posibles de cada gen. El primero de cada lista es el de la linea base (exp009).
 SPACE = {
     "arch": ["r50", "r50v2", "effb5_mc", "effb5_in"],
@@ -137,7 +139,7 @@ class Runner:
                 options = [g for g in self.gpus if load[g] < self.per_gpu and free.get(g, 0) >= need + 4000]
                 if options:
                     gpu = max(options, key=lambda g: (free[g] - 30000 * load[g]))
-                    log_file = open(self.root / "outputs" / "experiments" / f"{name}_train.log", "a")
+                    log_file = open(rutas.experimentos() / f"{name}_train.log", "a")
                     env = os.environ | {"CUDA_VISIBLE_DEVICES": str(gpu), "PYTHONUNBUFFERED": "1"}
                     proc = subprocess.Popen([sys.executable, "-m", "pseudomass.cli", "det-train", str(cfg), "--label", name],
                                             cwd=self.root, env=env, stdout=log_file, stderr=subprocess.STDOUT)
@@ -151,7 +153,7 @@ class Runner:
 
 def fitness(root: Path, name: str) -> float | None:
     """Mejor sensibilidad media de validacion de una corrida terminada (None si fallo)."""
-    run = Path(root) / "outputs" / "experiments" / name / "faster_rcnn_r50_fpn"
+    run = rutas.experimento(name) / "faster_rcnn_r50_fpn"
     summary = run / "summary.json"
     if not summary.exists():
         return None
@@ -202,7 +204,7 @@ def run(root: Path, gpus: list[int], per_gpu: int = 3, max_generations: int = 3,
     root = Path(root)
     cfg_dir = root / "configs" / "experiments" / "exp017_busqueda"
     cfg_dir.mkdir(parents=True, exist_ok=True)
-    out = root / "outputs" / "experiments" / "exp017_busqueda"
+    out = rutas.experimento("exp017_busqueda")
     out.mkdir(parents=True, exist_ok=True)
     state_file = out / "search_state.json"
     state = json.loads(state_file.read_text()) if state_file.exists() else {"evaluated": {}, "generations": []}

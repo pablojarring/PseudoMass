@@ -86,6 +86,8 @@ def candidates(root: Path) -> list[tuple[str, Path]]:
     """Detectores de CBIS-DDSM a 1.536 px ya entrenados: nombre y config."""
     import yaml
 
+    from pseudomass import rutas
+
     cfgs = []
     for path in sorted((root / "configs" / "experiments").glob("**/*.yaml")):
         try:
@@ -96,7 +98,7 @@ def candidates(root: Path) -> list[tuple[str, Path]]:
             continue
         if cfg.get("images", {}).get("cache") != "cbis_detection_1536" or not str(cfg["model"].get("arch", "")).startswith("fasterrcnn"):
             continue
-        best = root / "outputs" / "experiments" / cfg["name"] / "faster_rcnn_r50_fpn" / "best.pt"
+        best = rutas.experimento(cfg["name"]) / "faster_rcnn_r50_fpn" / "best.pt"
         if best.exists():
             cfgs.append((cfg["name"], path))
     return cfgs
@@ -124,6 +126,9 @@ def run(root: Path, members: list[str] | None = None, device: str = "cuda", max_
     pool = candidates(root)
     if members:
         pool = [c for c in pool if c[0] in members]
+        faltan = sorted(set(members) - {n for n, _ in pool})
+        if faltan:
+            raise FileNotFoundError(f"sin `best.pt` o sin config: {', '.join(faltan)}")
     store = out / "predicciones"
     store.mkdir(exist_ok=True)
     preds = {}

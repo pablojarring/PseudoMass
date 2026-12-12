@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from pseudomass.datos import pesos
+from pseudomass.deteccion import ensemble
 from pseudomass.segmentacion import segmentation as S
 
 REPO = Path(__file__).resolve().parents[1]
@@ -50,6 +51,16 @@ def test_pesos_con_otra_huella_se_rechazan(tmp_path, monkeypatch):
     (tmp_path / "sam" / "sam_l.pt").write_bytes(b"otro archivo")
     with pytest.raises(RuntimeError, match="sha256"):
         pesos.sam()
+
+
+def test_los_detectores_se_buscan_en_la_carpeta_de_salidas_configurada(tmp_path, monkeypatch):
+    """`outputs` de configs/paths.yaml puede estar fuera del repositorio."""
+    monkeypatch.setenv("PSEUDOMASS_SALIDAS", str(tmp_path))
+    nombre = "exp017_g2_05_5a29ab1d"
+    pesos_det = tmp_path / "experiments" / nombre / "faster_rcnn_r50_fpn" / "best.pt"
+    pesos_det.parent.mkdir(parents=True)
+    pesos_det.touch()
+    assert [n for n, _ in ensemble.candidates(REPO)] == [nombre]
 
 
 def _repartir(ordenes, gpus):
