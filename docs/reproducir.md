@@ -115,8 +115,19 @@ scripts/sistema/e4_saml_val.sh           # sistema propuesto y línea base; escr
 cat outputs/experiments/exp064_e4_saml/val/tabla.md outputs/experiments/exp064_e4_saml/inbreast/val/tabla.md
 ```
 
-Dos entrenamientos con la misma semilla no dan pesos idénticos: el orden de las operaciones en la GPU cambia. La comparación entre
-los pesos de la tesis y un reentrenamiento completo está en curso (12/12/2026).
+Al reentrenar con la misma semilla, la U-Net ConvNeXt-T repite exactamente sus métricas. Los detectores no: sus pesos cambian un
+poco en cada entrenamiento, y con ellos las cifras finales. Esta es la sensibilidad media en la validación de CBIS-DDSM
+(0,25-2 FP/img) de los que se volvieron a entrenar el 12/12/2026:
+
+| Modelo | Tesis | Reentrenado |
+|---|---|---|
+| `exp042_vd_cut_s11` | 0,843 | 0,841 |
+| `exp042_vd_cut_s12` | 0,833 | 0,839 |
+| `exp042_vd_top3_s4` | 0,821 | 0,833 |
+| U-Net ConvNeXt-T (Dice) | 0,841 | 0,841 |
+
+Para obtener las cifras exactas del documento hacen falta los pesos originales, que no están en el repositorio. Su `sha256` está en
+`resultados/estado/`.
 
 ## 6. Las decisiones de diseño (nivel C)
 
@@ -179,6 +190,23 @@ scripts/documento/figuras.sh /tmp/figuras entregables/entregable3/latex/images
 ```
 
 El PDF se compila con `entregables/entregable3/scripts/compilar_latex_docker.sh`.
+
+## 9. Qué se ha comprobado
+
+Ejecutado el 12/12/2026 con el código de este repositorio, en una carpeta aparte y sin tocar las salidas originales:
+
+| Parte | Resultado |
+|---|---|
+| Nivel A, desde un clon nuevo y un entorno recién instalado | 2.776 cifras recalculadas, ninguna distinta; 121 de 126 frases coinciden y las otras 5 son las erratas conocidas |
+| Preparación de datos, desde las bases originales | 18.363 archivos idénticos |
+| Las siete figuras del documento | idénticas píxel a píxel |
+| PDF del documento, compilado desde el clon | 16 páginas, sin errores |
+| Fusión de la línea base, en validación | 188 predicciones idénticas |
+| Estudio `umbral`, completo | archivos idénticos |
+| Estudio `codificador`, evaluación con los pesos de la tesis | Dice de cada masa idéntico en las tres bases |
+| Los demás estudios | órdenes revisadas en seco (el programa acepta cada opción); no se han vuelto a entrenar |
+| Pesos congelados del sistema | los `sha256` coinciden |
+| Reentrenar desde cero 3 de los 4 detectores y la U-Net ConvNeXt-T | U-Net idéntica; detectores entre −0,002 y +0,012 (sección 5) |
 
 ## Más detalle
 
