@@ -1,0 +1,10 @@
+# Lo que anade el entorno con Ultralytics (SAM, YOLOv11 y RT-DETR) a configs/entornos/general.txt.
+httpcore==1.0.9
+httpx==0.28.1
+nvidia-ml-py==13.615.71
+opencv-python==5.0.0.93
+polars==2.0.0
+polars-runtime-32==2.0.0
+ultralytics==8.4.184
+ultralytics-platform==0.1.90
+ultralytics-thop==2.2.3

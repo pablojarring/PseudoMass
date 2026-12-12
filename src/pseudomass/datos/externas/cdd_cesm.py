@@ -4,7 +4,7 @@ CDD-CESM (Khaled et al., Sci Data 2022; TCIA, CC BY 4.0): 326 pacientes, 1.003 i
 mamografia digital; JPG de 8 bits, CC y MLO) con segmentaciones dibujadas a mano.
 Equipo: segun el articulo (Khaled et al. 2022, doi:10.1038/s41597-022-01238-0, Methods, "Description of dataset") se usaron dos maquinas,
 "GE Healthcare Senographe DS and Hologic Selenia Dimensions Mammography Systems", para el conjunto entero y sin decir cual es cada imagen;
-no consta por imagen en los archivos (solo el codigo `Machine` de la hoja, sin leyenda). Ver docs/r1_equipo_densidad.md.
+no consta por imagen en los archivos (solo el codigo `Machine` de la hoja, sin leyenda). Ver docs/historico/r1_equipo_densidad.md.
 Las regiones del CSV no llevan tipo de hallazgo, asi que solo se usan imagenes donde el tipo es inequivoco:
 
 - **masa**: imagen de baja energia que figura en la hoja `mass_description`, en ninguna otra hoja de hallazgos

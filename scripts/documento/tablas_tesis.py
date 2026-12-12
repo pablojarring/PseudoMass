@@ -49,7 +49,7 @@ fi_ = lambda x: f"{x:+.3f}".replace(".", ",")  # noqa: E731
 
 def sistema(t: dict) -> list[str]:
     L = ["## 1. Sistema completo en validación (Dice de cascada; masa no hallada = 0)", "",
-         "Origen: `exp057_prueba_unica_sam/val/tabla.json` (ablación con `c_sam`, SAM 2.1-L; ensayo de `scripts/prueba_unica.sh`, git " + t["git_head"][:8] + "). Regla (a): umbral de 1 FP/img de "
+         "Origen: `exp057_prueba_unica_sam/val/tabla.json` (ablación con `c_sam`, SAM 2.1-L; ensayo de `scripts/sistema/prueba_unica.sh`, git " + t["git_head"][:8] + "). Regla (a): umbral de 1 FP/img de "
          "CBIS val trasladado; regla (b): 1 FP/img en la validación de cada base.", "",
          "| Base | Sistema | Regla | Mayor puntuación | Mejor detección | Halladas | Sens. al umbral | F1 de borde |", "|---|---|---|---|---|---|---|---|"]
     for base, b in t["bases"].items():
@@ -238,7 +238,7 @@ def detectores_60() -> tuple[list[str], dict]:
     L = ["", "### 3a. Efecto de añadir VinDr al entrenamiento: 60 Faster R-CNN ya entrenados (sin entrenar nada nuevo)", "",
          f"Origen: `exp041_factores_digital/tabla.csv` ({len(t)} filas: {len(d)} anteriores a la réplica + {len(n42)} detectores `exp042_*`, que se tratan aparte). "
          "Sensibilidad a 1 FP/img (criterio de centro, umbral propio de cada base). IC 95 % por **bootstrap sobre detectores** (5.000 réplicas, cada grupo remuestreado por separado; "
-         "no es variación entre pacientes: los detectores comparten datos y a veces semilla, `docs/diseno_detector_digital.md`).", "",
+         "no es variación entre pacientes: los detectores comparten datos y a veces semilla, `docs/historico/diseno_detector_digital.md`).", "",
          "| Grupo | n | Sens. 1 FP/img CBIS val (media ± DE) | TOMPEI val_ext (media ± DE) |", "|---|---|---|---|"]
     sin, dig = d[d.vindr == 0], d[(d.vindr == 1) & (d.vindr_transf != "film")]
     film, con = d[d.vindr_transf == "film"], d[d.vindr == 1]
@@ -261,7 +261,7 @@ def detectores_60() -> tuple[list[str], dict]:
     L += ["", f"- Réplica con detectores nuevos (los {len(n42)} `exp042_*`, con VinDr, entrenados después de registrar la predicción): sensibilidad a 1 FP/img en TOMPEI val_ext "
           f"{f3(sx.mean())} ± {f3(sx.std())} (mín. {f3(sx.min())}; máx. {f3(sx.max())}), en CBIS val {f3(n42.cbis_1.mean())} (misma tabla).",
           "- Para comparar: el modelo lineal con más factores (Cutout, tasa de aprendizaje, EMA, etc.) de la ronda del 13/11 dio **+0,202 [+0,182; +0,224]** en TOMPEI y +0,017 [+0,005; +0,028] en CBIS; "
-          "con VinDr en estilo película +0,088 [+0,000; +0,109] (cifras copiadas de `diario/2026-11-13.md`, línea 31, y `docs/diseno_detector_digital.md`, sección Resultados; ese modelo no está en un archivo; el contraste simple (15 − 42) y el modelo ajustado por arquitectura de arriba son de este guion y dan +0,191 y +0,192, "
+          "con VinDr en estilo película +0,088 [+0,000; +0,109] (cifras copiadas de `diario/2026-11-13.md`, línea 31, y `docs/historico/diseno_detector_digital.md`, sección Resultados; ese modelo no está en un archivo; el contraste simple (15 − 42) y el modelo ajustado por arquitectura de arriba son de este guion y dan +0,191 y +0,192, "
           "unas 0,01 menos que +0,202). Cinco pares emparejados exactos (misma arquitectura, tasa y EMA; solo cambia VinDr): TOMPEI +0,196, CBIS +0,012 (mismo diario).",
           "- Control \"VinDr con estilo película\": a igual número de lesiones digitales, convertirlas a aspecto de película reduce el efecto a menos de la mitad (el contraste de arriba con 3 detectores; IC muy ancho por n = 3). "
           "Lo que protege es el aspecto digital de las cajas, no tener más lesiones."]
@@ -601,7 +601,7 @@ def figura(datos: list[tuple], ruta: Path) -> None:
 
 
 # --- (7) INbreast, validacion externa (D4) -----------------------------------------------------------
-INB = EXP / "exp059_inbreast" / "val"  # la clave `cesm_val_ext` de estas salidas ES INbreast `val_ext` (ver scripts/inbreast_evaluar_seg.py)
+INB = EXP / "exp059_inbreast" / "val"  # la clave `cesm_val_ext` de estas salidas ES INbreast `val_ext` (ver scripts/sistema/inbreast_evaluar_seg.py)
 MARCA_INB = "[INbreast: permiso en trámite]"
 
 
@@ -635,7 +635,7 @@ def inbreast() -> list[str]:
     return L + ["", f"Comparación con la literatura y qué es comparable: `docs/comparacion_literatura.md`. {MARCA_INB}", ""]
 
 # --- (8) R2: Dice de cascada segun el criterio de acierto y Tabla 2 completa ----------------------------
-R2D = EXP / "exp063_r2_dice_iou"  # `r2.json` (scripts/r2_dice_iou.sh + src/pseudomass/autonomo/r2_dice_iou.py) y `tabla2.json` (scripts/r2_tabla2.py)
+R2D = EXP / "exp063_r2_dice_iou"  # `r2.json` (archivo/scripts/r2_dice_iou.sh + archivo/src/massfeat/autonomo/r2_dice_iou.py) y `tabla2.json` (archivo/scripts/r2_tabla2.py)
 BASES_R2 = (("cbis", "CBIS val"), ("tompei", "TOMPEI val_ext"), ("cesm", "CDD-CESM val_ext"), ("inbreast", f"INbreast val_ext {MARCA_INB}"))
 CRIT_R2 = (("centro", "Centro (vigente)"), ("estricto_0.1", "IoU ≥ 0,1 (estricto)"), ("estricto_0.5", "IoU ≥ 0,5 (estricto)"))
 COTA_R2 = (("entre_0.1", "IoU ≥ 0,1 (cota: elige con la anotación)"), ("entre_0.5", "IoU ≥ 0,5 (cota: elige con la anotación)"))
@@ -662,7 +662,7 @@ def r2() -> list[str]:
     cab = ["| Base | Criterio de acierto | Campeón [IC 95 %] | Candidato [IC 95 %] | Dif. por masa [IC 95 %] | Dif. por paciente [IC 95 %] | Masas con acierto, campeón / candidato |",
            "|---|---|---|---|---|---|---|"]
     L = ["", "## 8. Dice de cascada según el criterio de acierto (R2)", "",
-         "Origen: `exp063_r2_dice_iou/r2.json` y `tabla2.json` (`scripts/r2_dice_iou.sh`, `src/pseudomass/autonomo/r2_dice_iou.py`, `scripts/r2_tabla2.py`; análisis en `docs/r2_dice_iou_tabla2.md`). "
+         "Origen: `exp063_r2_dice_iou/r2.json` y `tabla2.json` (`archivo/scripts/r2_dice_iou.sh`, `archivo/src/massfeat/autonomo/r2_dice_iou.py`, `archivo/scripts/r2_tabla2.py`; análisis en `docs/historico/r2_dice_iou_tabla2.md`). "
          "Solo validación (CBIS `val`, `val_ext` de las externas); descriptivo, no elige nada. Se mantiene la detección de mayor puntuación entre las que aciertan por centro (la que se segmenta) y la masa cuenta 0 si su IoU de caja "
          "con la anotada es menor que t (0,1 o 0,5); la fila «Centro» es el criterio vigente y reproduce `exp057` con diferencia 0. Las falsas alarmas no se penalizan. IC 95 % por bootstrap de pacientes † "
          "(10.000 réplicas, semilla 0); la diferencia candidato − campeón es pareada por masa y por paciente (media de las medias por paciente). Campeón con su segmentador y candidato = E_V10 + `c_saml`. "
@@ -701,7 +701,7 @@ def main():
     ap.add_argument("--figuras", type=Path)
     a = ap.parse_args()
     t = json.loads((SAMD / "tabla.json").read_text())
-    L = ["# Resultados para la tesis (generado por `scripts/tablas_tesis.py`; no editar a mano)", "",
+    L = ["# Resultados para la tesis (generado por `scripts/documento/tablas_tesis.py`; no editar a mano)", "",
          "Todo en **validación** (CBIS `val`, TOMPEI-CMMD y CDD-CESM `val_ext`). Ninguna cifra de prueba. Campeón = 12 detectores + U-Net ConvNeXt-T; "
          "intermedio = E_V10 + segmentador del campeón; candidato = E_V10 + `c_sam` (SAM 2.1-L) y, desde el 15/11, el candidato oficial `c_saml` (SAM ViT-L, sección 2b).", ""] + sistema(t)
     Lc, datos = contrastes()
@@ -711,7 +711,7 @@ def main():
     L += tamano_md(tam)
     L += inbreast()
     L += r2()
-    (Path(__file__).resolve().parents[1] / "docs" / "resultados_tesis.md").write_text("\n".join(L) + "\n")
+    (Path(__file__).resolve().parents[2] / "docs" / "resultados_tesis.md").write_text("\n".join(L) + "\n")
     if a.figuras:
         a.figuras.mkdir(parents=True, exist_ok=True)
         figura(datos, a.figuras / "ic_con_semillas.png")

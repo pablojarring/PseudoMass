@@ -489,8 +489,8 @@ def _gts(dataset: DetectionDataset):
     return [dataset.boxes(i) for i in range(len(dataset))]
 
 
-def train(config_path, device: str = "cuda", smoke: bool = False, status=None, label: str = "exp003"):
-    """Entrena el detector, elige la epoca en validacion y lo mide en prueba."""
+def train(config_path, device: str = "cuda", smoke: bool = False, status=None, label: str = "exp003", sin_prueba: bool = False):
+    """Entrena el detector, elige la epoca en validacion y lo mide en prueba (salvo `skip_test` en el YAML o `sin_prueba`)."""
     import pandas as pd
     import torch
 
@@ -683,7 +683,7 @@ def train(config_path, device: str = "cuda", smoke: bool = False, status=None, l
     train_minutes = (elapsed_before + time.time() - started) / 60
 
     model.load_state_dict(torch.load(out_dir / "best.pt", map_location=device))
-    if training.get("skip_test"):
+    if sin_prueba or training.get("skip_test"):
         # Corridas de busqueda: se eligen solo con validacion; la prueba se mide despues, una vez.
         summary = {"test": "no medida (corrida de busqueda)"}
     else:

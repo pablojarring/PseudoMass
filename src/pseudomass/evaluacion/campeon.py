@@ -436,7 +436,7 @@ def main(argv=None) -> dict:
     res = evaluar(filas, final, cv, a.out, a.bootstrap)
     res |= {"conteo": conteo, "parametros_campeon": {k: par[k] for k in ("members", "weights", "iou_thr", "alpha", "beta")},
             "segmentador": C.SEG_CAMPEON | {"tta": True, "contexto": C.CONTEXTO_REPORTE, "umbral_bin": 0.5},
-            "aviso": "TOMPEI solo MLO, digital (Guangzhou; fabricante no documentado en el DICOM, ver docs/r1_equipo_densidad.md); nada reajustado salvo el umbral de las variantes 1 FP/img propias.",
+            "aviso": "TOMPEI solo MLO, digital (Guangzhou; fabricante no documentado en el DICOM, ver docs/historico/r1_equipo_densidad.md); nada reajustado salvo el umbral de las variantes 1 FP/img propias.",
             "particion_bloqueada": "test_ext no se ha leido ni inferido"}
     if not a.sin_referencia:
         res["referencia_cbis_val"] = referencia_cbis_val(device)

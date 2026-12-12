@@ -5,8 +5,9 @@
     pseudomass extractors              extractores registrados y su estado
     pseudomass curate dmid             normaliza una base y escribe registros e informe
     pseudomass split dmid              construye la particion y su manifiesto
-    pseudomass download cbis_ddsm      baja de TCIA el subconjunto de masas
+    pseudomass download cbis_ddsm      baja de TCIA el subconjunto de masas (o `cmmd`)
     pseudomass seg-prepare             indexa CBIS-DDSM y construye los parches
+    pseudomass seg-split CONFIG        escribe la particion por paciente de CBIS-DDSM
     pseudomass seg-train CONFIG        entrena y mide los segmentadores de un experimento
     pseudomass seg-analyze CONFIG M    desglose, explicabilidad y sonda lineal del modelo M
     pseudomass det-prepare CONFIG      decodifica y cachea VinDr-Mammo para el detector
@@ -187,12 +188,16 @@ def cmd_split(args) -> int:
 
 def cmd_download(args) -> int:
     from pseudomass.config import Paths
-    from pseudomass.datos.download import download_cbis_ddsm_mass
+    from pseudomass.datos import download
 
-    if args.dataset != "cbis_ddsm":
-        print("Solo esta automatizada la descarga de cbis_ddsm.", file=sys.stderr)
+    paths = Paths.load()
+    if args.dataset == "cbis_ddsm":
+        summary = download.download_cbis_ddsm_mass(paths.datasets["cbis_ddsm"], workers=args.workers, limit=args.limit)
+    elif args.dataset == "cmmd":
+        summary = download.download_cmmd(paths.data_root / "CMMD", workers=args.workers, limit=args.limit)
+    else:
+        print("Solo esta automatizada la descarga de cbis_ddsm y cmmd. Las demas: docs/reproducir.md.", file=sys.stderr)
         return 2
-    summary = download_cbis_ddsm_mass(Paths.load().datasets["cbis_ddsm"], workers=args.workers)
     print(json.dumps(summary, indent=2))
     return 1 if summary["failed"] else 0
 
@@ -216,6 +221,13 @@ def cmd_seg_prepare(args) -> int:
     for _, row in bad.head(10).iterrows():
         print(f"  - {row.lesion_id}: {row.problem}")
     print(f"  escrito: {out_dir}")
+    return 0
+
+
+def cmd_seg_split(args) -> int:
+    from pseudomass.segmentacion.segmentation import particion
+
+    print(json.dumps(particion(args.config), indent=2))
     return 0
 
 
@@ -256,7 +268,7 @@ def cmd_det_train(args) -> int:
     from pseudomass.deteccion import detector
 
     print(json.dumps(detector.train(args.config, smoke=args.smoke, status=args.status,
-                                    label=args.label or "exp003"), indent=2))
+                                    label=args.label or "exp003", sin_prueba=args.sin_prueba), indent=2))
     return 0
 
 
@@ -284,7 +296,7 @@ def cmd_lab_run(args) -> int:
     for spec in config["runs"]:
         if args.only and spec["name"] != args.only:
             continue
-        summary = seg_lab.run(spec, config, smoke=args.smoke)
+        summary = seg_lab.run(spec, config, smoke=args.smoke, sin_prueba=args.sin_prueba)
         print(json.dumps({k: v for k, v in summary.items() if not isinstance(v, (dict, list))}, indent=2))
     return 0
 
@@ -381,14 +393,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_split.set_defaults(func=cmd_split)
 
     p_download = sub.add_parser("download", help="descarga una base de datos")
-    p_download.add_argument("dataset")
+    p_download.add_argument("dataset", help="cbis_ddsm | cmmd")
     p_download.add_argument("--workers", type=int, default=12)
+    p_download.add_argument("--limit", type=int, help="solo las primeras N series (para probar)")
     p_download.set_defaults(func=cmd_download)
 
     p_prepare = sub.add_parser("seg-prepare", help="indice y parches de CBIS-DDSM")
     p_prepare.add_argument("--size", type=int, default=768)
     p_prepare.add_argument("--context", type=float, default=3.0)
     p_prepare.set_defaults(func=cmd_seg_prepare)
+
+    p_segsplit = sub.add_parser("seg-split", help="escribe la particion por paciente de CBIS-DDSM (split.csv) sin entrenar")
+    p_segsplit.add_argument("config")
+    p_segsplit.set_defaults(func=cmd_seg_split)
 
     p_train = sub.add_parser("seg-train", help="entrena los segmentadores de un experimento")
     p_train.add_argument("config")
@@ -407,6 +424,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_dtrain = sub.add_parser("det-train", help="entrena y mide el detector de masas")
     p_dtrain.add_argument("config")
+    p_dtrain.add_argument("--sin-prueba", action="store_true", help="no mide la particion de prueba al terminar, diga lo que diga el YAML")
     _add_gpu_options(p_dtrain)
     p_dtrain.set_defaults(func=cmd_det_train)
 
@@ -426,6 +444,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_lab.add_argument("config")
     p_lab.add_argument("--only")
     p_lab.add_argument("--smoke", action="store_true")
+    p_lab.add_argument("--sin-prueba", action="store_true", help="no carga ni mide la particion de prueba")
     p_lab.set_defaults(func=cmd_lab_run)
 
 

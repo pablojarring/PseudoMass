@@ -5,7 +5,7 @@ imagenes de CMMD (TOMPEI-CMMD, doi:10.7937/WEZW-BH22, deriva de CMMD, doi:10.793
 publicadas y no por imagen en los archivos (DICOM y resumen NBIA sin fabricante): la pagina TCIA de CMMD y de TOMPEI-CMMD dice "GE Senographe DS";
 el articulo de CMMD (Cui et al. 2023, doi:10.1038/s41597-023-02025-1) dice "a GE Senographe DS mammography system and a Siemens Mammomat
 Inspiration mammography system" en dos hospitales (Sun Yat-sen, Guangzhou; Nanhai, Foshan), sin asignar equipo a cada imagen.
-Ver docs/r1_equipo_densidad.md. Este modulo deja la base en el mismo formato que
+Ver docs/historico/r1_equipo_densidad.md. Este modulo deja la base en el mismo formato que
 `cbis_detection_1536` (cache .npy uint16 + `index.csv` con cajas en pixeles de la imagen original
 y `scale`), de modo que `detector.DetectionDataset` la lee sin cambios.
 

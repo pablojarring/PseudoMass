@@ -10,8 +10,8 @@
 # linea base de deteccion, no una comparacion de arquitecturas. VinDr no trae
 # mascaras, forma ni margen; este experimento solo mide localizacion.
 #
-# Pasos:  massfeat det-prepare <este yaml>   (CPU, decodifica y cachea)
-#         massfeat det-train   <este yaml>   (GPU, entrena y mide en prueba)
+# Pasos:  pseudomass det-prepare <este yaml>   (CPU, decodifica y cachea)
+#         pseudomass det-train <este yaml>   (GPU, entrena y mide en prueba)
 
 name: exp003_detector_vindr
 dataset: vindr_mammo

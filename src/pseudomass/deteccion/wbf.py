@@ -110,15 +110,17 @@ def fuse(members: dict, names: list[str], weights: dict, role: str, iou_thr: flo
     return out
 
 
-def run(out_name: str = "conjunto_heterogeneo", device: str = "cuda") -> dict:
+def run(out_name: str = "conjunto_heterogeneo", device: str = "cuda", roles: tuple[str, ...] = ("val",)) -> dict:
+    """Elige el conjunto en validacion y guarda sus predicciones. `roles=("val", "test")` ademas lee la prueba de CBIS-DDSM
+    (asi se hizo la linea base congelada, en octubre); con `("val",)` no se toca."""
     from pseudomass.deteccion import detector
 
     from pseudomass.deteccion import datos_yolo as data, reajuste as refine
 
     out = ROOT / "outputs" / out_name
     out.mkdir(parents=True, exist_ok=True)
-    gts = {r: data.gts(r) for r in ("val", "test")}
-    raw = load_members()
+    gts = {r: data.gts(r) for r in roles}
+    raw = {n: {r: m[r] for r in roles} for n, m in load_members().items()}
     cal = {n: platt(m, gts["val"]) for n, m in raw.items()}
     members = {n: calibrate(m, cal[n]) for n, m in raw.items()}
 
@@ -154,12 +156,12 @@ def run(out_name: str = "conjunto_heterogeneo", device: str = "cuda") -> dict:
     _, chosen, weights, iou_thr = best_cfg
     print(f"[elegido] {len(chosen)} miembros, pesos nuevos {set(weights.values())}, iou {iou_thr}", flush=True)
 
-    fused = {r: fuse(members, chosen, weights, r, iou_thr) for r in ("val", "test")}
+    fused = {r: fuse(members, chosen, weights, r, iou_thr) for r in roles}
 
     # 4. Reajuste con la mascara: alpha y beta en validacion.
     seg = refine.load_segmenter(device)
     segd = {}
-    for r in ("val", "test"):
+    for r in roles:
         _, rows = data.rows(r)
         segd[r] = refine.segment_boxes(fused[r], rows, device, seg=seg)
         refine.save(out / f"fused_seg_{r}.npz", segd[r])
@@ -167,7 +169,7 @@ def run(out_name: str = "conjunto_heterogeneo", device: str = "cuda") -> dict:
                for a in (0.0, 0.25, 0.5, 0.75, 1.0) for b in (0.0, 0.5, 1.0)}
     alpha, beta = max(ab_grid, key=ab_grid.get)
     print(f"[reajuste] alpha {alpha} beta {beta}: val {ab_grid[(alpha, beta)]:.4f}", flush=True)
-    final = {r: refine.apply(segd[r], alpha, beta) for r in ("val", "test")}
+    final = {r: refine.apply(segd[r], alpha, beta) for r in roles}
 
     def describe(preds, g):
         s = M.coco_summary(preds, g)
@@ -178,22 +180,41 @@ def run(out_name: str = "conjunto_heterogeneo", device: str = "cuda") -> dict:
 
     report |= {"members": chosen, "weights": weights, "iou_thr": iou_thr, "alpha": alpha, "beta": beta,
                "family_grid": grid, "alpha_beta_grid": {f"{a}_{b}": round(v, 4) for (a, b), v in ab_grid.items()}}
-    for r in ("val", "test"):
+    for r in roles:
         report[f"{r}_fused"] = describe(fused[r], gts[r])
         report[f"{r}_final"] = describe(final[r], gts[r])
-    # Prueba de cada miembro solo (calibrado, con volteo) para la tabla.
-    for n in members:
-        report["single"][n]["test"] = describe(fuse(members, [n], {}, "test", 0.55), gts["test"])
-    report["test_final_ci95"] = {
-        "mAP50_95": M.bootstrap(final["test"], gts["test"], lambda p, g: M.coco_summary(p, g)["mAP50_95"], 300),
-        "mAP50": M.bootstrap(final["test"], gts["test"], lambda p, g: M.ap_coco(p, g, 0.5), 300),
-    }
+    if "test" in roles:
+        # Prueba de cada miembro solo (calibrado, con volteo) para la tabla.
+        for n in members:
+            report["single"][n]["test"] = describe(fuse(members, [n], {}, "test", 0.55), gts["test"])
+        report["test_final_ci95"] = {
+            "mAP50_95": M.bootstrap(final["test"], gts["test"], lambda p, g: M.coco_summary(p, g)["mAP50_95"], 300),
+            "mAP50": M.bootstrap(final["test"], gts["test"], lambda p, g: M.ap_coco(p, g, 0.5), 300),
+        }
     (out / "summary.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     np.savez_compressed(out / "final_predictions.npz", **{f"{r}_{i}_{k}": v for r in final for i, p in enumerate(final[r])
                                                            for k, v in p.items()})
-    print(json.dumps({k: v for k, v in report.items() if k.startswith("test_") or k in ("members", "alpha", "beta")}, indent=1))
+    print(json.dumps({k: v for k, v in report.items() if k.startswith(f"{roles[-1]}_") or k in ("members", "alpha", "beta")}, indent=1))
     return report
 
 
 if __name__ == "__main__":
     run()
+
+
+def main() -> None:
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--out-name", default="conjunto_heterogeneo", help="carpeta dentro de <campeon>/outputs")
+    ap.add_argument("--gpu", default="0")
+    ap.add_argument("--roles", nargs="+", default=["val"], choices=["val", "test"], help="la linea base congelada se hizo en octubre con val y test")
+    a = ap.parse_args()
+    import os
+
+    os.environ["CUDA_VISIBLE_DEVICES"] = a.gpu
+    run(a.out_name, roles=tuple(a.roles))
+
+
+if __name__ == "__main__":
+    main()

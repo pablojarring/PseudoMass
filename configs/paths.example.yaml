@@ -1,25 +1,24 @@
-# Copia este fichero a configs/paths.yaml y ajusta las rutas a esta maquina.
+# Copia este archivo a configs/paths.yaml y ajusta las rutas a tu maquina.
 # paths.yaml esta en .gitignore a proposito: las rutas no son portables.
 #
-# Regla: los datos NO van dentro del repositorio ni dentro de una carpeta
-# sincronizada con la nube. Una mamografia de campo completo ronda los 30 MP y
-# las colecciones completas llegan a cientos de gigabytes.
+# Los datos NO van dentro del repositorio ni dentro de una carpeta sincronizada con la nube: las bases ocupan unos 450 GB.
 
-data_root: C:/Datasets
+# Carpeta con las bases descargadas, sus derivados (`derived/`) y los pesos preentrenados (`weights/`).
+data_root: /ruta/a/Datasets
 
-datasets:
-  # Conjunto principal: unico publico con forma y margen por masa.
+datasets:  # relativas a data_root
   cbis_ddsm: CBIS-DDSM
-  # Parches derivados de CBIS-DDSM (massfeat seg-prepare). Se regeneran, no se descargan.
-  cbis_ddsm_patches: derived/cbis_ddsm_patches_768_c3
-  # Cajas y BI-RADS, sin mascara ni forma ni margen. Adquisicion digital.
   vindr_mammo: physionet.org/files/vindr-mammo/1.0.0
-  # Mamografias de VinDr-Mammo reducidas para el detector (massfeat det-prepare). Se regeneran.
-  vindr_detection_1280: derived/vindr_detection_1280
-  # CBIS-DDSM completo reducido para el detector de la cascada (massfeat cascade-prepare).
+  # Lo siguiente lo genera scripts/sistema/preparar_datos.sh; no se descarga.
+  cbis_ddsm_patches: derived/cbis_ddsm_patches_768_c3
   cbis_detection_1536: derived/cbis_detection_1536
   cbis_detection_2048: derived/cbis_detection_2048
-  # Conjunto de desarrollo: unico con informe de radiologo emparejado.
-  dmid: DMID
+  vindr_detection_1280: derived/vindr_detection_1280
 
+# Salidas de los experimentos (outputs/experiments/expNNN_*). Relativa al repositorio si no empieza por /.
 outputs: outputs
+
+# Opcionales; por defecto son subcarpetas de `outputs`.
+# campeon: outputs/campeon     # la linea base: miembros YOLOv11 y RT-DETR, y el conjunto fundido
+# estado: outputs/estado       # congelados de la prueba unica y su archivo de desbloqueo
+# diario: outputs/diario       # figuras de control de la preparacion de datos

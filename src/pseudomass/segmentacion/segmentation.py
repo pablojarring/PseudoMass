@@ -233,6 +233,36 @@ def run(spec: dict, config: dict, index, patch_dir: Path, out_dir: Path, device:
     return summary
 
 
+def particion(config_path: str | Path) -> dict:
+    """Escribe `split.csv` de un experimento sin entrenar nada ni leer imagenes. Si ya existe, comprueba que es la misma."""
+    import pandas as pd
+
+    from pseudomass.config import Paths, load_yaml
+
+    config, paths = load_yaml(config_path), Paths.load()
+    index = _indice_particionado(config, paths.datasets[config["patches"]])
+    destino = paths.outputs / "experiments" / config["name"] / "split.csv"
+    if destino.exists():
+        anterior = pd.read_csv(destino, dtype=str, keep_default_na=False)
+        if dict(zip(anterior.lesion_id, anterior.split)) != dict(zip(index.lesion_id, index.split)):
+            raise RuntimeError(f"{destino} existe y es otra particion; no se sobrescribe")
+    else:
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        index.to_csv(destino, index=False)
+    return {"archivo": str(destino), "masas": index.split.value_counts().to_dict(),
+            "pacientes": index.groupby("split").patient_id.nunique().to_dict()}
+
+
+def _indice_particionado(config: dict, patch_dir: Path):
+    import pandas as pd
+
+    index = pd.read_csv(patch_dir / "index.csv", dtype=str, keep_default_na=False)
+    built = pd.read_csv(patch_dir / "_patches.csv", dtype=str, keep_default_na=False)
+    ok = set(built[built.problem == ""].lesion_id)
+    index = index[index.lesion_id.isin(ok)].reset_index(drop=True)
+    return patient_split(index, config["split"]["val_fraction"], int(config["seed"]))
+
+
 def run_experiment(config_path: str | Path, only: str | None = None, device: str = "cuda") -> list[dict]:
     """Ejecuta todos los modelos de un experimento y escribe la tabla comparativa."""
     import pandas as pd
@@ -245,11 +275,7 @@ def run_experiment(config_path: str | Path, only: str | None = None, device: str
     experiment_dir = paths.outputs / "experiments" / config["name"]
     experiment_dir.mkdir(parents=True, exist_ok=True)
 
-    index = pd.read_csv(patch_dir / "index.csv", dtype=str, keep_default_na=False)
-    built = pd.read_csv(patch_dir / "_patches.csv", dtype=str, keep_default_na=False)
-    ok = set(built[built.problem == ""].lesion_id)
-    index = index[index.lesion_id.isin(ok)].reset_index(drop=True)
-    index = patient_split(index, config["split"]["val_fraction"], int(config["seed"]))
+    index = _indice_particionado(config, patch_dir)
     index.to_csv(experiment_dir / "split.csv", index=False)
 
     summaries = []

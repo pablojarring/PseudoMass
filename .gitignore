@@ -6,6 +6,8 @@ runs/
 /data/
 *.npy
 *.npz
+# Salvo las series por masa reducidas que sostienen el documento (4 MB).
+!resultados/**/*.npz
 *.dcm
 *.tif
 *.tiff

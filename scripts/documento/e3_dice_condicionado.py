@@ -47,6 +47,23 @@ def bloque(db, dp, h, g, hdb=None, hdp=None):
     return r
 
 
+def condicionado(b, p) -> dict:
+    """Los tres niveles de una base. `b` y `p`: series por masa de la linea base y del sistema propuesto."""
+    g = np.asarray(p["grupos_cascada"]).astype(str)
+    go = np.asarray(p["grupos_oraculo"]).astype(str)
+    hp, hb = p["hallada"].astype(bool), b["hallada"].astype(bool)
+    r = {"n_masas": int(len(g)), "halladas_base": int(hb.sum()), "halladas_prop": int(hp.sum())}
+    r["caja_anotada"] = bloque(p["oraculo_3__campeon"].astype(float), p["oraculo_3__c_saml"].astype(float),
+                               np.ones(len(go), bool), go)
+    r["fase2_mismas_cajas"] = bloque(p["cascada_top__campeon"].astype(float), p["cascada_top__c_saml"].astype(float), hp, g,
+                                     p["hd95_top__campeon"].astype(float), p["hd95_top__c_saml"].astype(float))
+    r["sistema_ambos"] = bloque(b["cascada_top__campeon"].astype(float), p["cascada_top__c_saml"].astype(float), hb & hp, g,
+                                b["hd95_top__campeon"].astype(float), p["hd95_top__c_saml"].astype(float))
+    r["sistema_cond_base"] = {"dice": float(b["cascada_top__campeon"][hb].mean()), "ic": boot(media(b["cascada_top__campeon"].astype(float), hb), g)}
+    r["sistema_cond_prop"] = {"dice": float(p["cascada_top__c_saml"][hp].mean()), "ic": boot(media(p["cascada_top__c_saml"].astype(float), hp), g)}
+    return r
+
+
 def main():
     import argparse
 
@@ -57,18 +74,7 @@ def main():
     for nombre, (carpeta, clave) in bases(rol).items():
         b = np.load(carpeta / "campeon_propio" / f"dice_por_masa_{clave}.npz")
         p = np.load(carpeta / "ev10_propio" / f"dice_por_masa_{clave}.npz")
-        g = np.asarray(p["grupos_cascada"]).astype(str)
-        go = np.asarray(p["grupos_oraculo"]).astype(str)
-        hp, hb = p["hallada"].astype(bool), b["hallada"].astype(bool)
-        r = {"n_masas": int(len(g)), "halladas_base": int(hb.sum()), "halladas_prop": int(hp.sum())}
-        r["caja_anotada"] = bloque(p["oraculo_3__campeon"].astype(float), p["oraculo_3__c_saml"].astype(float),
-                                   np.ones(len(go), bool), go)
-        r["fase2_mismas_cajas"] = bloque(p["cascada_top__campeon"].astype(float), p["cascada_top__c_saml"].astype(float), hp, g,
-                                         p["hd95_top__campeon"].astype(float), p["hd95_top__c_saml"].astype(float))
-        r["sistema_ambos"] = bloque(b["cascada_top__campeon"].astype(float), p["cascada_top__c_saml"].astype(float), hb & hp, g,
-                                    b["hd95_top__campeon"].astype(float), p["hd95_top__c_saml"].astype(float))
-        r["sistema_cond_base"] = {"dice": float(b["cascada_top__campeon"][hb].mean()), "ic": boot(media(b["cascada_top__campeon"].astype(float), hb), g)}
-        r["sistema_cond_prop"] = {"dice": float(p["cascada_top__c_saml"][hp].mean()), "ic": boot(media(p["cascada_top__c_saml"].astype(float), hp), g)}
+        r = condicionado(b, p)
         res[nombre] = r
         a, f, s = r["caja_anotada"], r["fase2_mismas_cajas"], r["sistema_ambos"]
         print(f"{nombre:12s} | caja anotada {a['base']:.3f}->{a['prop']:.3f} {a['dif']:+.3f} {np.round(a['ic_dif'],3)} | "

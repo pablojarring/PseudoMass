@@ -529,7 +529,12 @@ def head_scores(model, split, images, test_prob, device) -> list[dict]:
 
 
 # --- una corrida ----------------------------------------------------------
-def run(spec: dict, config: dict, device: str = "cuda", smoke: bool = False) -> dict:
+def run(spec: dict, config: dict, device: str = "cuda", smoke: bool = False, sin_prueba: bool = False) -> dict:
+    """Entrena una corrida del YAML. Con `sin_prueba` termina tras medir validacion: los parches de prueba ni se cargan.
+
+    La receta de entrenamiento es identica en los dos casos (la prueba solo se lee despues de elegir la epoca); es la
+    forma de reentrenar el segmentador de la linea base, que tambien reajusta las cajas de la Fase 1, sin abrir la prueba.
+    """
     import pandas as pd
     import torch
 
@@ -549,6 +554,8 @@ def run(spec: dict, config: dict, device: str = "cuda", smoke: bool = False) -> 
     split = _labels(split)
     if smoke:
         split = pd.concat([split[split.split == s].head(n) for s, n in (("train", 48), ("val", 16), ("test", 16))])
+    if sin_prueba:
+        split = split[split.split != "test"]
     split = split.reset_index(drop=True)
     images, unions, masks = load_patches(patch_dir, split.lesion_id)
     shape_y = np.array([SHAPES.index(v) if v in SHAPES else -100 for v in split["shape"]])
@@ -622,7 +629,7 @@ def run(spec: dict, config: dict, device: str = "cuda", smoke: bool = False) -> 
                "best_epoch": int(max(history, key=lambda h: h[f"val_{select}"])["epoch"]),
                "parameters_millions": round(sum(p.numel() for p in model.parameters()) / 1e6, 2)}
     test_prob = None
-    for name in ("val", "test"):
+    for name in ("val",) if sin_prueba else ("val", "test"):
         frame, prob = evaluate_part(model, images[part[name]], unions[part[name]], device, seed=1, tta=tta)
         frame.insert(0, "lesion_id", split[part[name]].lesion_id.to_numpy())
         frame.to_csv(out_dir / f"{name}_per_lesion.csv", index=False)
@@ -630,6 +637,10 @@ def run(spec: dict, config: dict, device: str = "cuda", smoke: bool = False) -> 
         if name == "test":
             test_prob, test_frame = prob, frame
             np.save(out_dir / "test_prob.npy", (prob * 255).astype(np.uint8))
+    if sin_prueba:
+        summary["prueba"] = "no leida"
+        (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
+        return summary
 
     # Embedding: lo que llegaria al modelo de lenguaje.
     summary["probe"] = probe(model, split, images, masks, test_prob, device, seed)

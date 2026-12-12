@@ -32,7 +32,7 @@ seg = ["segmentation-models-pytorch>=0.5", "opencv-python-headless>=4.9", "matpl
 # SAM (pseudo-mascaras), YOLO y RT-DETR. En el servidor vive en un entorno aparte (.venv-yolo), ver docs/reproducir.md.
 sam = ["ultralytics>=8.3"]
 # Descriptores IBSI. pyradiomics no publica ruedas para Python 3.12+, asi que
-# esta parte necesita un entorno aparte con Python 3.11. Ver docs/entorno.md.
+# esta parte necesita un entorno aparte con Python 3.11. Ver docs/historico/entorno.md.
 radiomics = ["pyradiomics>=3.1", "SimpleITK>=2.3"]
 dev = ["pytest>=8.0", "ruff>=0.5"]
 

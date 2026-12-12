@@ -43,7 +43,7 @@ $PY -m pseudomass.evaluacion.prueba_unica tabla --out $O4 --rol test --seg saml 
 # 3. INbreast test_ext
 paso "3. INbreast: predicciones del campeon y de los 10 miembros"
 G=$(gpu_libre)
-$B/.venv-yolo/bin/python -m pseudomass.datos.externas.inbreast predecir --rol test --out $INB --gpu $G > $INB/pred_campeon_test.log 2>&1
+$PYY -m pseudomass.datos.externas.inbreast predecir --rol test --out $INB --gpu $G > $INB/pred_campeon_test.log 2>&1
 $PY -m pseudomass.datos.externas.inbreast predecir --rol test --out $INB/ev10 --gpu $G --detectores $E10 > $INB/pred_ev10_test.log 2>&1
 ln -sfn $DET/pred_test $INB/det/pred_test
 mkdir -p $O4/inbreast/det; ln -sfn $DET/pred_test $O4/inbreast/det/pred_test

@@ -1,10 +1,10 @@
 """Regla de eleccion de E_4 como codigo verificable (Entregable 3).
 
-Regla (antes solo comentario en scripts/e4_saml_val.sh): entre los Faster R-CNN entrenados con VinDr que nunca vieron
+Regla: entre los Faster R-CNN entrenados con VinDr que nunca vieron
 CBIS test, los k de mayor media de la sensibilidad de la FROC de CBIS *validacion* a 0,25 / 0,5 / 1 / 2 FP/img
 (columnas cbis_0.25, cbis_0.5, cbis_1, cbis_2 de la tabla de exp041). Desempate determinista por nombre.
 Solo se leen esas cuatro columnas, la de VinDr y el nombre; cualquier otra (p. ej. de test) se ignora.
-Uso: PYTHONPATH=src python scripts/sistema/e4_regla.py [tabla.csv] [e4_saml_val.sh]. Sale con codigo 1 si la lista no coincide con la del .sh.
+Uso: PYTHONPATH=src python scripts/sistema/e4_regla.py [tabla.csv] [entorno.sh]. Sale con codigo 1 si la lista no coincide con la que usan los guiones (E4 en scripts/entorno.sh).
 """
 import csv
 import re
@@ -13,9 +13,9 @@ from pathlib import Path
 from pseudomass import rutas
 
 TABLA = rutas.experimento("exp041_factores_digital") / "tabla.csv"
-SH = Path(__file__).resolve().parent / "e4_saml_val.sh"
+SH = Path(__file__).resolve().parents[1] / "entorno.sh"
 COLUMNAS = ("cbis_0.25", "cbis_0.5", "cbis_1", "cbis_2")
-# Detectores con VinDr que ya midieron CBIS test (docs/auditoria_prueba_exp022.md); se comparan por prefijo de nombre.
+# Detectores con VinDr que ya midieron CBIS test (docs/historico/auditoria_prueba_exp022.md); se comparan por prefijo de nombre.
 EXPUESTOS = ("exp017_g2_05", "exp022_top3_s2", "exp022_top3_s3")
 
 
@@ -37,9 +37,9 @@ def elegir_e4(tabla_csv, expuestos=EXPUESTOS, k=4):
 
 
 def lista_sh(sh=SH):
-    m = re.search(r'^MIEMBROS="([^"]*)"', Path(sh).read_text(), re.M)
+    m = re.search(r'^E4="([^"]*)"', Path(sh).read_text(), re.M)
     if not m:
-        raise SystemExit(f"no hay MIEMBROS=... en {sh}")
+        raise SystemExit(f"no hay E4=... en {sh}")
     return m.group(1).split()
 
 

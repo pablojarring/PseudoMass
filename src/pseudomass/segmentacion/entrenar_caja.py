@@ -144,11 +144,12 @@ def pseudo_mascaras(modelo, images: np.ndarray, device: str, lote: int = 4, f: f
     return np.concatenate(out)
 
 
-def preparar(maestro: Path, device: str = "cuda:0", workers: int = 24, salida: Path = PARCHES_VINDR) -> dict:
-    """Recorta las ventanas de VinDr (una vez) y calcula las pseudo-mascaras del maestro."""
+def preparar(maestro: Path | None, device: str = "cuda:0", workers: int = 24, salida: Path = PARCHES_VINDR) -> dict:
+    """Recorta las ventanas de VinDr (una vez) y, si se da un maestro, calcula sus pseudo-mascaras.
+
+    El sistema final solo usa los recortes (`parches.npz`): sus pseudo-mascaras las dibuja SAM (`pseudo_sam.py`)."""
     import pandas as pd
 
-    from pseudomass.evaluacion.evaluar_seg import cargar_modelo
     from pseudomass.evaluacion.analysis import _central_component, _vindr_patch
 
     salida.mkdir(parents=True, exist_ok=True)
@@ -160,6 +161,11 @@ def preparar(maestro: Path, device: str = "cuda:0", workers: int = 24, salida: P
         pd.DataFrame(filas).to_csv(salida / "index.csv", index=False)
     with np.load(salida / "parches.npz") as d:
         images, cajas = d["images"], d["cajas"]
+    if maestro is None:
+        print(f"TERMINADO preparar {len(images)} recortes en {salida / 'parches.npz'}", flush=True)
+        return {"n": int(len(images))}
+    from pseudomass.evaluacion.evaluar_seg import cargar_modelo
+
     binaria = pseudo_mascaras(cargar_modelo(maestro, device), images, device)
     cm = np.stack([mascara_de_caja(c) for c in cajas])
     libre = np.stack([_central_component(b) for b in binaria])  # sin recortar a la caja: para medir cuanto se sale
@@ -294,7 +300,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("preparar")
-    p.add_argument("--maestro", type=Path, required=True)
+    p.add_argument("--maestro", type=Path, default=None, help="sin maestro solo se guardan los recortes, que es lo que usa el sistema final")
     p.add_argument("--gpu", type=int, default=2)
     e = sub.add_parser("entrenar")
     e.add_argument("--nombre", required=True)

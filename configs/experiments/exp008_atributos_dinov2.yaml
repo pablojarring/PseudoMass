@@ -2,7 +2,7 @@
 #
 # DINOv2 ViT-B/14 (el mejor congelado en exp006) con cabezas de forma, margen y
 # malignidad sobre el promedio de tokens dentro de la mascara. Ver
-# src/massfeat/features/attribute_finetune.py. Particion oficial (validacion de
+# archivo/src/massfeat/features/attribute_finetune.py. Particion oficial (validacion de
 # exp002); epoca y temperatura elegidas en validacion. Prueba con mascara
 # anotada y con la predicha por exp005/r1_base.
 

@@ -6,7 +6,7 @@
 set -euo pipefail
 ROL=${1:?uso: prueba_unica.sh val|test}
 source "$(dirname "$0")/../entorno.sh"   # REPO, PY, PYY, E, ESTADO
-PYC=${PYC:-$B/.venv-yolo/bin/python}  # campeon: sus miembros YOLO11/RT-DETR necesitan ultralytics (incidencia del 21/11, protocolo 9.12)
+PYC=${PYC:-$PYY}  # campeon: sus miembros YOLO11/RT-DETR necesitan ultralytics (incidencia del 21/11, protocolo 9.12)
 SEGP=${SEGP:-saml}  # prefijo del segmentador del candidato: saml = SAM ViT-L (oficial, c_saml); SEGP=sam = SAM 2.1 (c_sam, ablacion), en otra carpeta
 # OUT=<carpeta> elige la salida (nunca reutilices una existente: se sobrescribiria); por defecto exp057_prueba_unica_$SEGP (D2/D1, 16/11)
 OUT=${OUT:-$E/exp057_prueba_unica_$SEGP}; X=$E/exp054_pseudo_sam; DET=$E/exp048_ultra_digital; CESM=$E/exp047_cdd_cesm

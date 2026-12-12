@@ -103,8 +103,10 @@ def candidates(root: Path) -> list[tuple[str, Path]]:
 
 
 def run(root: Path, members: list[str] | None = None, device: str = "cuda", max_members: int = 8,
-        out_name: str = "exp020_conjunto", flip: bool = True, iou_thr: float = 0.55, pool_top: int = 15) -> dict:
-    """Predice val y prueba con cada candidato (con TTA), elige miembros en validacion y evalua."""
+        out_name: str = "exp020_conjunto", flip: bool = True, iou_thr: float = 0.55, pool_top: int = 15,
+        roles: tuple[str, ...] = ("val",)) -> dict:
+    """Predice cada candidato (con TTA) y elige miembros en validacion. Con `"test"` en `roles` ademas predice y mide la
+    prueba de CBIS-DDSM, como se hizo en octubre para la linea base congelada."""
     import pandas as pd
     import torch
 
@@ -117,7 +119,7 @@ def run(root: Path, members: list[str] | None = None, device: str = "cuda", max_
     out.mkdir(parents=True, exist_ok=True)
     cache = paths.datasets["cbis_detection_1536"]
     index = pd.read_csv(cache / "index.csv", keep_default_na=False)
-    parts = {r: detector.DetectionDataset(cache, index[index.role == r].to_dict("records"), train=False) for r in ("val", "test")}
+    parts = {r: detector.DetectionDataset(cache, index[index.role == r].to_dict("records"), train=False) for r in roles}
     gts = {r: detector._gts(d) for r, d in parts.items()}
     pool = candidates(root)
     if members:
@@ -161,12 +163,13 @@ def run(root: Path, members: list[str] | None = None, device: str = "cuda", max_
         print(f"[conjunto] + {name}: val {value:.4f}", flush=True)
     result = {"members": chosen, "val_mean_sens_center": round(best, 4), "single_val_tta": single, "flip": flip,
               "iou_thr": iou_thr, "pool_top": pool_top, "candidates": len(preds)}
-    fused = {r: score(chosen, r)[1] for r in ("val", "test")}
-    for crit in ("center", "iou50"):
+    fused = {r: score(chosen, r)[1] for r in roles}
+    for crit in ("center", "iou50") if "test" in roles else ():
         result[f"test_froc_{crit}"] = {str(k): round(v, 4) for k, v in detector.froc_table(fused["test"], gts["test"], crit).items()}
         result[f"test_mean_sens_{crit}"] = round(float(np.mean(list(result[f"test_froc_{crit}"].values()))), 4)
-    result["test_ci95_center"] = {str(k): [round(a, 4), round(b, 4)] for k, (a, b) in
-                                  detector.froc_bootstrap(fused["test"], gts["test"], "center").items()}
+    if "test" in roles:
+        result["test_ci95_center"] = {str(k): [round(a, 4), round(b, 4)] for k, (a, b) in
+                                      detector.froc_bootstrap(fused["test"], gts["test"], "center").items()}
     (out / "summary.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     np.savez_compressed(out / "fused_predictions.npz", **{f"{r}_{i}_{k}": v for r in fused for i, p in enumerate(fused[r])
                                                           for k, v in p.items()})
@@ -203,3 +206,23 @@ def load_fused(out_name: str = "exp020_conjunto") -> dict:
         role, i, field = key.split("_", 2)
         out.setdefault(role, {}).setdefault(int(i), {})[field] = data[key]
     return {role: [images[i] for i in sorted(images)] for role, images in out.items()}
+
+
+def main() -> None:
+    import argparse
+    import os
+
+    from pseudomass.config import REPO_ROOT
+
+    ap = argparse.ArgumentParser(description="Predicciones con volteo de los Faster R-CNN (formato que lee `wbf`) y su seleccion voraz en validacion.")
+    ap.add_argument("--miembros", nargs="+", required=True)
+    ap.add_argument("--out-name", default="exp020_conjunto_final", help="carpeta dentro de los experimentos")
+    ap.add_argument("--gpu", default="0")
+    ap.add_argument("--roles", nargs="+", default=["val"], choices=["val", "test"], help="la linea base congelada se predijo en octubre en val y test")
+    a = ap.parse_args()
+    os.environ["CUDA_VISIBLE_DEVICES"] = a.gpu
+    run(REPO_ROOT, members=a.miembros, out_name=a.out_name, roles=tuple(a.roles))
+
+
+if __name__ == "__main__":
+    main()

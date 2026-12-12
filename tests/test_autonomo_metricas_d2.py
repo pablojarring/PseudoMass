@@ -131,7 +131,7 @@ def test_froc_con_ic_cubre_la_cifra_puntual_y_cuadra_con_la_serie_completa():
 
 
 def test_tabla_base_y_markdown_con_las_metricas_nuevas():
-    from tests.test_autonomo_prueba_unica import _corrida  # noqa: PLC0415
+    from test_autonomo_prueba_unica import _corrida  # noqa: PLC0415
 
     rng = np.random.default_rng(3)
     z, j = {}, {}

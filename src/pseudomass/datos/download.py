@@ -1,4 +1,4 @@
-"""Descarga del subconjunto de masas de CBIS-DDSM desde TCIA.
+"""Descarga desde TCIA: el subconjunto de masas de CBIS-DDSM y las imagenes de CMMD.
 
 La coleccion completa son 163,51 GB e incluye las calcificaciones, que este
 proyecto no usa. Aqui se bajan solo las series cuyo `PatientID` empieza por
@@ -21,6 +21,9 @@ nombre: `pseudomass.datos.cbis_index` abre cada DICOM y decide por contenido.
 
 La descarga es reanudable. Una serie terminada deja un fichero `.done`; si el
 proceso se corta, volver a lanzarlo salta las que ya lo tienen.
+
+CMMD (las imagenes que anota TOMPEI-CMMD) usa la misma API, sin el nivel del
+estudio: <raiz>/images/<PatientID>/<SeriesInstanceUID>/ (1.775 pacientes, 22,9 GB).
 """
 
 from __future__ import annotations
@@ -75,8 +78,12 @@ def series_dir(root: Path, series: dict) -> Path:
     return root / series["PatientID"] / series["StudyInstanceUID"] / series["SeriesInstanceUID"]
 
 
-def _download_series(root: Path, series: dict) -> int:
-    target = series_dir(root, series)
+def cmmd_dir(root: Path, series: dict) -> Path:
+    return root / "images" / series["PatientID"] / series["SeriesInstanceUID"]
+
+
+def _download_series(root: Path, series: dict, donde=series_dir) -> int:
+    target = donde(root, series)
     if (target / ".done").exists():
         return 0
     query = urllib.parse.urlencode({"SeriesInstanceUID": series["SeriesInstanceUID"]})
@@ -94,7 +101,7 @@ def _download_series(root: Path, series: dict) -> int:
             f"{series['SeriesInstanceUID']}: TCIA anuncia {series['ImageCount']} imagenes "
             f"y el zip trae {written}"
         )
-    (target / ".done").write_text(series["SeriesDescription"], encoding="utf-8")
+    (target / ".done").write_text(series.get("SeriesDescription", ""), encoding="utf-8")
     return written
 
 
@@ -109,14 +116,24 @@ def download_cbis_ddsm_mass(root: str | Path, workers: int = 8, limit: int | Non
 
     series = list_mass_series()
     (csv_dir / "tcia_mass_series.json").write_text(json.dumps(series, indent=1), encoding="utf-8")
-    if limit:
-        series = series[:limit]
+    return _descargar(root, series[:limit] if limit else series, workers, series_dir)
 
+
+def download_cmmd(root: str | Path, workers: int = 8, limit: int | None = None) -> dict:
+    """Baja todas las series de CMMD. Las anotaciones (TOMPEI-CMMD) se descargan aparte, ver docs/reproducir.md."""
+    root = Path(root)
+    (root / "metadata").mkdir(parents=True, exist_ok=True)
+    series = json.loads(_get(f"{NBIA}/getSeries?{urllib.parse.urlencode({'Collection': 'CMMD', 'format': 'json'})}"))
+    (root / "metadata" / "tcia_series.json").write_text(json.dumps(series, indent=1), encoding="utf-8")
+    return _descargar(root, series[:limit] if limit else series, workers, cmmd_dir)
+
+
+def _descargar(root: Path, series: list[dict], workers: int, donde) -> dict:
     done = failed = 0
     errors: list[str] = []
     started = time.time()
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(_download_series, root, s): s for s in series}
+        futures = {pool.submit(_download_series, root, s, donde): s for s in series}
         for future in as_completed(futures):
             try:
                 future.result()
