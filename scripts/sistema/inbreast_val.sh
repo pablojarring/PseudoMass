@@ -7,7 +7,7 @@ MIEMBROS="exp017_g2_05_5a29ab1d exp017_g3_07_db1f1c00 exp022_top3_s2 exp022_top3
 gpu_libre() { nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | head -4 | sort -t, -k2 -nr | sed -n "1p" | cut -d, -f1; }
 mkdir -p $OUT/val $DET
 G=$(gpu_libre)
-$PY -m pseudomass.datos.externas.inbreast predecir --out $OUT --gpu $G > $OUT/pred_campeon.log 2>&1
+$PYY -m pseudomass.datos.externas.inbreast predecir --out $OUT --gpu $G > $OUT/pred_campeon.log 2>&1
 $PY -m pseudomass.datos.externas.inbreast predecir --out $OUT/ev10 --gpu $G --detectores $MIEMBROS > $OUT/pred_ev10.log 2>&1
 ln -sfn $DET0/pred $DET/pred; ln -sfn $OUT/ev10 $DET/cesm   # evaluar_seg busca <detecciones>/pred y <detecciones>/cesm/pred
 for sis in campeon ev10; do for regla in cbis propio; do

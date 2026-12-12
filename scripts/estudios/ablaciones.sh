@@ -6,6 +6,7 @@
 #
 #   estudio         pregunta que responde                                                salida                    GPU (H200)
 #   detectores      que hace que un detector funcione en digital (66 Faster R-CNN)       exp041_factores_digital   ~71 h
+#   diez            el sistema con diez detectores en vez de cuatro                      exp057, exp059 (val)      ~2 h
 #   ultralytics     lo mismo con YOLOv11 y RT-DETR, con y sin cajas digitales            exp048_ultra_digital      ~5 h
 #   dominio         adaptar la imagen o las BatchNorm sin reentrenar                     exp043_apuestas_dominio   ~2 h
 #   tamano          cuantos detectores hacen falta (1, 2, 4, 6, 10)                      exp048/p4_*               ~2 h
@@ -18,7 +19,9 @@
 #   sin_vindr       el conjunto de detectores sin cajas de VinDr                         exp062, exp070            ~2 h
 #   umbral          validacion cruzada de la regla del umbral (sin GPU)                  exp068_n5_cv_regla_b      0
 #
-# Orden: `detectores` primero, porque los demas usan sus predicciones. Todo lo que ya esta hecho se salta.
+# Antes hacen falta los modelos finales (scripts/sistema/entrenar.sh) y la linea base (scripts/linea_base/entrenar.sh).
+# Orden: `detectores` primero, porque los demas usan sus predicciones; y `diez` antes de `umbral` y `sin_vindr`.
+# Todo lo que ya esta hecho se salta.
 set -euo pipefail
 source "$(dirname "$0")/../entorno.sh"
 [ $# -gt 0 ] || { sed -n '2,24p' "$0"; exit 2; }
@@ -60,8 +63,14 @@ detectores() {
   orden_detector exp003_detector_vindr | repartir; orden_detector exp017_pre_vindr_film | repartir
   for n in $(tail -n +2 resultados/experiments/exp041_factores_digital/tabla.csv | cut -d, -f1); do orden_detector $n; done | repartir
   $PY -m pseudomass.deteccion.factores_digital predecir --out $BASE --gpu $(gpu_libre)
+  MIEMBROS="$E10" scripts/sistema/predecir_val.sh   # antes de la tabla, que lee tambien la linea base en TOMPEI-CMMD
   $PY -m pseudomass.deteccion.factores_digital tabla --out $BASE
-  MIEMBROS="$E10" scripts/sistema/predecir_val.sh
+}
+
+diez() {  # el sistema con los diez detectores, en validacion; la regla del umbral y `sin_vindr` parten de estas salidas
+  [ -f $E/exp057_prueba_unica_saml/val/tabla.json ] || scripts/sistema/prueba_unica.sh val
+  [ -f $E/exp059_inbreast/val/ev10_propio/evaluar_seg.json ] || scripts/sistema/inbreast_val.sh
+  [ -f $E/exp059_inbreast/val/tabla.json ] || $PY -m pseudomass.evaluacion.prueba_unica tabla --out $E/exp059_inbreast --rol val --seg saml
 }
 
 ultralytics() {
@@ -144,7 +153,7 @@ umbral() { $PY scripts/estudios/n5_cv_regla_b.py; }
 
 for p in "$@"; do
   case $p in
-    detectores|ultralytics|dominio|tamano|codificador|unetpp|sam|pseudomascaras|ventana|techo|sin_vindr|umbral) paso "$p"; $p ;;
+    detectores|diez|ultralytics|dominio|tamano|codificador|unetpp|sam|pseudomascaras|ventana|techo|sin_vindr|umbral) paso "$p"; $p ;;
     *) echo "estudio desconocido: $p"; exit 2 ;;
   esac
 done

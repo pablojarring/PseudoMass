@@ -115,16 +115,29 @@ scripts/sistema/e4_saml_val.sh           # sistema propuesto y línea base; escr
 cat outputs/experiments/exp064_e4_saml/val/tabla.md outputs/experiments/exp064_e4_saml/inbreast/val/tabla.md
 ```
 
-Al reentrenar con la misma semilla, la U-Net ConvNeXt-T repite exactamente sus métricas. Los detectores no: sus pesos cambian un
-poco en cada entrenamiento, y con ellos las cifras finales. Esta es la sensibilidad media en la validación de CBIS-DDSM
-(0,25-4 FP/img) de los que se volvieron a entrenar el 12/12/2026:
+Al reentrenar con la misma semilla, las pseudo-máscaras de SAM salen idénticas y la U-Net ConvNeXt-T repite sus métricas. Los
+detectores y las U-Net finales no: sus pesos cambian un poco en cada entrenamiento, y con ellos las cifras. El 12/12/2026 se volvió a
+entrenar el sistema completo desde cero. Estas son sus cifras en validación:
 
-| Modelo | Tesis | Reentrenado |
-|---|---|---|
-| `exp042_vd_cut_s11` | 0,843 | 0,841 |
-| `exp042_vd_cut_s12` | 0,833 | 0,839 |
-| `exp042_vd_top3_s4` | 0,821 | 0,833 |
-| U-Net ConvNeXt-T (Dice) | 0,841 | 0,841 |
+| Modelo (validación de CBIS-DDSM) | Métrica | Tesis | Reentrenado |
+|---|---|---|---|
+| `exp042_vd_cut_s11` | sensibilidad media, 0,25-4 FP/img | 0,843 | 0,841 |
+| `exp042_vd_cut_s12` | ídem | 0,833 | 0,839 |
+| `exp042_vd_cut_s13` | ídem | 0,834 | 0,834 |
+| `exp042_vd_top3_s4` | ídem | 0,821 | 0,833 |
+| `saml_s1` a `saml_s4` | Dice medio de tres tamaños de ventana | 0,808-0,811 | 0,808-0,815 |
+| U-Net ConvNeXt-T | Dice | 0,841 | 0,841 |
+
+| Sistema completo (validación) | Dice, tesis | Dice, reentrenado | Ventaja sobre la línea base, tesis | Ventaja, reentrenado |
+|---|---|---|---|---|
+| CBIS-DDSM | 0,696 | 0,689 | +0,006 [−0,018; +0,030] | −0,002 [−0,021; +0,018] |
+| TOMPEI-CMMD | 0,707 | 0,710 | +0,083 [+0,063; +0,104] | +0,086 [+0,067; +0,107] |
+| CDD-CESM | 0,623 | 0,624 | +0,067 [+0,035; +0,106] | +0,068 [+0,036; +0,110] |
+| INbreast | 0,839 | 0,844 | +0,034 [+0,008; +0,069] | +0,040 [+0,014; +0,075] |
+
+El Dice es el de la detección con mayor puntuación, con cero en las masas no halladas; el umbral es el de cada base, y el intervalo, del
+95 %. La línea base no se volvió a entrenar, salvo la U-Net que reajusta sus cajas: con los detectores originales, sus cifras salen
+idénticas en las cuatro bases.
 
 Para obtener las cifras exactas del documento hacen falta los pesos originales, que no están en el repositorio. Su `sha256` está en
 `resultados/estado/`.
@@ -137,7 +150,8 @@ Cada justificación del documento tiene su estudio, con su palabra en un solo gu
 GPUS="0 1 2 3" scripts/estudios/ablaciones.sh <estudio>      # sin argumentos, los lista con su costo
 ```
 
-Primero va `detectores`, porque los demás usan sus predicciones.
+Antes hacen falta los modelos finales (sección 3) y la línea base (sección 4). Primero va `detectores`, porque los demás usan sus
+predicciones; y `diez` va antes de `umbral` y `sin_vindr`, que parten de sus salidas.
 
 ## 7. La prueba
 
@@ -204,9 +218,11 @@ Ejecutado el 12/12/2026 con el código de este repositorio, en una carpeta apart
 | Fusión de la línea base, en validación | 188 predicciones idénticas |
 | Estudio `umbral`, completo | archivos idénticos |
 | Estudio `codificador`, evaluación con los pesos de la tesis | Dice de cada masa idéntico en las tres bases |
-| Los demás estudios | órdenes revisadas en seco (el programa acepta cada opción); no se han vuelto a entrenar |
+| Estudio `detectores`, sin repetir los entrenamientos | tabla de los 66 detectores idéntica |
+| Los demás estudios | órdenes revisadas en seco (el programa acepta cada opción); su ejecución completa está en curso |
 | Pesos congelados del sistema | los `sha256` coinciden |
-| Reentrenar desde cero 3 de los 4 detectores y la U-Net ConvNeXt-T | U-Net idéntica; detectores entre −0,002 y +0,012 (sección 5) |
+| Reentrenar desde cero el sistema: 4 detectores, 945 pseudo-máscaras, 4 U-Net y la U-Net ConvNeXt-T | pseudo-máscaras idénticas; el Dice en validación cambia entre −0,007 y +0,005 (sección 5) |
+| Línea base con sus detectores originales, en validación | cifras idénticas en las cuatro bases |
 
 ## Más detalle
 
