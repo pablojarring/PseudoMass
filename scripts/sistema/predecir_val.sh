@@ -14,7 +14,7 @@ mkdir -p $DET/cesm $INB/ev10 $BASE $CESM
 
 paso "detectores en CBIS-DDSM val y TOMPEI-CMMD val"
 $PY -m pseudomass.deteccion.factores_digital predecir --out $BASE --gpu $G --miembros $MIEMBROS
-mkdir -p $DET/pred; for m in $MIEMBROS; do [ -e $DET/pred/$m.npz ] || ln -s $BASE/pred/$m.npz $DET/pred/$m.npz; done
+mkdir -p $DET/pred; for m in $MIEMBROS; do [ -e $DET/pred/$m.npz ] || ln -sfn $BASE/pred/$m.npz $DET/pred/$m.npz; done
 paso "detectores en CDD-CESM val e INbreast val"
 $PY -m pseudomass.datos.externas.cdd_cesm predecir --out $DET/cesm --gpu $G --detectores $MIEMBROS
 $PY -m pseudomass.datos.externas.inbreast predecir --out $INB/ev10 --gpu $G --detectores $MIEMBROS

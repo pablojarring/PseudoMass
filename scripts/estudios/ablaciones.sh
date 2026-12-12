@@ -52,7 +52,7 @@ comparar() {  # <carpeta> <evaluacion> <brazo a> <brazo b>   diferencia con IC q
     --serie cascada_top oraculo_3 --out $1/$2/incertidumbre_$3_$4.json
 }
 
-enlazar_ev4() { local s; mkdir -p $A16; for s in 1 2 3 4; do [ -e $A16/ev4_s$s ] || ln -s $A13/ev4_s$s $A16/ev4_s$s; done; }
+enlazar_ev4() { local s; mkdir -p $A16; for s in 1 2 3 4; do [ -e $A16/ev4_s$s ] || ln -sfn $A13/ev4_s$s $A16/ev4_s$s; done; }
 
 detectores() {
   local n
