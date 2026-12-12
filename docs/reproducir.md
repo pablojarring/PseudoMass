@@ -117,7 +117,7 @@ cat outputs/experiments/exp064_e4_saml/val/tabla.md outputs/experiments/exp064_e
 
 Al reentrenar con la misma semilla, la U-Net ConvNeXt-T repite exactamente sus métricas. Los detectores no: sus pesos cambian un
 poco en cada entrenamiento, y con ellos las cifras finales. Esta es la sensibilidad media en la validación de CBIS-DDSM
-(0,25-2 FP/img) de los que se volvieron a entrenar el 12/12/2026:
+(0,25-4 FP/img) de los que se volvieron a entrenar el 12/12/2026:
 
 | Modelo | Tesis | Reentrenado |
 |---|---|---|
