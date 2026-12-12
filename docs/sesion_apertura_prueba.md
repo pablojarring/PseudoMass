@@ -376,7 +376,7 @@ E_V7 − E_V10, Dice de mayor puntuación, regla (b): CBIS +0,001, TOMPEI −0,0
 3. **"Cómo se ejecuta" desactualizado** (sección 8, bloque del 15/11): dice que la tabla sale en `exp055_prueba_unica/test/tabla.md`; la salida correcta es
    `exp057_prueba_unica_saml/test/tabla.md` (lo corrige el bloque del 16/11 de más arriba, pero la orden de tmux del bloque histórico no lo hace). También
    "Si Pablo/Noel cambian el maestro ... hay que editar `SEG`" ya está hecho y es histórico.
-4. **Referencia del congelado**: la sección 8 dice "`git diff a014ee24 HEAD -- src` debe salir vacío" en el bloque del 15/11, `docs/reproducir.md` §6 repite
+4. **Referencia del congelado**: la sección 8 dice "`git diff a014ee24 HEAD -- src` debe salir vacío" en el bloque del 15/11, `docs/historico/reproducir_noviembre.md` §6 repite
    `a014ee24`, y el bloque del 16/11 dice `f53564a`; `congelado.json` guarda `f59fa753` como HEAD de la regeneración. Vale `f53564a` (código de las métricas).
    Además, **ese diff ya no sale vacío**: incluye `src/massfeat/autonomo/auditoria_exp022.py` (nuevo, no importado por la prueba).
 5. **INbreast**: el protocolo no lo menciona (la sección 2 fija tres bases), pero `PLAN.md` (D4) dice que "entra como cuarta base de la prueba única" y que la

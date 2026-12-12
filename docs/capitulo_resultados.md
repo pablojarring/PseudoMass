@@ -85,7 +85,7 @@ Particiones por paciente dentro de cada base; no se comprobó solapamiento entre
 - **Candidato oficial `c_saml`**: **E_V10** (10 Faster R-CNN con EfficientNet-B5 preentrenado con Mammo-CLIP, entrenados con CBIS y cajas de
   VinDr) más un segmentador U-Net EfficientNet-B5 de alta resolución con codificador heredado del detector, entrenado con CBIS y con
   pseudo-máscaras de **SAM ViT-L** (Kirillov et al., ICCV 2023, 10.1109/ICCV51070.2023.00371) sobre las cajas de VinDr; conjunto de 4
-  semillas [PP §8; RT §2b; `docs/reproducir.md`].
+  semillas [PP §8; RT §2b; `docs/historico/reproducir_noviembre.md`].
 - **Decisión de diseño de `c_saml`.** El candidato se eligió por lo que gana en digital, no por lo que hace en película. Con la caja anotada y la ventana estándar (3,0 veces el lado) el segmentador nuevo cede
   en película (−0,021 [−0,033; −0,009] en CBIS val) y gana en digital (+0,030 [+0,022; +0,040] en TOMPEI val_ext), pero con 2,5 y 3,6 veces el signo en CBIS se invierte (Tabla 1d; sección 3.1; amenaza 11); en cascada CBIS no se demuestra pérdida.
   La elección se hizo con validación a la vista, incluida la de TOMPEI `val_ext`.
@@ -671,7 +671,7 @@ La «ablación controlada» de esa frase es la comparación pareada con y sin Vi
    E_V8 (sin los dos `exp022`) y E_V7 (sin los tres) mueven el Dice de cascada de `c_saml` como mucho 0,003 y 0,006, con IC que incluyen 0 salvo CBIS val en E_V8 (−0,003, IC que roza 0
    por abajo): TOMPEI −0,001 [−0,009; +0,008] (E_V8) y −0,001 [−0,010; +0,008] (E_V7); CDD-CESM −0,000 [−0,009; +0,011] y +0,006 [−0,004; +0,019]; CBIS −0,003 [−0,005; −0,000] y +0,001 [−0,003; +0,007]
    [`exp058_auditoria_exp022/val/auditoria.json` y `auditoria_ev7.json`]. Es una dependencia de ≤ 0,01 de Dice, frente a +0,09 del efecto del detector. Pendiente de Pablo: anotarlo en el protocolo y
-   reportar en la prueba E_V8 o E_V7 junto a E_V10 como control exploratorio. Reproducir el campeón entero exige además leer CBIS test; `docs/reproducir.md` propone verificarlo por `sha256`.
+   reportar en la prueba E_V8 o E_V7 junto a E_V10 como control exploratorio. Reproducir el campeón entero exige además leer CBIS test; `docs/historico/reproducir_noviembre.md` propone verificarlo por `sha256`.
 6. **INbreast, solo validación y muy pequeña.** Es la base que comparten Garrucho, Ribli, Yan, MassSeg y Manolakis. Solo se evaluó su `val_ext` (32 masas, 15 pacientes con masa;
    sección 3.7), con IC anchos y la prueba aún bloqueada. [INbreast: permiso en trámite]. Las cifras de INbreast no se mezclan con las de las otras bases.
 7. **Una sola fuente de cajas digitales y una sola base digital grande.** VinDr es la única base con cajas digitales de entrenamiento: todo el

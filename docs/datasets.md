@@ -1,5 +1,8 @@
 # Bases de datos
 
+La tesis usa CBIS-DDSM, VinDr-Mammo, TOMPEI-CMMD (máscaras sobre las imágenes de CMMD), CDD-CESM e INbreast. DMID, BCDR y SIME se
+evaluaron al principio del proyecto y no se usan. Cómo descargar cada una: [`reproducir.md`](reproducir.md), sección 2.
+
 Los tres requisitos que impone el objetivo del proyecto son **forma y margen
 BI-RADS por masa**, **contorno de la lesión** en lugar de caja envolvente, e
 **identificador de paciente** para que las particiones no tengan fuga.
@@ -28,7 +31,7 @@ exactamente el vocabulario que el informe tiene que contener.
 - Margen: circumscribed 392, ill-defined 370, spiculated 363, obscured 247, microlobulated 129
 - Además: BI-RADS assessment, densidad, patología verificada y máscara ROI
 
-**Cómo conseguirlo.** `massfeat download cbis_ddsm` baja de TCIA solo el
+**Cómo conseguirlo.** `pseudomass download cbis_ddsm` baja de TCIA solo el
 subconjunto de masas por la API pública de NBIA, sin cuenta: 3.391 series,
 77 GB en disco, unos 20 minutos en el servidor. La colección completa son
 163,51 GB y no hace falta. Descargado y completo desde el 11/10/2026.
@@ -40,7 +43,7 @@ subconjunto de masas por la API pública de NBIA, sin cuenta: 3.391 series,
   de 201 para prueba, **sin pacientes compartidos**.
 - Los nombres de fichero de los CSV no coinciden con los que entrega TCIA, y en
   las series de dos imágenes el orden entre máscara y recorte no es fiable.
-  `massfeat.detection.cbis_index` decide por contenido.
+  `pseudomass.datos.cbis_index` decide por contenido.
 - En 78 de las 1.696 masas la máscara no mide lo mismo que la mamografía; se
   reescala por vecino más cercano.
 - **Los DICOM no traen `PixelSpacing` ni `ImagerPixelSpacing`.** Las medidas en
@@ -68,7 +71,7 @@ usa para las mediciones finales**, por lo que sigue.
 **Limitaciones, comprobadas sobre los ficheros:**
 
 - **No publica identificador de paciente.** Las cuatro vistas forman estudios
-  completos en solo 59 de los 127 bloques consecutivos de cuatro. `massfeat`
+  completos en solo 59 de los 127 bloques consecutivos de cuatro. `pseudomass`
   se niega a particionar sin autorización explícita.
 - **8 bits en los dos formatos.** Los 510 DICOM declaran `BitsAllocated 8` y
   `Modality OT` en lugar de `MG`, y **ninguno trae `PixelSpacing`**. No son
@@ -117,9 +120,9 @@ detectores de E_V10 (exp042) leen `train` y `val` (2.394). El resto
 del índice (6.394 filas en total, 4.000 de `test`; de las 6.394, 2.394 se usan y 4.000 quedan reservadas) es la prueba reservada y no se usa.
 VinDr no publica identificador de paciente, así que una paciente con dos estudios podría caer a ambos lados: limitación de la base, no del código.
 Las imágenes se reducen a 1.280 px de lado mayor y se guardan en
-`derived/vindr_detection_1280/` (16 GB, se regenera con `massfeat det-prepare`).
+`derived/vindr_detection_1280/` (16 GB, se regenera con `pseudomass det-prepare`).
 
-## INbreast — validación externa (copia de Kaggle) [INbreast: permiso en trámite]
+## INbreast — validación y prueba externas (copia de Kaggle)
 
 Moreira et al., *Academic Radiology* 19(2):236-248, 2012. doi:10.1016/j.acra.2011.09.014
 
@@ -142,13 +145,12 @@ archivos (generadas aquí; no venían con la copia):
 `/home/pdjarrin/Datasets/INbreast_kaggle/SHA256SUMS.txt`, cuyo propio `sha256` es
 `9b4cce0aef8ccc7e6d2c67cb9e0d35a3f5b505d176e7d11223f79351eee124e7`. No se ha
 comprobado que la copia coincida byte a byte con la que distribuye INESC Porto.
-El permiso oficial está en trámite: toda cifra de INbreast lleva la marca
-[INbreast: permiso en trámite] y no entra en un documento final hasta que Pablo
-lo confirme (`REGLAS.md`, regla 4).
+La base se usa en la tesis como investigación académica; para publicar un artículo
+habrá que tramitar el permiso con INESC Porto.
 
 **Uso.** Solo validación externa: partición por paciente 30/70 con semilla
 `20261116`; 410 imágenes, 107 con masa (115 masas), 122 imágenes en `val_ext`
-(`massfeat.autonomo.externas.inbreast`). Máscara = unión de los ROI `Mass`; la
+(`pseudomass.datos.externas.inbreast`). Máscara = unión de los ROI `Mass`; la
 elipse de espículas y los demás tipos no entran.
 
 ## BCDR

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Compila latex/main.tex con Docker (el servidor no tiene LaTeX).
-# Uso, desde cualquier carpeta:  sh "Entregable2/version 3/scripts/compilar_latex_docker.sh"
+# Uso, desde cualquier carpeta:  sh entregables/entregable3/scripts/compilar_latex_docker.sh
 #
 # Imagen texlive-ieee:local = texlive/texlive:latest-medium + preprint (balance.sty), makecell,
 # multirow e ieeetran, instalados uno por uno (si uno falla, tlmgr aborta todos). Se crea sola

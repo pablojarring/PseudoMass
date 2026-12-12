@@ -41,7 +41,7 @@ B (acierto, métrica y tipo de Dice). Cuando algo no se leyó se escribe "no le�
 Candidato oficial desde el 15/11: **E_V10 + `c_saml`** (10 Faster R-CNN entrenados con CBIS más cajas de VinDr-Mammo; segmentador con
 pseudo-máscaras de SAM ViT-L, Kirillov et al., ICCV 2023; 4 semillas, conjunto). Campeón: 12 detectores (2 de ellos con cajas de VinDr en el entrenamiento; el resto solo con película) + U-Net
 ConvNeXt-T. Entrada del detector: caché a 1.536 px. Partición por paciente: CBIS oficial (train/val/test; "val" sale del
-entrenamiento oficial), TOMPEI-CMMD y CDD-CESM 30 % `val_ext` / 70 % `test_ext` por paciente (`docs/reproducir.md`). Código: este
+entrenamiento oficial), TOMPEI-CMMD y CDD-CESM 30 % `val_ext` / 70 % `test_ext` por paciente (`docs/historico/reproducir_noviembre.md`). Código: este
 repositorio (rama `autonomo`); TOMPEI-CMMD y CDD-CESM no se usan para entrenar (VinDr-Mammo aporta solo cajas de entrenamiento). **Matiz**: las
 decisiones de diseño del candidato se tomaron mirando TOMPEI `val_ext` (comparaciones múltiples, `docs/mapa_tesis.md` §9), así que
 esa partición no es "no tocada"; la prueba (`test_ext`) sí lo es.

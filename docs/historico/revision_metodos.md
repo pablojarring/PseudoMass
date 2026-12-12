@@ -56,7 +56,7 @@ Tipo de arreglo: **texto** (solo redactar), **cálculo** (hay que correr o escri
 ### M4. «Por regla de diseño y no por rendimiento»: la elección de miembros de E_V10 es defendible solo en parte (tipo: texto + decisión de Pablo)
 
 - **El texto dice.** L113: «Por regla de diseño y no por rendimiento individual … E_V10 es E_V más los seis `exp042`, entrenados después de registrar la predicción».
-- **Por qué lo rechazaría.** (a) `top3` es el nombre de una configuración de una búsqueda anterior (`exp022_top1/2/3`; el campeón usa `top1`, `top2` y `top3` en L392 de `docs/reproducir.md`): se eligió por rendimiento, con datos que el capítulo no nombra.
+- **Por qué lo rechazaría.** (a) `top3` es el nombre de una configuración de una búsqueda anterior (`exp022_top1/2/3`; el campeón usa `top1`, `top2` y `top3` en L392 de `docs/historico/reproducir_noviembre.md`): se eligió por rendimiento, con datos que el capítulo no nombra.
   (b) Los tres `cut` (tasa 0,01, cutout 0,1) y el miembro `exp017_g3_07` (ratio 2,0) no tienen en el capítulo ningún criterio de inclusión; `docs/diseno_detector_digital.md` anunciaba «más semillas de `top3` y variantes de dosis», no variantes de cutout.
   (c) E_V10 se definió después de «descubrir el efecto mirando TOMPEI `val_ext`» (`docs/diseno_detector_digital.md`, confusores). (d) El análisis E_4 (opción D) elige 4 de los 10 por la sensibilidad media en CBIS `val` (`docs/sesion_apertura_prueba.md` L32): ese criterio sí existe y no está aquí.
   «Registrar la predicción» el 13/11 a las 08:18 fija E_V (4 miembros), no E_V10.
@@ -194,7 +194,7 @@ Tipo de arreglo: **texto** (solo redactar), **cálculo** (hay que correr o escri
 14. **VinDr:** cómo se hizo la partición `train`/`val` propia (por estudio; ¿semilla?) y cómo se eligieron las 2.394 imágenes de las 16.000 de entrenamiento oficial (L41-42; se explica solo «1.500 negativas» en `docs/datasets.md`). Escribirlo en 1.3.
 15. **Misma semilla `20260922`** para la partición de CBIS (L33), el segmentador del campeón (L141) y dos detectores (L100-101). Si es intencional, decirlo.
 16. **Tabla L98-109:** «Razón VinDr» y «Cutout» sin definición; los tiempos de cuatro detectores son de GPU compartida y no sirven como coste. Quitar la columna o anotarla.
-17. **Comentarios meta sobre los documentos** («`docs/datasets.md` ya está corregido», «`docs/reproducir.md` ya está corregido», «ya distinguen los dos valores»; L42, L148, L301). Quitarlos del capítulo.
+17. **Comentarios meta sobre los documentos** («`docs/datasets.md` ya está corregido», «`docs/historico/reproducir_noviembre.md` ya está corregido», «ya distinguen los dos valores»; L42, L148, L301). Quitarlos del capítulo.
 18. **Detalles de repositorio en el cuerpo:** `massfeat` apunta a `master`, orden de `PYTHONPATH` (L340). Al apéndice.
 19. **GPU:** L334 dice que solo se usan las GPU 0 a 3 por la regla 8, pero no cuántas ni cuáles se usaron por experimento (varía entre 0 y 3). Decirlo o quitar la regla.
 20. **L223:** la lista de FP/img omite INbreast (122 imágenes) y la nota de la composición de cada base (ver M9).

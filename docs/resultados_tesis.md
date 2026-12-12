@@ -1,10 +1,10 @@
-# Resultados para la tesis (generado por `scripts/tablas_tesis.py`; no editar a mano)
+# Resultados para la tesis (generado por `scripts/documento/tablas_tesis.py`; no editar a mano)
 
 Todo en **validación** (CBIS `val`, TOMPEI-CMMD y CDD-CESM `val_ext`). Ninguna cifra de prueba. Campeón = 12 detectores + U-Net ConvNeXt-T; intermedio = E_V10 + segmentador del campeón; candidato = E_V10 + `c_sam` (SAM 2.1-L) y, desde el 15/11, el candidato oficial `c_saml` (SAM ViT-L, sección 2b).
 
 ## 1. Sistema completo en validación (Dice de cascada; masa no hallada = 0)
 
-Origen: `exp057_prueba_unica_sam/val/tabla.json` (ablación con `c_sam`, SAM 2.1-L; ensayo de `scripts/prueba_unica.sh`, git 2d949761). Regla (a): umbral de 1 FP/img de CBIS val trasladado; regla (b): 1 FP/img en la validación de cada base.
+Origen: `exp057_prueba_unica_sam/val/tabla.json` (ablación con `c_sam`, SAM 2.1-L; ensayo de `scripts/sistema/prueba_unica.sh`, git 2d949761). Regla (a): umbral de 1 FP/img de CBIS val trasladado; regla (b): 1 FP/img en la validación de cada base.
 
 | Base | Sistema | Regla | Mayor puntuación | Mejor detección | Halladas | Sens. al umbral | F1 de borde |
 |---|---|---|---|---|---|---|---|
@@ -135,7 +135,7 @@ Todo en validación. Cada subsección dice su origen. La base de partida es pel�
 
 ### 3a. Efecto de añadir VinDr al entrenamiento: 60 Faster R-CNN ya entrenados (sin entrenar nada nuevo)
 
-Origen: `exp041_factores_digital/tabla.csv` (66 filas: 60 anteriores a la réplica + 6 detectores `exp042_*`, que se tratan aparte). Sensibilidad a 1 FP/img (criterio de centro, umbral propio de cada base). IC 95 % por **bootstrap sobre detectores** (5.000 réplicas, cada grupo remuestreado por separado; no es variación entre pacientes: los detectores comparten datos y a veces semilla, `docs/diseno_detector_digital.md`).
+Origen: `exp041_factores_digital/tabla.csv` (66 filas: 60 anteriores a la réplica + 6 detectores `exp042_*`, que se tratan aparte). Sensibilidad a 1 FP/img (criterio de centro, umbral propio de cada base). IC 95 % por **bootstrap sobre detectores** (5.000 réplicas, cada grupo remuestreado por separado; no es variación entre pacientes: los detectores comparten datos y a veces semilla, `docs/historico/diseno_detector_digital.md`).
 
 | Grupo | n | Sens. 1 FP/img CBIS val (media ± DE) | TOMPEI val_ext (media ± DE) |
 |---|---|---|---|
@@ -153,7 +153,7 @@ Origen: `exp041_factores_digital/tabla.csv` (66 filas: 60 anteriores a la répli
 | Ídem: VinDr estilo película (bootstrap de detectores, 2.000 réplicas) | +0,009 [-0,006; +0,021] | +0,088 [+0,000; +0,121] |
 
 - Réplica con detectores nuevos (los 6 `exp042_*`, con VinDr, entrenados después de registrar la predicción): sensibilidad a 1 FP/img en TOMPEI val_ext 0,889 ± 0,010 (mín. 0,875; máx. 0,897), en CBIS val 0,856 (misma tabla).
-- Para comparar: el modelo lineal con más factores (Cutout, tasa de aprendizaje, EMA, etc.) de la ronda del 13/11 dio **+0,202 [+0,182; +0,224]** en TOMPEI y +0,017 [+0,005; +0,028] en CBIS; con VinDr en estilo película +0,088 [+0,000; +0,109] (cifras copiadas de `diario/2026-11-13.md`, línea 31, y `docs/diseno_detector_digital.md`, sección Resultados; ese modelo no está en un archivo; el contraste simple (15 − 42) y el modelo ajustado por arquitectura de arriba son de este guion y dan +0,191 y +0,192, unas 0,01 menos que +0,202). Cinco pares emparejados exactos (misma arquitectura, tasa y EMA; solo cambia VinDr): TOMPEI +0,196, CBIS +0,012 (mismo diario).
+- Para comparar: el modelo lineal con más factores (Cutout, tasa de aprendizaje, EMA, etc.) de la ronda del 13/11 dio **+0,202 [+0,182; +0,224]** en TOMPEI y +0,017 [+0,005; +0,028] en CBIS; con VinDr en estilo película +0,088 [+0,000; +0,109] (cifras copiadas de `diario/2026-11-13.md`, línea 31, y `docs/historico/diseno_detector_digital.md`, sección Resultados; ese modelo no está en un archivo; el contraste simple (15 − 42) y el modelo ajustado por arquitectura de arriba son de este guion y dan +0,191 y +0,192, unas 0,01 menos que +0,202). Cinco pares emparejados exactos (misma arquitectura, tasa y EMA; solo cambia VinDr): TOMPEI +0,196, CBIS +0,012 (mismo diario).
 - Control "VinDr con estilo película": a igual número de lesiones digitales, convertirlas a aspecto de película reduce el efecto a menos de la mitad (el contraste de arriba con 3 detectores; IC muy ancho por n = 3). Lo que protege es el aspecto digital de las cajas, no tener más lesiones.
 
 ### 3b. Conjuntos con VinDr frente al campeón y réplicas con otras familias de detectores
@@ -400,7 +400,7 @@ Comparación con la literatura y qué es comparable: `docs/comparacion_literatur
 
 ## 8. Dice de cascada según el criterio de acierto (R2)
 
-Origen: `exp063_r2_dice_iou/r2.json` y `tabla2.json` (`scripts/r2_dice_iou.sh`, `src/massfeat/autonomo/r2_dice_iou.py`, `scripts/r2_tabla2.py`; análisis en `docs/r2_dice_iou_tabla2.md`). Solo validación (CBIS `val`, `val_ext` de las externas); descriptivo, no elige nada. Se mantiene la detección de mayor puntuación entre las que aciertan por centro (la que se segmenta) y la masa cuenta 0 si su IoU de caja con la anotada es menor que t (0,1 o 0,5); la fila «Centro» es el criterio vigente y reproduce `exp057` con diferencia 0. Las falsas alarmas no se penalizan. IC 95 % por bootstrap de pacientes † (10.000 réplicas, semilla 0); la diferencia candidato − campeón es pareada por masa y por paciente (media de las medias por paciente). Campeón con su segmentador y candidato = E_V10 + `c_saml`. La última columna es la fracción de masas cuya detección de mayor puntuación de centro cumple el criterio. Las filas de INbreast llevan la marca [INbreast: permiso en trámite].
+Origen: `exp063_r2_dice_iou/r2.json` y `tabla2.json` (`archivo/scripts/r2_dice_iou.sh`, `archivo/src/massfeat/autonomo/r2_dice_iou.py`, `archivo/scripts/r2_tabla2.py`; análisis en `docs/historico/r2_dice_iou_tabla2.md`). Solo validación (CBIS `val`, `val_ext` de las externas); descriptivo, no elige nada. Se mantiene la detección de mayor puntuación entre las que aciertan por centro (la que se segmenta) y la masa cuenta 0 si su IoU de caja con la anotada es menor que t (0,1 o 0,5); la fila «Centro» es el criterio vigente y reproduce `exp057` con diferencia 0. Las falsas alarmas no se penalizan. IC 95 % por bootstrap de pacientes † (10.000 réplicas, semilla 0); la diferencia candidato − campeón es pareada por masa y por paciente (media de las medias por paciente). Campeón con su segmentador y candidato = E_V10 + `c_saml`. La última columna es la fracción de masas cuya detección de mayor puntuación de centro cumple el criterio. Las filas de INbreast llevan la marca [INbreast: permiso en trámite].
 
 ### 8.1 Regla (b) en ambos sistemas (umbral de 1 FP/img de la validación de cada base)
 

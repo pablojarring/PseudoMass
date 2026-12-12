@@ -16,15 +16,15 @@ cumplir en lugar de confiar en que se recuerden:
 
 | Requisito | Por qué | Dónde se hace cumplir |
 |---|---|---|
-| Forma y margen BI-RADS por masa | Son los atributos que la representación debe conservar, y los únicos contra los que se la puede interrogar | [`schema.py`](../src/massfeat/schema.py), vocabulario cerrado |
+| Forma y margen BI-RADS por masa | Son los atributos que la representación debe conservar, y los únicos contra los que se la puede interrogar | `schema.py`, vocabulario cerrado |
 | Contorno de la lesión, no caja | Las características se calculan sobre la masa segmentada | `LesionRecord.is_delineated` |
-| Identificador de paciente | Sin él una partición puede separar vistas de la misma mujer e inflar los resultados | [`splits.py`](../src/massfeat/data/splits.py), lanza `LeakageRisk` |
+| Identificador de paciente | Sin él una partición puede separar vistas de la misma mujer e inflar los resultados | `splits.py`, lanza `LeakageRisk` |
 
 ## Objetivos específicos
 
 ### OE1 — Construir y curar la base de datos
 
-**Código:** [`src/massfeat/data/`](../src/massfeat/data/)
+**Código:** `src/massfeat/data/`
 
 Cada base se normaliza a `LesionRecord` antes de que ninguna otra parte del
 código la toque. El curador declara en `capabilities` qué ofrece frente a los
@@ -46,7 +46,7 @@ massfeat split cbis_ddsm   # particiona agrupando por paciente
 
 ### OE2 — Detección y segmentación de lesiones tipo masa
 
-**Código:** [`src/massfeat/detection/`](../src/massfeat/detection/)
+**Código:** `src/massfeat/detection/`
 
 | Estado | Qué |
 |---|---|
@@ -62,7 +62,7 @@ massfeat split cbis_ddsm   # particiona agrupando por paciente
 
 #### exp002 — primera línea base (11/10/2026)
 
-Config: [`exp002_segmentacion_roi_cbis.yaml`](../configs/experiments/exp002_segmentacion_roi_cbis.yaml).
+Config: `exp002_segmentacion_roi_cbis.yaml`.
 Partición oficial de CBIS-DDSM: 1.116 masas de entrenamiento, 202 de validación
 (agrupadas por paciente) y 378 de prueba. Una sola semilla, así que las
 diferencias entre modelos de menos de un punto no son distinguibles.
@@ -103,8 +103,8 @@ un detector todavía sin ajustar.
 
 #### exp003 y exp004 — lanzados el 19/10/2026
 
-Configs: [`exp003_detector_vindr.yaml`](../configs/experiments/exp003_detector_vindr.yaml)
-y [`exp004_transferencia_vindr.yaml`](../configs/experiments/exp004_transferencia_vindr.yaml).
+Configs: `exp003_detector_vindr.yaml`
+y `exp004_transferencia_vindr.yaml`.
 
 - **exp003** es el primer detector: Faster R-CNN con ResNet-50 FPN, preentrenado
   en COCO, sobre la mamografía completa reducida a 1.280 px. Se mide con FROC en
@@ -119,8 +119,8 @@ Resultados evaluados el 20/10/2026 (bitácora). Una semilla; la selección de é
 
 ### OE3 — Extraer y comparar familias de características
 
-**Código:** [`src/massfeat/features/`](../src/massfeat/features/) y
-[`src/massfeat/evaluation/`](../src/massfeat/evaluation/)
+**Código:** `src/massfeat/features/` y
+`src/massfeat/evaluation/`
 
 Es el núcleo del trabajo. Todas las familias entran y salen por la misma puerta,
 definida en `FeatureExtractor`: misma masa de entrada, mismo tipo de vector de
@@ -164,7 +164,7 @@ Los pendientes lanzan `NotImplementedError` diciendo qué falta. No devuelven
 vectores vacíos ni aleatorios: un extractor que finge funcionar contamina la
 comparación entera.
 
-La comparación se cierra con [`statistics.py`](../src/massfeat/evaluation/statistics.py),
+La comparación se cierra con `statistics.py`,
 que usa Wilcoxon de rangos con signo sobre los mismos pliegues y corrige por
 comparaciones múltiples con Holm. Con cuatro familias hay seis comparaciones por
 pares, y a ese ritmo un p-valor por debajo de 0,05 aparece por azar con

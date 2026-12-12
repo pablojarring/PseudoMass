@@ -70,7 +70,7 @@ código en `/home/pdjarrin/ProyectoIntegrador/TESIS/DESCRIPCION_TOMPEI/desc_tomp
 - **No**: ningún detector ni segmentador se ejecutó sobre `test_ext`. El paso `cascada` (`desc_tompei.py:171`) llama a `E.cargar_filas()`, que solo devuelve `val_ext` y falla con `ErrorPruebaExterna` si hay otro rol
   (`externas/evaluar_campeon.py:60-88`); el umbral a 1 FP/img lo fija en `val_ext`. `cascada.log` muestra denominadores de 320 masas (= `val_ext`).
 - **Métricas**: ninguna métrica de detección ni de segmentación sobre `test_ext` se calculó ni se vio. Todas las cifras de `resumen.json` y `cabezas.log` son de `val_ext` (295 filas, `tompei_prueba_*`), de CBIS `val` o de la cascada en `val_ext`.
-  Incidente ya declarado (diario 16/11, líneas 80-81, y `docs/revision_capitulo.md:9`): un subagente imprimió sin querer las primeras filas de `tabla_tompei.csv`, que son de `test_ext`; solo traían
+  Incidente ya declarado (diario 16/11, líneas 80-81, y `docs/historico/revision_capitulo.md:9`): un subagente imprimió sin querer las primeras filas de `tabla_tompei.csv`, que son de `test_ext`; solo traían
   atributos de descripción, ninguna métrica ni imagen.
 - **Pesos**: la carpeta no contiene `.pt` ni `.pth`; solo `emb_*.npz` (embeddings), `tabla_tompei.csv`, `resumen.json`, logs.
 
@@ -79,7 +79,7 @@ código en `/home/pdjarrin/ProyectoIntegrador/TESIS/DESCRIPCION_TOMPEI/desc_tomp
   `ev10_propio/tompei` (0,1847), calculado igualmente en `val_ext`.
 - Los pesos de `c_saml` (`exp054_pseudo_sam/saml_s1..s4/best.pt`) se escribieron el 14/11 entre 22:57 y 23:23, **antes** de `exp056` (15/11 19:30-19:41); los del campeón y de E_V10 son anteriores todavía. `saml_s5` y `saml_s6`
   (16/11 08:44-08:47) son posteriores pero no están en `congelado.json`.
-- Lo único de `exp056` que reutilizó el trabajo posterior es la tabla `tabla_tompei.csv`, y solo sus filas `val_ext` (R1, `scripts/r1_equipo_densidad.py:216`; `docs/r1_equipo_densidad.md:46`).
+- Lo único de `exp056` que reutilizó el trabajo posterior es la tabla `tabla_tompei.csv`, y solo sus filas `val_ext` (R1, `archivo/scripts/r1_equipo_densidad.py:216`; `docs/historico/r1_equipo_densidad.md:46`).
 
 **Qué dice `REGLAS.md`** (`TESIS/AUTONOMO/REGLAS.md`, líneas 6-8 y 27-28). La regla 1 prohíbe calcular métricas sobre `role == "test"` de CBIS; la regla 2 declara `test_ext` "bloqueada, misma regla". El alcance dice que la
 descripción está fuera de la tesis (confirmado 15/11). `exp056` no calculó métricas sobre `test_ext`, pero **sí leyó imágenes, máscaras y etiquetas de `test_ext` para entrenar**, y la regla 2, leída de forma estricta ("bloqueada"),
@@ -150,8 +150,8 @@ está en trámite [INbreast: permiso en trámite]."
 ## Hallazgos laterales (sin acción mía)
 
 1. **Fabricante de CDD-CESM y CMMD sí figura en fuentes publicadas.** Khaled et al. (2022) dicen que se usaron "GE Healthcare Senographe DS and Hologic Selenia Dimensions Mammography Systems", sin decir cuál es cada imagen; la hoja trae
-   una columna `Machine` (1: 1.880 imágenes; 2: 126 de 2.006; en `val_ext` usadas, 117 y 4) sin leyenda. La página TCIA de TOMPEI-CMMD dice que CMMD se adquirió con "GE Senographe DS" (copia guardada el 11/11 en `/tmp/tompei-cmmd.html`), **pero el artículo de CMMD (Cui et al., *Sci. Data* 10:123, 2023, 10.1038/s41597-023-02025-1, Methods, "Image collection and interpretation") dice dos equipos y dos hospitales: "GE Senographe DS mammography system and a Siemens Mammomat Inspiration mammography system" (Sun Yat-sen University Cancer Center y Nanhai Affiliated Hospital of Southern Medical University), sin asignar equipo por imagen**. TOMPEI-CMMD deriva de CMMD (DataCite, `IsDerivedFrom`) y hereda esa incertidumbre; su página repite la versión "solo GE" de TCIA. Por tanto "otro fabricante que VinDr (Siemens, 75 %)" vale a nivel de base solo para CDD-CESM (GE y Hologic, Khaled 2022), no para CMMD ni TOMPEI-CMMD (nota «Corrección del 18/11» de `docs/r1_equipo_densidad.md`).
-   El commit `6ee0453` quitó esas menciones del código por "no documentadas": lo están en fuente publicada, aunque no en el archivo; `cdd_cesm.py:4` ("fabricante no documentado") y `docs/r1_equipo_densidad.md` deberían decir
+   una columna `Machine` (1: 1.880 imágenes; 2: 126 de 2.006; en `val_ext` usadas, 117 y 4) sin leyenda. La página TCIA de TOMPEI-CMMD dice que CMMD se adquirió con "GE Senographe DS" (copia guardada el 11/11 en `/tmp/tompei-cmmd.html`), **pero el artículo de CMMD (Cui et al., *Sci. Data* 10:123, 2023, 10.1038/s41597-023-02025-1, Methods, "Image collection and interpretation") dice dos equipos y dos hospitales: "GE Senographe DS mammography system and a Siemens Mammomat Inspiration mammography system" (Sun Yat-sen University Cancer Center y Nanhai Affiliated Hospital of Southern Medical University), sin asignar equipo por imagen**. TOMPEI-CMMD deriva de CMMD (DataCite, `IsDerivedFrom`) y hereda esa incertidumbre; su página repite la versión "solo GE" de TCIA. Por tanto "otro fabricante que VinDr (Siemens, 75 %)" vale a nivel de base solo para CDD-CESM (GE y Hologic, Khaled 2022), no para CMMD ni TOMPEI-CMMD (nota «Corrección del 18/11» de `docs/historico/r1_equipo_densidad.md`).
+   El commit `6ee0453` quitó esas menciones del código por "no documentadas": lo están en fuente publicada, aunque no en el archivo; `cdd_cesm.py:4` ("fabricante no documentado") y `docs/historico/r1_equipo_densidad.md` deberían decir
    "no figura en el JPG/DICOM; el artículo cita dos equipos". El capítulo (línea ~475) dice "ninguna base tiene fabricante en el DICOM", que sigue siendo cierto.
 2. **Error de atribución del 0,818** en la línea ~583 (sección 3).
 3. `desc_tompei.py` y `lanzar.sh` (exp056) no están en ningún repositorio.
