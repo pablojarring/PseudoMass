@@ -1,0 +1,95 @@
+{
+ "cbis_pacientes_disjuntos": {
+  "ok": true,
+  "detalle": "pacientes train 587, val 104, test 201; imagenes {'train': 1043, 'test': 361, 'val': 188}"
+ },
+ "cbis_split_segmentacion_igual_deteccion": {
+  "ok": true,
+  "detalle": "masas por particion {'train': 1116, 'test': 378, 'val': 202}"
+ },
+ "tompei_cmmd_1536_val_test_disjuntos": {
+  "ok": true,
+  "detalle": "roles {'test_ext': 1452, 'val_ext': 614}; pacientes val_ext 409"
+ },
+ "cdd_cesm_1536_val_test_disjuntos": {
+  "ok": true,
+  "detalle": "roles {'test_ext': 331, 'val_ext': 121}; pacientes val_ext 59"
+ },
+ "inbreast_1536_val_test_disjuntos": {
+  "ok": true,
+  "detalle": "roles {'test_ext': 278, 'val_ext': 122}; pacientes val_ext 32"
+ },
+ "vindr_solo_training_oficial": {
+  "ok": true,
+  "detalle": "2394 imagenes usadas, official_split {'training': 2394}; 894 con masa"
+ },
+ "detector_exp042_vd_cut_s11_sin_prueba": {
+  "ok": true,
+  "detalle": "test en summary = 'no medida (corrida de busqueda)'"
+ },
+ "detector_exp042_vd_cut_s13_sin_prueba": {
+  "ok": true,
+  "detalle": "test en summary = 'no medida (corrida de busqueda)'"
+ },
+ "detector_exp042_vd_cut_s12_sin_prueba": {
+  "ok": true,
+  "detalle": "test en summary = 'no medida (corrida de busqueda)'"
+ },
+ "detector_exp042_vd_top3_s4_sin_prueba": {
+  "ok": true,
+  "detalle": "test en summary = 'no medida (corrida de busqueda)'"
+ },
+ "detectores_no_expuestos": {
+  "ok": true,
+  "detalle": "ninguno de los 3 que midieron CBIS test en octubre"
+ },
+ "saml_s1_prueba_no_leida": {
+  "ok": true,
+  "detalle": "prueba='no leida', n_train=2061, n_val=202"
+ },
+ "saml_s2_prueba_no_leida": {
+  "ok": true,
+  "detalle": "prueba='no leida', n_train=2061, n_val=202"
+ },
+ "saml_s3_prueba_no_leida": {
+  "ok": true,
+  "detalle": "prueba='no leida', n_train=2061, n_val=202"
+ },
+ "saml_s4_prueba_no_leida": {
+  "ok": true,
+  "detalle": "prueba='no leida', n_train=2061, n_val=202"
+ },
+ "parches_cbis_sin_test": {
+  "ok": true,
+  "detalle": "691 pacientes con parche; en test 0; en val 104 (solo eleccion de epoca)"
+ },
+ "parches_vindr_989": {
+  "ok": true,
+  "detalle": "989 cajas de masa de VinDr training"
+ },
+ "sin_duplicados_cbis_detection_1536": {
+  "ok": true,
+  "detalle": "188 imagenes; correlacion maxima con entrenamiento 0.943 (mediana 0.806)",
+  "revision_manual": "Revisado a ojo (21/11): el par mas parecido (P_00675_LEFT_CC de val y P_01504_LEFT_CC de train, 0,943) son dos mamas distintas (contorno, tamano y tejido diferentes; distintos pacientes por ID). La correlacion alta viene del borde y el fondo de la pelicula escaneada, comun a todo CBIS-DDSM (mediana 0,806). Figura: auditoria_par_cbis.png. Sin duplicados."
+ },
+ "sin_duplicados_tompei_cmmd_1536": {
+  "ok": true,
+  "detalle": "614 imagenes; correlacion maxima con entrenamiento 0.756 (mediana 0.467)"
+ },
+ "sin_duplicados_cdd_cesm_1536": {
+  "ok": true,
+  "detalle": "121 imagenes; correlacion maxima con entrenamiento 0.639 (mediana 0.231)"
+ },
+ "sin_duplicados_inbreast_1536": {
+  "ok": true,
+  "detalle": "122 imagenes; correlacion maxima con entrenamiento 0.823 (mediana 0.625)"
+ },
+ "todo_ok": true,
+ "sesgos_de_eleccion_declarados": [
+  "Platt de cada detector ajustado en CBIS val, que tambien se reporta (optimismo pequeno en CBIS).",
+  "Umbral de 1 FP/img fijado en la validacion de cada base con sus anotaciones; con el umbral de CBIS trasladado las diferencias casi no cambian (+0,114 / +0,067 / +0,034).",
+  "Epoca de detectores y segmentadores y los 4 miembros elegidos en CBIS val.",
+  "La receta del segmentador y la decision de anadir cajas digitales se guiaron por TOMPEI val_ext (168 comparaciones) y en menor medida CDD-CESM val_ext (63; inventario N3 de capitulo_resultados.md \u00a76); INbreast solo se evaluo con el sistema congelado (4).",
+  "La prueba de las cuatro bases sigue cerrada."
+ ]
+}

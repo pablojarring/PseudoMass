@@ -1,0 +1,201 @@
+{
+ "fecha": "2026-11-21T22:42:08",
+ "git_head": "2a8c0826171d039421828d2d3bea0c7cbe438fe6",
+ "salida": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp064_e4_saml",
+ "sha256": {
+  "ev10/exp017_g2_05_5a29ab1d/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp017_g2_05_5a29ab1d/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "7eb736d8d3e0f333700928df2a8c6658177f6ec9190b6cced5565aae6aa73bd4"
+  },
+  "ev10/exp017_g2_05_5a29ab1d/config": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/configs/experiments/exp017_busqueda/exp017_g2_05_5a29ab1d.yaml",
+   "sha256": "3768907eb1a9866f23049e716260a90bb039f0b35cd3a030c198de9d0e5f2fd7"
+  },
+  "ev10/exp017_g3_07_db1f1c00/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp017_g3_07_db1f1c00/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "0dad0daf99a21a9f12f2e40df400df572294c348da9cdfe1cdfe8a22f9cac5a6"
+  },
+  "ev10/exp017_g3_07_db1f1c00/config": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/configs/experiments/exp017_busqueda/exp017_g3_07_db1f1c00.yaml",
+   "sha256": "ca5e8ea5dc5c5cda67e80859782f264c72507d3e26b9f835db980568b597c52b"
+  },
+  "ev10/exp022_top3_s2/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp022_top3_s2/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "d693920f993c6d7192cceeeb1ad20b5cf6df9c7251b299c2e7be1943cf6cabc5"
+  },
+  "ev10/exp022_top3_s2/config": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/configs/experiments/exp022_final/exp022_top3_s2.yaml",
+   "sha256": "a1b1ecfcbe342a0001f37f6402041560de60c0d1ea8c6fa21087876140f29a71"
+  },
+  "ev10/exp022_top3_s3/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp022_top3_s3/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "f83877adf32e28f4e36d5a9d5c34cb5ab68aaf7f4f6c25c195c6b969f9f11d06"
+  },
+  "ev10/exp022_top3_s3/config": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/configs/experiments/exp022_final/exp022_top3_s3.yaml",
+   "sha256": "fb1c4531116e28ee2dacbe77d03b43156cd68368978c37b8506f304ec0ecf4c9"
+  },
+  "ev10/exp042_vd_cut_s11/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp042_vd_cut_s11/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "6bb683604faadefee12f1ecbf4a4457797cf79ebfa6fc82aa0d4cfbd035b682f"
+  },
+  "ev10/exp042_vd_cut_s11/config": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/AUTONOMO/repo/configs/experiments/exp042_det_digital/exp042_vd_cut_s11.yaml",
+   "sha256": "8d8d4c114f434d02b71e31c22f0f4e60fa94331061bfa6936757fe0998b3bd03"
+  },
+  "ev10/exp042_vd_cut_s12/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp042_vd_cut_s12/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "8e17dac459355b20ee44a01760c393a3d6c57109725cf9df269cee4694d7acc2"
+  },
+  "ev10/exp042_vd_cut_s12/config": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/AUTONOMO/repo/configs/experiments/exp042_det_digital/exp042_vd_cut_s12.yaml",
+   "sha256": "110cd9e0f80e2a75e00c658e48a290e67216c4425b22e4c15059018a6b331016"
+  },
+  "ev10/exp042_vd_cut_s13/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp042_vd_cut_s13/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "8366bdb19c260be9e1505eb09d6c9b79d5691864e8989d6487226c2400f2216a"
+  },
+  "ev10/exp042_vd_cut_s13/config": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/AUTONOMO/repo/configs/experiments/exp042_det_digital/exp042_vd_cut_s13.yaml",
+   "sha256": "0cb87f812c41efbf6840932c4ffbabb3d9176c98acede39967a35f7fc2fd88a9"
+  },
+  "ev10/exp042_vd_top3_s4/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp042_vd_top3_s4/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "eedfbd137dddf45c891db3c8ec0968bfe9f1604d1a7d5f05969a5bfee76c97df"
+  },
+  "ev10/exp042_vd_top3_s4/config": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/AUTONOMO/repo/configs/experiments/exp042_det_digital/exp042_vd_top3_s4.yaml",
+   "sha256": "252eb69950b9698f194768ca06910d11341cfe3d7a13a3e8f93c5d36de8b4d3e"
+  },
+  "ev10/exp042_vd_top3_s5/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp042_vd_top3_s5/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "f47acb506f52fea450a5baa6ce4f1c8c8cc1a16c40e10aaaf9d7b115db56671b"
+  },
+  "ev10/exp042_vd_top3_s5/config": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/AUTONOMO/repo/configs/experiments/exp042_det_digital/exp042_vd_top3_s5.yaml",
+   "sha256": "a89f1db04309afa8c5c43a5a8c55b41ff4b0d3a84c53326afb9a5e89d644492f"
+  },
+  "ev10/exp042_vd_top3_s6/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp042_vd_top3_s6/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "5024fb3ab7914398928296cffb3b456085a432c6b650530bcac7b1a44bcc1eb5"
+  },
+  "ev10/exp042_vd_top3_s6/config": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/AUTONOMO/repo/configs/experiments/exp042_det_digital/exp042_vd_top3_s6.yaml",
+   "sha256": "f5afc957bced70f71e2a29554b9e34a754e7757ddbbabcbb8caab38f7da214b3"
+  },
+  "c_saml/saml_s1/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp054_pseudo_sam/saml_s1/best.pt",
+   "sha256": "f1bae1705e0a4a3011229dc4925d00450081a54769718f2a118af52ddf6e7a42"
+  },
+  "c_saml/saml_s2/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp054_pseudo_sam/saml_s2/best.pt",
+   "sha256": "8f19e87a2c9fe6ed70eaf2bf6a9dfab2c311b9c7766c358bf2957f77ce5251e1"
+  },
+  "c_saml/saml_s3/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp054_pseudo_sam/saml_s3/best.pt",
+   "sha256": "e6609826c74cf82392b64ebfa69ac39a5b69f8a25e32b697e37cdf76a1f6a12d"
+  },
+  "c_saml/saml_s4/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp054_pseudo_sam/saml_s4/best.pt",
+   "sha256": "3fdd6918515220e8411b4ee900b942a87fbb7ed223cdacb604c7fad6b7973aff"
+  },
+  "campeon/segmentador/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp005_lab_segmentacion/r1_enc_convnext_t/best.pt",
+   "sha256": "38d111a4bae23d97de87773dea657c944796dd77ecb5ae9ed4e9c82ebd6820f6"
+  },
+  "campeon/summary.json": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/DETECTOR/outputs/conjunto_heterogeneo/summary.json",
+   "sha256": "9c26acf1b4ddb134f64149ccbe8daea0e78c36d7aba9c5be25261cdaf1ec562d"
+  },
+  "campeon/final_predictions.npz": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/DETECTOR/outputs/conjunto_heterogeneo/final_predictions.npz",
+   "sha256": "12b53d0b911441a1142f234fe7a6dfa86ca850aa52d32e0b6fb284fb9270cd1e"
+  },
+  "campeon/frcnn:exp022_top1_s3/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp022_top1_s3/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "f829a7d932fd21b0175b122f9a450b3254e737a417e3ee3f7282a28faadbefec"
+  },
+  "campeon/frcnn:exp022_top2_s3/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp022_top2_s3/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "17c8fba2bebd4d5f82762e20c207b05fabdca8c5d5d087693b8f9f8e2d583e6f"
+  },
+  "campeon/frcnn:exp017_g2_05_5a29ab1d/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp017_g2_05_5a29ab1d/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "7eb736d8d3e0f333700928df2a8c6658177f6ec9190b6cced5565aae6aa73bd4"
+  },
+  "campeon/frcnn:exp022_top3_s2/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp022_top3_s2/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "d693920f993c6d7192cceeeb1ad20b5cf6df9c7251b299c2e7be1943cf6cabc5"
+  },
+  "campeon/frcnn:exp022_top2_s2/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp022_top2_s2/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "df15ee929f2cd46184cce73cb61c15c9ea97bb490ccfb09fece0ceb9c74ebe1f"
+  },
+  "campeon/frcnn:exp017_g3_03_5d0fe7e5/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp017_g3_03_5d0fe7e5/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "44042654b3fc63d47d3b443544cd1eb52d9d3d4217297931e805bb9b72dc37d7"
+  },
+  "campeon/frcnn:exp017_g2_07_281b934c/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp017_g2_07_281b934c/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "4d41df434d5be97a67f0e07937c18ec7ed947eb92a55dfab155851596c21f017"
+  },
+  "campeon/frcnn:exp022_top1_s2/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp022_top1_s2/faster_rcnn_r50_fpn/best.pt",
+   "sha256": "fa47fe652dfe2db35d709ba1c709c4d2b941201f28d0fcdb1975c72b8bca70ec"
+  },
+  "campeon/ultra:yolo11l_s0/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/DETECTOR/outputs/members/yolo11l_s0/weights/best.pt",
+   "sha256": "11c769f1564b9d1d1885b276f63381f7306d43fda500d60e6c28c8cb7471532d"
+  },
+  "campeon/ultra:yolo11l_s1/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/DETECTOR/outputs/members/yolo11l_s1/weights/best.pt",
+   "sha256": "70a238e562c045dc6197e2d3def86408782fde0314de09369a1ea12dc471f3ed"
+  },
+  "campeon/ultra:yolo11x_s0/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/DETECTOR/outputs/members/yolo11x_s0/weights/best.pt",
+   "sha256": "cf7646f91a447935fab5e6c0686f3609b290c665123275f8e325fd5bd8466e21"
+  },
+  "campeon/ultra:rtdetr_x_s0/best.pt": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/TESIS/DETECTOR/outputs/members/rtdetr_x_s0/weights/best.pt",
+   "sha256": "c829d078f1cb772fe056b654cde08bc17c7155b5359f138a845324a486c73147"
+  },
+  "validacion/campeon_cbis/evaluar_seg.json": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp064_e4_saml/val/campeon_cbis/evaluar_seg.json",
+   "sha256": "f5131592ab57af9c5165df215ade9f76918cffe692d3580c1eeffdc7f050378a"
+  },
+  "validacion/campeon_propio/evaluar_seg.json": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp064_e4_saml/val/campeon_propio/evaluar_seg.json",
+   "sha256": "0c895092feebfba89248364646f6e2151cdf86a2cfb1aa228ebbd61ed84327e0"
+  },
+  "validacion/ev10_cbis/evaluar_seg.json": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp064_e4_saml/val/ev10_cbis/evaluar_seg.json",
+   "sha256": "caae7bb90f222d4bb79ebcea353275e6925acbd5b0dc147a42a4f1110574915e"
+  },
+  "validacion/ev10_propio/evaluar_seg.json": {
+   "ruta": "/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments/exp064_e4_saml/val/ev10_propio/evaluar_seg.json",
+   "sha256": "00376878bf2de5e690bd5c289d7fda629adb43fef9fc6b0454b5d9f32e0c7aef"
+  }
+ },
+ "umbrales": {
+  "campeon_cbis": {
+   "cbis": 0.1372070461511612,
+   "tompei": 0.1372070461511612,
+   "cesm": 0.1372070461511612
+  },
+  "campeon_propio": {
+   "cbis": 0.1372070461511612,
+   "tompei": 0.17116177082061768,
+   "cesm": 0.11739262193441391
+  },
+  "ev10_cbis": {
+   "cbis": 0.13255290687084198,
+   "tompei": 0.13255290687084198,
+   "cesm": 0.13255290687084198
+  },
+  "ev10_propio": {
+   "cbis": 0.13255290687084198,
+   "tompei": 0.19560064375400543,
+   "cesm": 0.10255257785320282
+  }
+ }
+}

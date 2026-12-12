@@ -1,0 +1,15 @@
+{
+  "test": "no medida (corrida de busqueda)",
+  "name": "faster_rcnn_r50_fpn",
+  "train_minutes": 67.5,
+  "best_val_mean_sens_center": 0.8208,
+  "best_epoch": 18,
+  "parameters_millions": 44.8,
+  "sizes": {
+    "train": 3437,
+    "val": 188,
+    "test": 361
+  },
+  "smoke": false,
+  "peak_gpu_mib": 12857
+}

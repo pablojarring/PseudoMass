@@ -1,0 +1,15 @@
+{
+ "modelo": "sam_l",
+ "n": 989,
+ "aceptadas": 945,
+ "minimo_llenado": 0.35,
+ "llenado_cuartiles": [
+  0.3621821075447386,
+  0.5132509555759331,
+  0.6115346778160354,
+  0.6893541567209984,
+  0.8044121442931796
+ ],
+ "dice_sam_vs_elipse_mediana": 0.8385603977152528,
+ "dice_sam_vs_segmentador_pelicula_mediana": 0.8058819658225904
+}

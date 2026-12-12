@@ -1,0 +1,15 @@
+{
+ "parametros_detector_M": 44.804169,
+ "parametros_segmentador_M": 31.216001,
+ "fase1_gpu_s_por_mamografia_1det": 0.04648151968916257,
+ "fase1_gpu_s_por_mamografia_4det": 0.1894324806208412,
+ "fase1_gpu_s_por_mamografia_10det_estimado": 0.46481519689162576,
+ "fase2_gpu_s_por_masa": 0.1360216738966604,
+ "pico_memoria_gpu_GB": 2.82470144,
+ "fase1_cpu8_s_por_mamografia_4det": 26.94699606532231,
+ "fase2_cpu8_s_por_masa": 2.2912533804774284,
+ "gpu": "NVIDIA H200",
+ "n_imagenes": 30,
+ "gmacs_detector_una_vista": 156.539658048,
+ "gmacs_segmentador_una_vista": 23.108705088
+}

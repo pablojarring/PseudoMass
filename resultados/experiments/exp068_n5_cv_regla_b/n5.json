@@ -1,0 +1,1178 @@
+{
+ "metodo": {
+  "pliegues": 5,
+  "repeticiones": 20,
+  "semilla": "[0, rep]",
+  "solo_validacion": true
+ },
+ "bases": {
+  "TOMPEI val_ext": {
+   "n_masas": 320,
+   "n_pacientes_con_masa": 300,
+   "n_imagenes": 614,
+   "regla": "b",
+   "sistemas": {
+    "campeon": {
+     "umbral_en_muestra": 0.17116177082061768,
+     "en_muestra": {
+      "dice_top": 0.5925954941245847,
+      "sens": 0.821875,
+      "fp_img": 1.001628664495114
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.5919079850786788,
+       "min": 0.5883308126493372,
+       "max": 0.5946093283526361
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.5919079850786788,
+       "min": 0.5883308126493372,
+       "max": 0.5946093283526361
+      },
+      "dice_top_cota_superior": {
+       "media": 0.5919079850786788,
+       "min": 0.5883308126493372,
+       "max": 0.5946093283526361
+      },
+      "sens": {
+       "media": 0.8206249999999999,
+       "min": 0.815625,
+       "max": 0.825
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": 0.000687509045905882,
+       "min": -0.0020138342280514587,
+       "max": 0.0042646814752475
+      },
+      "sens": {
+       "media": 0.0012500000000000122,
+       "min": -0.0031249999999999334,
+       "max": 0.006249999999999978
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.1714405658841133,
+      "min": 0.166066512465477,
+      "max": 0.17697349190711975
+     },
+     "fp_img_reservado": {
+      "media": 1.0011129434807873,
+      "min": 0.7804878048780488,
+      "max": 1.2671755725190839
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "intermedio": {
+     "umbral_en_muestra": 0.18466785550117493,
+     "en_muestra": {
+      "dice_top": 0.6831900015223706,
+      "sens": 0.90625,
+      "fp_img": 1.001628664495114
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.6831146528283062,
+       "min": 0.681650643916201,
+       "max": 0.6832061933848107
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.6831146528283062,
+       "min": 0.681650643916201,
+       "max": 0.6832061933848107
+      },
+      "dice_top_cota_superior": {
+       "media": 0.6831146528283062,
+       "min": 0.681650643916201,
+       "max": 0.6832061933848107
+      },
+      "sens": {
+       "media": 0.90625,
+       "min": 0.903125,
+       "max": 0.909375
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": 7.534869406447542e-05,
+       "min": -1.6191862440062543e-05,
+       "max": 0.0015393576061696335
+      },
+      "sens": {
+       "media": 0.0,
+       "min": -0.0031250000000000444,
+       "max": 0.0031250000000000444
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.185312180519104,
+      "min": 0.17817454040050507,
+      "max": 0.19100111722946167
+     },
+     "fp_img_reservado": {
+      "media": 1.0022842726877168,
+      "min": 0.768595041322314,
+      "max": 1.3898305084745763
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "candidato": {
+     "umbral_en_muestra": 0.18466785550117493,
+     "en_muestra": {
+      "dice_top": 0.7125342732273383,
+      "sens": 0.90625,
+      "fp_img": 1.001628664495114
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.7124681328264252,
+       "min": 0.7109352895745336,
+       "max": 0.7126723610446092
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.7124681328264252,
+       "min": 0.7109352895745336,
+       "max": 0.7126723610446092
+      },
+      "dice_top_cota_superior": {
+       "media": 0.7124681328264252,
+       "min": 0.7109352895745336,
+       "max": 0.7126723610446092
+      },
+      "sens": {
+       "media": 0.90625,
+       "min": 0.903125,
+       "max": 0.909375
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": 6.614040091315054e-05,
+       "min": -0.00013808781727087105,
+       "max": 0.001598983652804753
+      },
+      "sens": {
+       "media": 0.0,
+       "min": -0.0031250000000000444,
+       "max": 0.0031250000000000444
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.185312180519104,
+      "min": 0.17817454040050507,
+      "max": 0.19100111722946167
+     },
+     "fp_img_reservado": {
+      "media": 1.0022842726877168,
+      "min": 0.768595041322314,
+      "max": 1.3898305084745763
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "reproduccion": {
+    "campeon": {
+     "recalculado": 0.5925954941245847,
+     "tabla_json": 0.5925955291568927,
+     "dif_tabla": -3.5032308054461225e-08,
+     "dif_max_por_masa_vs_npz_oficial": 2.562785399384815e-05,
+     "umbral_recalculado": 0.17116177082061768,
+     "umbral_oficial": 0.17116177082061768,
+     "sens_umbral_oficial": 0.821875,
+     "sens_recalculada": 0.821875,
+     "dentro_de_tolerancia": true
+    },
+    "intermedio": {
+     "recalculado": 0.6831900015223706,
+     "tabla_json": 0.6831898196180358,
+     "dif_tabla": 1.8190433481724e-07,
+     "dif_max_por_masa_vs_npz_oficial": 2.6576400976030534e-05,
+     "umbral_recalculado": 0.18466785550117493,
+     "umbral_oficial": 0.18466785550117493,
+     "sens_umbral_oficial": 0.90625,
+     "sens_recalculada": 0.90625,
+     "dentro_de_tolerancia": true
+    },
+    "candidato": {
+     "recalculado": 0.7125342732273383,
+     "tabla_json": 0.7125343203784108,
+     "dif_tabla": -4.7151072490869694e-08,
+     "dif_max_por_masa_vs_npz_oficial": 1.4601793993485046e-05,
+     "umbral_recalculado": 0.18466785550117493,
+     "umbral_oficial": 0.18466785550117493,
+     "sens_umbral_oficial": 0.90625,
+     "sens_recalculada": 0.90625,
+     "dentro_de_tolerancia": true
+    }
+   },
+   "diferencias": {
+    "candidato - campeon": {
+     "en_muestra": {
+      "dif": 0.11993877910275359,
+      "ic95": [
+       0.0936871629718615,
+       0.14655842711134082
+      ]
+     },
+     "fuera_de_pliegue": {
+      "dif": 0.12056014774774634,
+      "ic95": [
+       0.0943575701459065,
+       0.14712040033066406
+      ],
+      "por_repeticion": {
+       "media": 0.12056014774774637,
+       "min": 0.11792494487470218,
+       "max": 0.1242034605780011
+      },
+      "cota_inferior": {
+       "media": 0.12056014774774637,
+       "min": 0.11792494487470218,
+       "max": 0.1242034605780011
+      },
+      "cota_superior": {
+       "media": 0.12056014774774637,
+       "min": 0.11792494487470218,
+       "max": 0.1242034605780011
+      }
+     },
+     "optimismo_de_la_diferencia": {
+      "media": -0.0006213686449927522,
+      "min": -0.0042646814752475,
+      "max": 0.002013834228051417
+     },
+     "cambia_de_signo_fuera_de_pliegue": false,
+     "dif_en_muestra_menos_fuera": -0.0006213686449927508
+    },
+    "intermedio - campeon": {
+     "en_muestra": {
+      "dif": 0.09059450739778585,
+      "ic95": [
+       0.0658367857273332,
+       0.11628298615602933
+      ]
+     },
+     "fuera_de_pliegue": {
+      "dif": 0.0912066677496273,
+      "ic95": [
+       0.06628485280849811,
+       0.11700406302435325
+      ],
+      "por_repeticion": {
+       "media": 0.0912066677496273,
+       "min": 0.08858067316973445,
+       "max": 0.09485918887303338
+      },
+      "cota_inferior": {
+       "media": 0.0912066677496273,
+       "min": 0.08858067316973445,
+       "max": 0.09485918887303338
+      },
+      "cota_superior": {
+       "media": 0.0912066677496273,
+       "min": 0.08858067316973445,
+       "max": 0.09485918887303338
+      }
+     },
+     "optimismo_de_la_diferencia": {
+      "media": -0.0006121603518414378,
+      "min": -0.004264681475247528,
+      "max": 0.0020138342280514032
+     },
+     "cambia_de_signo_fuera_de_pliegue": false,
+     "dif_en_muestra_menos_fuera": -0.0006121603518414453
+    }
+   }
+  },
+  "CDD-CESM val_ext": {
+   "n_masas": 42,
+   "n_pacientes_con_masa": 22,
+   "n_imagenes": 121,
+   "regla": "b",
+   "sistemas": {
+    "campeon": {
+     "umbral_en_muestra": 0.11739262193441391,
+     "en_muestra": {
+      "dice_top": 0.5561542055918696,
+      "sens": 0.8809523809523809,
+      "fp_img": 1.0082644628099173
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.5576573250664423,
+       "min": 0.5561542055918696,
+       "max": 0.5711854003375958
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.5561542055918697,
+       "min": 0.5561542055918696,
+       "max": 0.5561542055918696
+      },
+      "dice_top_cota_superior": {
+       "media": 0.558535157972822,
+       "min": 0.5561542055918696,
+       "max": 0.5799637294013934
+      },
+      "sens": {
+       "media": 0.8833333333333332,
+       "min": 0.8809523809523809,
+       "max": 0.9047619047619048
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": -0.0015031194745726228,
+       "min": -0.015031194745726228,
+       "max": 0.0
+      },
+      "sens": {
+       "media": -0.0023809523809523838,
+       "min": -0.023809523809523836,
+       "max": 0.0
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.11743347845971584,
+      "min": 0.10093756765127182,
+      "max": 0.13043932616710663
+     },
+     "fp_img_reservado": {
+      "media": 1.0186030334085163,
+      "min": 0.43333333333333335,
+      "max": 2.0
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.1,
+      "min": 0.0,
+      "max": 1.0
+     }
+    },
+    "intermedio": {
+     "umbral_en_muestra": 0.11394354701042175,
+     "en_muestra": {
+      "dice_top": 0.5914733003805026,
+      "sens": 0.8809523809523809,
+      "fp_img": 1.0082644628099173
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.5914733003805027,
+       "min": 0.5914733003805026,
+       "max": 0.5914733003805026
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.5914733003805027,
+       "min": 0.5914733003805026,
+       "max": 0.5914733003805026
+      },
+      "dice_top_cota_superior": {
+       "media": 0.5914733003805027,
+       "min": 0.5914733003805026,
+       "max": 0.5914733003805026
+      },
+      "sens": {
+       "media": 0.8809523809523808,
+       "min": 0.8809523809523809,
+       "max": 0.8809523809523809
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "sens": {
+       "media": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.11517632506787777,
+      "min": 0.09497300535440445,
+      "max": 0.1283440738916397
+     },
+     "fp_img_reservado": {
+      "media": 1.025204338612358,
+      "min": 0.36,
+      "max": 2.36
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "candidato": {
+     "umbral_en_muestra": 0.11394354701042175,
+     "en_muestra": {
+      "dice_top": 0.6154567525150028,
+      "sens": 0.8809523809523809,
+      "fp_img": 1.0082644628099173
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.6154567525150029,
+       "min": 0.6154567525150028,
+       "max": 0.6154567525150028
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.6154567525150029,
+       "min": 0.6154567525150028,
+       "max": 0.6154567525150028
+      },
+      "dice_top_cota_superior": {
+       "media": 0.6154567525150029,
+       "min": 0.6154567525150028,
+       "max": 0.6154567525150028
+      },
+      "sens": {
+       "media": 0.8809523809523808,
+       "min": 0.8809523809523809,
+       "max": 0.8809523809523809
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "sens": {
+       "media": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.11517632506787777,
+      "min": 0.09497300535440445,
+      "max": 0.1283440738916397
+     },
+     "fp_img_reservado": {
+      "media": 1.025204338612358,
+      "min": 0.36,
+      "max": 2.36
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "reproduccion": {
+    "campeon": {
+     "recalculado": 0.5561542055918696,
+     "tabla_json": 0.5561542055918696,
+     "dif_tabla": 0.0,
+     "dif_max_por_masa_vs_npz_oficial": 0.0,
+     "umbral_recalculado": 0.11739262193441391,
+     "umbral_oficial": 0.11739262193441391,
+     "sens_umbral_oficial": 0.8809523809523809,
+     "sens_recalculada": 0.8809523809523809,
+     "dentro_de_tolerancia": true
+    },
+    "intermedio": {
+     "recalculado": 0.5914733003805026,
+     "tabla_json": 0.5914733003805026,
+     "dif_tabla": 0.0,
+     "dif_max_por_masa_vs_npz_oficial": 0.0,
+     "umbral_recalculado": 0.11394354701042175,
+     "umbral_oficial": 0.11394354701042175,
+     "sens_umbral_oficial": 0.8809523809523809,
+     "sens_recalculada": 0.8809523809523809,
+     "dentro_de_tolerancia": true
+    },
+    "candidato": {
+     "recalculado": 0.6154567525150028,
+     "tabla_json": 0.6154567525150028,
+     "dif_tabla": 0.0,
+     "dif_max_por_masa_vs_npz_oficial": 0.0,
+     "umbral_recalculado": 0.11394354701042175,
+     "umbral_oficial": 0.11394354701042175,
+     "sens_umbral_oficial": 0.8809523809523809,
+     "sens_recalculada": 0.8809523809523809,
+     "dentro_de_tolerancia": true
+    }
+   },
+   "diferencias": {
+    "candidato - campeon": {
+     "en_muestra": {
+      "dif": 0.05930254692313319,
+      "ic95": [
+       0.02864360518551101,
+       0.09513894474475328
+      ]
+     },
+     "fuera_de_pliegue": {
+      "dif": 0.05779942744856058,
+      "ic95": [
+       0.027080707752174794,
+       0.09372478558928868
+      ],
+      "por_repeticion": {
+       "media": 0.05779942744856057,
+       "min": 0.044271352177407,
+       "max": 0.05930254692313319
+      },
+      "cota_inferior": {
+       "media": 0.05930254692313319,
+       "min": 0.05930254692313319,
+       "max": 0.05930254692313319
+      },
+      "cota_superior": {
+       "media": 0.056921594542180806,
+       "min": 0.03549302311360939,
+       "max": 0.05930254692313319
+      }
+     },
+     "optimismo_de_la_diferencia": {
+      "media": 0.0015031194745726193,
+      "min": 0.0,
+      "max": 0.015031194745726194
+     },
+     "cambia_de_signo_fuera_de_pliegue": false,
+     "dif_en_muestra_menos_fuera": 0.0015031194745726145
+    },
+    "intermedio - campeon": {
+     "en_muestra": {
+      "dif": 0.03531909478863294,
+      "ic95": [
+       0.017595436328623683,
+       0.05485933213735767
+      ]
+     },
+     "fuera_de_pliegue": {
+      "dif": 0.03381597531406032,
+      "ic95": [
+       0.014910281714827415,
+       0.054090945643846186
+      ],
+      "por_repeticion": {
+       "media": 0.03381597531406032,
+       "min": 0.020287900042906738,
+       "max": 0.03531909478863294
+      },
+      "cota_inferior": {
+       "media": 0.03531909478863294,
+       "min": 0.03531909478863294,
+       "max": 0.03531909478863294
+      },
+      "cota_superior": {
+       "media": 0.03293814240768056,
+       "min": 0.01150957097910913,
+       "max": 0.03531909478863294
+      }
+     },
+     "optimismo_de_la_diferencia": {
+      "media": 0.0015031194745726202,
+      "min": 0.0,
+      "max": 0.0150311947457262
+     },
+     "cambia_de_signo_fuera_de_pliegue": false,
+     "dif_en_muestra_menos_fuera": 0.0015031194745726215
+    }
+   }
+  },
+  "INbreast val_ext": {
+   "n_masas": 32,
+   "n_pacientes_con_masa": 15,
+   "n_imagenes": 122,
+   "regla": "b",
+   "sistemas": {
+    "campeon": {
+     "umbral_en_muestra": 0.12265568971633911,
+     "en_muestra": {
+      "dice_top": 0.8046032172021864,
+      "sens": 0.96875,
+      "fp_img": 1.0081967213114753
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.8046032172021865,
+       "min": 0.8046032172021864,
+       "max": 0.8046032172021864
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.8046032172021865,
+       "min": 0.8046032172021864,
+       "max": 0.8046032172021864
+      },
+      "dice_top_cota_superior": {
+       "media": 0.8046032172021865,
+       "min": 0.8046032172021864,
+       "max": 0.8046032172021864
+      },
+      "sens": {
+       "media": 0.96875,
+       "min": 0.96875,
+       "max": 0.96875
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "sens": {
+       "media": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.12281816713511944,
+      "min": 0.11303353309631348,
+      "max": 0.1304941475391388
+     },
+     "fp_img_reservado": {
+      "media": 1.0073372142563322,
+      "min": 0.375,
+      "max": 1.8636363636363635
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "intermedio": {
+     "umbral_en_muestra": 0.11067315191030502,
+     "en_muestra": {
+      "dice_top": 0.819115593848081,
+      "sens": 0.96875,
+      "fp_img": 1.0081967213114753
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.8191155938480812,
+       "min": 0.819115593848081,
+       "max": 0.819115593848081
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.8191155938480812,
+       "min": 0.819115593848081,
+       "max": 0.819115593848081
+      },
+      "dice_top_cota_superior": {
+       "media": 0.8191155938480812,
+       "min": 0.819115593848081,
+       "max": 0.819115593848081
+      },
+      "sens": {
+       "media": 0.96875,
+       "min": 0.96875,
+       "max": 0.96875
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "sens": {
+       "media": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.10915144219994545,
+      "min": 0.09032914787530899,
+      "max": 0.12264864891767502
+     },
+     "fp_img_reservado": {
+      "media": 1.0187783560393855,
+      "min": 0.15,
+      "max": 2.1176470588235294
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "candidato": {
+     "umbral_en_muestra": 0.11067315191030502,
+     "en_muestra": {
+      "dice_top": 0.8396483353527049,
+      "sens": 0.96875,
+      "fp_img": 1.0081967213114753
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.8396483353527048,
+       "min": 0.8396483353527049,
+       "max": 0.8396483353527049
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.8396483353527048,
+       "min": 0.8396483353527049,
+       "max": 0.8396483353527049
+      },
+      "dice_top_cota_superior": {
+       "media": 0.8396483353527048,
+       "min": 0.8396483353527049,
+       "max": 0.8396483353527049
+      },
+      "sens": {
+       "media": 0.96875,
+       "min": 0.96875,
+       "max": 0.96875
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "sens": {
+       "media": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.10915144219994545,
+      "min": 0.09032914787530899,
+      "max": 0.12264864891767502
+     },
+     "fp_img_reservado": {
+      "media": 1.0187783560393855,
+      "min": 0.15,
+      "max": 2.1176470588235294
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "reproduccion": {
+    "campeon": {
+     "recalculado": 0.8046032172021864,
+     "tabla_json": 0.8046032172021864,
+     "dif_tabla": 0.0,
+     "dif_max_por_masa_vs_npz_oficial": 0.0,
+     "umbral_recalculado": 0.12265568971633911,
+     "umbral_oficial": 0.12265568971633911,
+     "sens_umbral_oficial": 0.96875,
+     "sens_recalculada": 0.96875,
+     "dentro_de_tolerancia": true
+    },
+    "intermedio": {
+     "recalculado": 0.819115593848081,
+     "tabla_json": 0.819115593848081,
+     "dif_tabla": 0.0,
+     "dif_max_por_masa_vs_npz_oficial": 0.0,
+     "umbral_recalculado": 0.11067315191030502,
+     "umbral_oficial": 0.11067315191030502,
+     "sens_umbral_oficial": 0.96875,
+     "sens_recalculada": 0.96875,
+     "dentro_de_tolerancia": true
+    },
+    "candidato": {
+     "recalculado": 0.8396483353527049,
+     "tabla_json": 0.8396483353527049,
+     "dif_tabla": 0.0,
+     "dif_max_por_masa_vs_npz_oficial": 0.0,
+     "umbral_recalculado": 0.11067315191030502,
+     "umbral_oficial": 0.11067315191030502,
+     "sens_umbral_oficial": 0.96875,
+     "sens_recalculada": 0.96875,
+     "dentro_de_tolerancia": true
+    }
+   },
+   "diferencias": {
+    "candidato - campeon": {
+     "en_muestra": {
+      "dif": 0.03504511815051846,
+      "ic95": [
+       0.009301175873100241,
+       0.07033509145469136
+      ]
+     },
+     "fuera_de_pliegue": {
+      "dif": 0.03504511815051845,
+      "ic95": [
+       0.009301175873100235,
+       0.07033509145469134
+      ],
+      "por_repeticion": {
+       "media": 0.03504511815051846,
+       "min": 0.03504511815051846,
+       "max": 0.03504511815051846
+      },
+      "cota_inferior": {
+       "media": 0.03504511815051846,
+       "min": 0.03504511815051846,
+       "max": 0.03504511815051846
+      },
+      "cota_superior": {
+       "media": 0.03504511815051846,
+       "min": 0.03504511815051846,
+       "max": 0.03504511815051846
+      }
+     },
+     "optimismo_de_la_diferencia": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "cambia_de_signo_fuera_de_pliegue": false,
+     "dif_en_muestra_menos_fuera": 6.938893903907228e-18
+    },
+    "intermedio - campeon": {
+     "en_muestra": {
+      "dif": 0.014512376645894581,
+      "ic95": [
+       -0.0055754440672281394,
+       0.037777612332502535
+      ]
+     },
+     "fuera_de_pliegue": {
+      "dif": 0.014512376645894578,
+      "ic95": [
+       -0.005575444067228144,
+       0.03777761233250253
+      ],
+      "por_repeticion": {
+       "media": 0.014512376645894581,
+       "min": 0.014512376645894581,
+       "max": 0.014512376645894581
+      },
+      "cota_inferior": {
+       "media": 0.014512376645894581,
+       "min": 0.014512376645894581,
+       "max": 0.014512376645894581
+      },
+      "cota_superior": {
+       "media": 0.014512376645894581,
+       "min": 0.014512376645894581,
+       "max": 0.014512376645894581
+      }
+     },
+     "optimismo_de_la_diferencia": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "cambia_de_signo_fuera_de_pliegue": false,
+     "dif_en_muestra_menos_fuera": 3.469446951953614e-18
+    }
+   }
+  },
+  "CBIS val (regla a)": {
+   "n_masas": 202,
+   "n_pacientes_con_masa": 104,
+   "n_imagenes": 188,
+   "regla": "a",
+   "sistemas": {
+    "campeon": {
+     "umbral_en_muestra": 0.1372070461511612,
+     "en_muestra": {
+      "dice_top": 0.6902896419949865,
+      "sens": 0.8712871287128713,
+      "fp_img": 1.0053191489361701
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.690147289422254,
+       "min": 0.6874425905403357,
+       "max": 0.6902896419949865
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.690147289422254,
+       "min": 0.6874425905403357,
+       "max": 0.6902896419949865
+      },
+      "dice_top_cota_superior": {
+       "media": 0.690147289422254,
+       "min": 0.6874425905403357,
+       "max": 0.6902896419949865
+      },
+      "sens": {
+       "media": 0.871039603960396,
+       "min": 0.8663366336633663,
+       "max": 0.8712871287128713
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": 0.00014235257273254032,
+       "min": 0.0,
+       "max": 0.0028470514546508063
+      },
+      "sens": {
+       "media": 0.00024752475247524774,
+       "min": 0.0,
+       "max": 0.004950495049504955
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.13813611656427383,
+      "min": 0.1327834576368332,
+      "max": 0.1506863534450531
+     },
+     "fp_img_reservado": {
+      "media": 1.0109258502255367,
+      "min": 0.5454545454545454,
+      "max": 1.4166666666666667
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "intermedio": {
+     "umbral_en_muestra": 0.12338901311159134,
+     "en_muestra": {
+      "dice_top": 0.6853729817804811,
+      "sens": 0.8712871287128713,
+      "fp_img": 1.0053191489361701
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.6838413738197013,
+       "min": 0.680081496492922,
+       "max": 0.6853729817804811
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.6838413738197013,
+       "min": 0.680081496492922,
+       "max": 0.6853729817804811
+      },
+      "dice_top_cota_superior": {
+       "media": 0.6838413738197013,
+       "min": 0.680081496492922,
+       "max": 0.6853729817804811
+      },
+      "sens": {
+       "media": 0.8690594059405943,
+       "min": 0.8613861386138614,
+       "max": 0.8712871287128713
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": 0.0015316079607799182,
+       "min": 0.0,
+       "max": 0.005291485287559072
+      },
+      "sens": {
+       "media": 0.0022277227722772297,
+       "min": 0.0,
+       "max": 0.00990099009900991
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.124267108887434,
+      "min": 0.1153082326054573,
+      "max": 0.14001530408859253
+     },
+     "fp_img_reservado": {
+      "media": 0.9989598393285715,
+      "min": 0.525,
+      "max": 1.457142857142857
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "candidato": {
+     "umbral_en_muestra": 0.12338901311159134,
+     "en_muestra": {
+      "dice_top": 0.6883979284613181,
+      "sens": 0.8712871287128713,
+      "fp_img": 1.0053191489361701
+     },
+     "fuera_de_pliegue": {
+      "dice_top": {
+       "media": 0.6870466156135474,
+       "min": 0.6841211883844839,
+       "max": 0.6883979284613181
+      },
+      "dice_top_cota_inferior": {
+       "media": 0.6870466156135474,
+       "min": 0.6841211883844839,
+       "max": 0.6883979284613181
+      },
+      "dice_top_cota_superior": {
+       "media": 0.6870466156135474,
+       "min": 0.6841211883844839,
+       "max": 0.6883979284613181
+      },
+      "sens": {
+       "media": 0.8690594059405943,
+       "min": 0.8613861386138614,
+       "max": 0.8712871287128713
+      }
+     },
+     "optimismo": {
+      "dice_top": {
+       "media": 0.0013513128477708135,
+       "min": 0.0,
+       "max": 0.004276740076834207
+      },
+      "sens": {
+       "media": 0.0022277227722772297,
+       "min": 0.0,
+       "max": 0.00990099009900991
+      }
+     },
+     "umbral_por_pliegue": {
+      "media": 0.124267108887434,
+      "min": 0.1153082326054573,
+      "max": 0.14001530408859253
+     },
+     "fp_img_reservado": {
+      "media": 0.9989598393285715,
+      "min": 0.525,
+      "max": 1.457142857142857
+     },
+     "masas_desconocidas_por_repeticion": {
+      "media": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "reproduccion": {
+    "campeon": {
+     "recalculado": 0.6902896419949865,
+     "tabla_json": 0.6902896419949865,
+     "dif_tabla": 0.0,
+     "dif_max_por_masa_vs_npz_oficial": 0.0,
+     "umbral_recalculado": 0.1372070461511612,
+     "umbral_oficial": 0.1372070461511612,
+     "sens_umbral_oficial": 0.8712871287128713,
+     "sens_recalculada": 0.8712871287128713,
+     "dentro_de_tolerancia": true
+    },
+    "intermedio": {
+     "recalculado": 0.6853729817804811,
+     "tabla_json": 0.6853729817804811,
+     "dif_tabla": 0.0,
+     "dif_max_por_masa_vs_npz_oficial": 0.0,
+     "umbral_recalculado": 0.12338901311159134,
+     "umbral_oficial": 0.12338901311159134,
+     "sens_umbral_oficial": 0.8712871287128713,
+     "sens_recalculada": 0.8712871287128713,
+     "dentro_de_tolerancia": true
+    },
+    "candidato": {
+     "recalculado": 0.6883979284613181,
+     "tabla_json": 0.6883979284613181,
+     "dif_tabla": 0.0,
+     "dif_max_por_masa_vs_npz_oficial": 0.0,
+     "umbral_recalculado": 0.12338901311159134,
+     "umbral_oficial": 0.12338901311159134,
+     "sens_umbral_oficial": 0.8712871287128713,
+     "sens_recalculada": 0.8712871287128713,
+     "dentro_de_tolerancia": true
+    }
+   },
+   "diferencias": {
+    "candidato - campeon": {
+     "en_muestra": {
+      "dif": -0.0018917135336685511,
+      "ic95": [
+       -0.02016654007643904,
+       0.01576569044778941
+      ]
+     },
+     "fuera_de_pliegue": {
+      "dif": -0.003100673808706802,
+      "ic95": [
+       -0.0205720599046995,
+       0.013498529176622249
+      ],
+      "por_repeticion": {
+       "media": -0.003100673808706801,
+       "min": -0.0061684536105027395,
+       "max": -0.0018917135336685511
+      },
+      "cota_inferior": {
+       "media": -0.003100673808706801,
+       "min": -0.0061684536105027395,
+       "max": -0.0018917135336685511
+      },
+      "cota_superior": {
+       "media": -0.003100673808706801,
+       "min": -0.0061684536105027395,
+       "max": -0.0018917135336685511
+      }
+     },
+     "optimismo_de_la_diferencia": {
+      "media": 0.0012089602750382507,
+      "min": 0.0,
+      "max": 0.0042767400768341885
+     },
+     "cambia_de_signo_fuera_de_pliegue": false,
+     "dif_en_muestra_menos_fuera": 0.0012089602750382509
+    },
+    "intermedio - campeon": {
+     "en_muestra": {
+      "dif": -0.0049166602145054375,
+      "ic95": [
+       -0.022991264654327635,
+       0.011868806200496533
+      ]
+     },
+     "fuera_de_pliegue": {
+      "dif": -0.0063059156025528,
+      "ic95": [
+       -0.02348488891076291,
+       0.008805232427303442
+      ],
+      "por_repeticion": {
+       "media": -0.0063059156025528,
+       "min": -0.010208145502064513,
+       "max": -0.0049166602145054375
+      },
+      "cota_inferior": {
+       "media": -0.0063059156025528,
+       "min": -0.010208145502064513,
+       "max": -0.0049166602145054375
+      },
+      "cota_superior": {
+       "media": -0.0063059156025528,
+       "min": -0.010208145502064513,
+       "max": -0.0049166602145054375
+      }
+     },
+     "optimismo_de_la_diferencia": {
+      "media": 0.0013892553880473636,
+      "min": 0.0,
+      "max": 0.005291485287559076
+     },
+     "cambia_de_signo_fuera_de_pliegue": false,
+     "dif_en_muestra_menos_fuera": 0.0013892553880473623
+    }
+   }
+  }
+ }
+}

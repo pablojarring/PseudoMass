@@ -1,0 +1,81 @@
+{
+  "name": "r2_convnext_t_s2",
+  "spec": {
+    "name": "r2_convnext_t_s2",
+    "arch": "Unet",
+    "encoder": "tu-convnext_tiny",
+    "seed": 2
+  },
+  "seed": 2,
+  "epochs": 60,
+  "train_minutes": 27.3,
+  "best_epoch": 40,
+  "parameters_millions": 31.93,
+  "val_dice": 0.8358,
+  "val_dice_median": 0.8613,
+  "val_iou": 0.7301,
+  "val_dice_shifted": 0.8417,
+  "val_hd95": 35.2,
+  "val_bf1": 0.2786,
+  "val_bf1_main": 0.2787,
+  "val_dice_below_0.5": 0.0099,
+  "test_dice": 0.8313,
+  "test_dice_median": 0.8661,
+  "test_iou": 0.7271,
+  "test_dice_shifted": 0.8303,
+  "test_hd95": 32.79,
+  "test_bf1": 0.2695,
+  "test_bf1_main": 0.2696,
+  "test_dice_below_0.5": 0.0265,
+  "probe": [
+    {
+      "target": "shape",
+      "balanced_accuracy": 0.444,
+      "ci95_low": 0.389,
+      "ci95_high": 0.501,
+      "macro_f1": 0.44
+    },
+    {
+      "target": "margin",
+      "balanced_accuracy": 0.364,
+      "ci95_low": 0.31,
+      "ci95_high": 0.421,
+      "macro_f1": 0.366
+    },
+    {
+      "target": "malignant",
+      "balanced_accuracy": 0.706,
+      "ci95_low": 0.661,
+      "ci95_high": 0.752,
+      "macro_f1": 0.702
+    }
+  ],
+  "explain": {
+    "gradcam_encoder": {
+      "interior": 0.68,
+      "border": 0.23,
+      "exterior": 0.09,
+      "deletion_auc": 0.978,
+      "deletion_auc_random": 0.981,
+      "faithfulness": 0.003
+    },
+    "gradcam_decoder": {
+      "interior": 0.708,
+      "border": 0.241,
+      "exterior": 0.051,
+      "deletion_auc": 0.988,
+      "deletion_auc_random": 0.98,
+      "faithfulness": -0.008
+    },
+    "occlusion": {
+      "interior": 0.389,
+      "border": 0.273,
+      "exterior": 0.338,
+      "deletion_auc": 0.967,
+      "deletion_auc_random": 0.979,
+      "faithfulness": 0.012
+    }
+  },
+  "explain_version": 2,
+  "total_minutes": 29.7
+}
