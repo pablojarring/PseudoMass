@@ -130,7 +130,7 @@ def figura_cross(miniaturas: dict, ruta: Path) -> None:
     s = series_e2e()
     b_ = fig.add_axes([0.08, 0.07, 0.86, 0.33])
     xs = np.arange(4)
-    for d, (clave, col, et) in enumerate((("base", GRIS, "Baseline: film-only cascade"), ("prop", NARANJA, "Proposed framework"))):
+    for d, (clave, col, et) in enumerate((("base", GRIS, "Baseline: reference cascade"), ("prop", NARANJA, "Proposed framework"))):
         v = np.array([s[n][clave] for n in BASES4])
         b_.errorbar(xs + (d - 0.5) * 0.18, v[:, 0], yerr=[v[:, 0] - v[:, 1], v[:, 2] - v[:, 0]], fmt="o", ms=8, color=col, capsize=4, lw=1.6, label=et)
         for x, y in zip(xs + (d - 0.5) * 0.18, v[:, 0]):
@@ -268,7 +268,7 @@ def figura_flujo(it: dict, cands, umbral: float, vindr, P, froc_xy, ruta: Path) 
     ax.text(12.45, 4.78, "2b  Segmentation of each detected mass", ha="center", fontsize=10.5, weight="bold", color=NARANJA)
     a = mostrar(fig, W, H, 8.5, 1.75, 1.75, 2.6, img, (x0, x1, y0, y1))
     a.add_patch(Rectangle((s["caja"][0], s["caja"][1]), s["caja"][2] - s["caja"][0], s["caja"][3] - s["caja"][1], fc="none", ec="#ff1010", lw=1.4))
-    ax.text(9.37, 1.6, "window = 3 x box side of each\nbox kept in Phase 1 (red),\nresized to 512 x 512 px", ha="center", va="top", fontsize=7.8)
+    ax.text(9.37, 1.6, "window = 2 x box side of each\nbox kept in Phase 1 (red),\nresized to 512 x 512 px", ha="center", va="top", fontsize=7.8)
     flecha(ax, 10.3, 3.05, 10.55, 3.05, NARANJA)
     # U-Net en forma de U
     for k, h in enumerate((1.9, 1.5, 1.1, 0.75)):
@@ -279,7 +279,7 @@ def figura_flujo(it: dict, cands, umbral: float, vindr, P, froc_xy, ruta: Path) 
                         arrowprops=dict(arrowstyle="->", color=GRIS, lw=0.7, ls="--"))
     ax.text(11.2, 1.45, "encoder: EfficientNet-B5\nweights of one detector,\nstages 1-4 frozen", ha="center", va="top", fontsize=7.4, color=AZUL)
     ax.text(12.95, 1.45, "decoder with\nskip connections", ha="center", va="top", fontsize=7.4, color=NARANJA)
-    ax.text(12.1, 4.45, "U-Net  (x 4 seeds, probabilities averaged, + flip)", ha="center", fontsize=8.4, weight="bold")
+    ax.text(12.1, 4.45, "U-Net  (x 4 seeds, probabilities averaged, + h and v flips)", ha="center", fontsize=8.4, weight="bold")
     flecha(ax, 13.45, 3.05, 13.7, 3.05, NARANJA)
     bloque(ax, 13.75, 2.45, 1.05, 1.2, "threshold 0.5\n+ central\nregion", NARANJA, fs=7.5)
     flecha(ax, 14.85, 3.05, 15.05, 3.05, NARANJA)

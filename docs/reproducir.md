@@ -23,10 +23,11 @@ El guion hace tres cosas:
 1. Recalcula las tablas de validación y prueba (Dice, reparto por fases, FROC, HD95 y sus intervalos por paciente) desde las series
    por masa de `resultados/`. Son 2.776 cifras.
 2. Arma con ellas cada fila de tabla y cada frase con números, y la busca en `main.tex`.
-3. Lista las cifras que no puede comprobar: parámetros de entrenamiento y cifras de otros trabajos.
+3. Lista las cifras que no puede comprobar: parámetros de entrenamiento, tamaños de imagen y cifras de otros trabajos.
 
-Conoce cinco erratas de la versión 3 del documento, las avisa y dice el valor correcto. Cualquier otra diferencia es un error y el
-guion termina con código 1.
+Por defecto lee el documento final, `entregables/final/latex/main.tex` (13/12/2026), donde todas las frases coinciden. Cualquier
+diferencia es un error y el guion termina con código 1. La versión 3 (`entregables/entregable3/latex/main.tex`) tenía cinco erratas
+que el documento final corrige; el guion aún las reconoce y dice el valor correcto.
 
 ## 2. Entorno y datos
 
@@ -136,7 +137,9 @@ entrenar el sistema completo desde cero. Estas son sus cifras en validación:
 | INbreast | 0,839 | 0,844 | +0,034 [+0,008; +0,069] | +0,040 [+0,014; +0,075] |
 
 El Dice es el de la detección con mayor puntuación, con cero en las masas no halladas; el umbral es el de cada base, y el intervalo, del
-95 %. La línea base no se volvió a entrenar, salvo la U-Net que reajusta sus cajas: con los detectores originales, sus cifras salen
+95 %. La «ventaja» es la fila `registrada` de `tabla.md` (línea base con el umbral de CBIS-DDSM). El documento usa la fila
+`igual regla (propio)`, con el umbral de cada base para los dos sistemas: solo cambia en TOMPEI-CMMD (+0,115 en la tesis). Como la
+línea base no cambia, la diferencia del reentrenamiento en esa fila es la misma que la del Dice del sistema propuesto. La línea base no se volvió a entrenar, salvo la U-Net que reajusta sus cajas: con los detectores originales, sus cifras salen
 idénticas en las cuatro bases.
 
 Para obtener las cifras exactas del documento hacen falta los pesos originales, que no están en el repositorio. Su `sha256` está en
@@ -151,7 +154,7 @@ GPUS="0 1 2 3" scripts/estudios/ablaciones.sh <estudio>      # sin argumentos, l
 ```
 
 Antes hacen falta los modelos finales (sección 3) y la línea base (sección 4). Primero va `detectores`, porque los demás usan sus
-predicciones; y `diez` va antes de `umbral` y `sin_vindr`, que parten de sus salidas.
+predicciones; y `diez` va antes de `umbral`, `sin_vindr` y `calibracion`, que parten de sus salidas.
 
 ## 7. La prueba
 
@@ -173,12 +176,15 @@ Las salidas son carpetas de `outputs/experiments/`. Su copia reducida está en `
 
 | En el documento | Guion | Salida |
 |---|---|---|
-| Tabla I, detección en prueba | `scripts/sistema/apertura_prueba.sh` (validación: `e4_saml_val.sh`) | `exp064_e4_saml/{test,inbreast/test}/tabla.json` |
-| Tabla II, diez frente a cuatro detectores | `scripts/sistema/{prueba_unica,inbreast_val,apertura_prueba}.sh` | `exp057_prueba_unica_saml`, `exp059_inbreast`, `exp064_e4_saml` |
-| Tabla III, Fase 2 sola (mismas cajas y caja anotada) | `scripts/documento/e3_dice_condicionado.py` | `exp064_e4_saml/dice_condicionado_test.json` |
-| Tabla IV, reparto entre fases | `apertura_prueba.sh` | `exp064_e4_saml/{test,inbreast/test}/tabla.json`, `diferencias` |
-| Tabla V, huella computacional | `scripts/documento/e3_huella.py` | `exp064_e4_saml/huella.json` |
-| Tabla VI, sistema completo | `apertura_prueba.sh` y `e3_dice_condicionado.py` (HD95) | los mismos archivos |
+| Tabla I, bases (lado mayor de la imagen) | medido en las cabeceras y archivos locales; no lo comprueba el guion | `EntregableFinal/registro_cambios.md`, punto 3 |
+| Tabla II, experimentos de selección | los estudios de abajo y `scripts/sistema/e4_regla.py` (regla de los cuatro detectores) | las salidas de cada estudio |
+| Tabla III, calibración | `ablaciones.sh calibracion` (`scripts/estudios/calibracion.py`) | `exp072_calibracion/calibracion.json` |
+| Tabla IV, detección en prueba | `scripts/sistema/apertura_prueba.sh` (validación: `e4_saml_val.sh`) | `exp064_e4_saml/{test,inbreast/test}/tabla.json` |
+| Tabla V, diez frente a cuatro detectores | `scripts/sistema/{prueba_unica,inbreast_val,apertura_prueba}.sh` | `exp057_prueba_unica_saml`, `exp059_inbreast`, `exp064_e4_saml` |
+| Tabla VI, Fase 2 sola (mismas cajas y caja anotada) | `scripts/documento/e3_dice_condicionado.py` | `exp064_e4_saml/dice_condicionado_test.json` |
+| Tabla VII, reparto entre fases | `apertura_prueba.sh` | `exp064_e4_saml/{test,inbreast/test}/tabla.json`, `diferencias` |
+| Tabla VIII, sistema completo | `apertura_prueba.sh` y `e3_dice_condicionado.py` (HD95) | los mismos archivos |
+| Tabla IX, huella computacional | `scripts/documento/e3_huella.py` | `exp064_e4_saml/huella.json` |
 | Fig. 1 y 4-5 (`crossdataset`, `froc`, `baselines`) | `scripts/documento/e3_figuras_test.py` | desde las salidas guardadas |
 | Fig. 2 (`overview`) | `scripts/documento/e3_figura_resumen.py` | |
 | Fig. 3 y 6 (`workflow`, `differences`) | `scripts/documento/e3_figuras2.py` | |
@@ -190,7 +196,8 @@ Las salidas son carpetas de `outputs/experiments/`. Su copia reducida está en `
 | Codificador de la U-Net | `ablaciones.sh codificador` | `exp050_codificador/eval4_ev10/incertidumbre_ev4_in.json` |
 | U-Net frente a UNet++ | `ablaciones.sh unetpp` | `exp005_lab_segmentacion/*/summary.json` |
 | SAM y MedSAM como segmentadores | `ablaciones.sh sam` | `exp051_sam_control/sam_control.json` |
-| Pseudo-máscaras frente a la elipse | `ablaciones.sh pseudomascaras` | `exp054_pseudo_sam/eval7_ev10/incertidumbre_elipse_ev4.json` |
+| Maestros (SAM ViT-L, SAM 2.1, MedSAM) y la elipse | `ablaciones.sh pseudomascaras` | `exp054_pseudo_sam/eval6b_ev10/evaluar_seg.json`, `eval7_ev10/incertidumbre_elipse_ev4.json` |
+| Detectores de Ultralytics añadidos a los diez | `ablaciones.sh ultralytics` | `exp048_ultra_digital/conjuntos.json` |
 | Tamaño de la ventana | `ablaciones.sh ventana` | `exp054_pseudo_sam/eval4_ev10/evaluar_seg.json` |
 | Techo con contornos digitales reales | `ablaciones.sh techo` | `exp052_techo_digital/techo.json` |
 | Validación cruzada del umbral | `ablaciones.sh umbral` | `exp068_n5_cv_regla_b/n5.json` |
@@ -200,10 +207,10 @@ Las salidas son carpetas de `outputs/experiments/`. Su copia reducida está en `
 Las siete figuras se regeneran juntas, y el segundo argumento las compara con las del documento:
 
 ```bash
-scripts/documento/figuras.sh /tmp/figuras entregables/entregable3/latex/images
+scripts/documento/figuras.sh /tmp/figuras entregables/final/latex/images
 ```
 
-El PDF se compila con `entregables/entregable3/scripts/compilar_latex_docker.sh`.
+El PDF se compila con `entregables/final/scripts/compilar_latex_docker.sh` (Docker; el servidor no tiene LaTeX).
 
 ## 9. Qué se ha comprobado
 
@@ -211,15 +218,21 @@ Ejecutado el 12/12/2026 con el código de este repositorio, en una carpeta apart
 
 | Parte | Resultado |
 |---|---|
-| Nivel A, desde un clon nuevo y un entorno recién instalado | 2.776 cifras recalculadas, ninguna distinta; 121 de 126 frases coinciden y las otras 5 son las erratas conocidas |
+| Nivel A, desde un clon nuevo y un entorno recién instalado | 2.776 cifras recalculadas, ninguna distinta; 121 de 126 frases coinciden y las otras 5 son las erratas conocidas de la versión 3 |
+| Nivel A sobre el documento final (13/12) | 2.776 cifras, ninguna distinta; 154 de 154 frases y filas coinciden |
 | Preparación de datos, desde las bases originales | 18.363 archivos idénticos |
 | Las siete figuras del documento | idénticas píxel a píxel |
+| Figuras del documento final (13/12) | `workflow`, `overview`, `froc_test` y `crossdataset_test` cambian solo en los rótulos corregidos; `differences` y `baselines_test`, idénticas |
 | PDF del documento, compilado desde el clon | 16 páginas, sin errores |
+| PDF del documento final | 18 páginas, sin errores ni referencias sin resolver |
 | Fusión de la línea base, en validación | 188 predicciones idénticas |
 | Estudio `umbral`, completo | archivos idénticos |
 | Estudio `codificador`, evaluación con los pesos de la tesis | Dice de cada masa idéntico en las tres bases |
 | Estudio `detectores`, sin repetir los entrenamientos | tabla de los 66 detectores idéntica |
-| Los demás estudios | órdenes revisadas en seco (el programa acepta cada opción); su ejecución completa está en curso |
+| Estudio `diez`, completo | `exp057` y `exp059` en validación: tablas idénticas |
+| Estudio `ultralytics`, sin repetir los entrenamientos | `tabla_ultra.json` idéntico |
+| Estudio `calibracion`, desde las salidas regeneradas | `calibracion.json` idéntico |
+| Los demás estudios (`tamano`, `dominio`, `codificador`, `sam`, `pseudomascaras`, `ventana`, `techo`, `sin_vindr`) | ejecución completa en curso al 13/12 |
 | Pesos congelados del sistema | los `sha256` coinciden |
 | Reentrenar desde cero el sistema: 4 detectores, 945 pseudo-máscaras, 4 U-Net y la U-Net ConvNeXt-T | pseudo-máscaras idénticas; el Dice en validación cambia entre −0,007 y +0,005 (sección 5) |
 | Línea base con sus detectores originales, en validación | cifras idénticas en las cuatro bases |

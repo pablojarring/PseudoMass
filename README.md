@@ -6,8 +6,8 @@ de radiólogos pero ninguna máscara. Así el segmentador aprende de mamografía
 sola masa digital a mano.
 
 Tesis de pregrado de **Pablo Jarrín**, Ingeniería en Ciencias de la Computación, Universidad San Francisco de Quito
-(USFQ), 2026. Tutor: Noel Pérez Pérez. El documento está en
-[`entregables/entregable3/latex/main.pdf`](entregables/entregable3/latex/main.pdf).
+(USFQ), 2026. Tutor: Noel Pérez Pérez. El documento final está en
+[`entregables/final/latex/main.pdf`](entregables/final/latex/main.pdf) (la versión anterior, en `entregables/entregable3/`).
 
 ## El sistema
 
@@ -46,7 +46,7 @@ python scripts/documento/verificar_documento.py     # 3 min, sin GPU ni imágene
 ```
 
 Recalcula las tablas de validación y prueba desde los resultados por masa de [`resultados/`](resultados/README.md) y
-comprueba cada cifra del documento. Para ir de las bases públicas al sistema entrenado:
+comprueba cada fila de tabla y cada frase con cifras del documento final; termina con error si alguna no coincide. Para ir de las bases públicas al sistema entrenado:
 
 ```bash
 scripts/sistema/preparar_datos.sh      # recortes, mamografías reducidas y particiones (10 min)

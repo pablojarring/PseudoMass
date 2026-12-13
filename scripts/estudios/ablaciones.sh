@@ -18,13 +18,14 @@
 #   techo           cuanto daria entrenar con contornos digitales reales                 exp052_techo_digital      ~6 h
 #   sin_vindr       el conjunto de detectores sin cajas de VinDr                         exp062, exp070            ~2 h
 #   umbral          validacion cruzada de la regla del umbral (sin GPU)                  exp068_n5_cv_regla_b      0
+#   calibracion     sin calibrar, temperatura, Platt o isotonica antes de fundir (sin GPU) exp072_calibracion      0
 #
 # Antes hacen falta los modelos finales (scripts/sistema/entrenar.sh) y la linea base (scripts/linea_base/entrenar.sh).
-# Orden: `detectores` primero, porque los demas usan sus predicciones; y `diez` antes de `umbral` y `sin_vindr`.
+# Orden: `detectores` primero, porque los demas usan sus predicciones; y `diez` antes de `umbral`, `sin_vindr` y `calibracion`.
 # Todo lo que ya esta hecho se salta.
 set -euo pipefail
 source "$(dirname "$0")/../entorno.sh"
-[ $# -gt 0 ] || { sed -n '2,24p' "$0"; exit 2; }
+[ $# -gt 0 ] || { sed -n '2,25p' "$0"; exit 2; }
 cfg=configs/experiments
 BASE=$E/exp041_factores_digital; DET=$E/exp048_ultra_digital; CESM=$E/exp047_cdd_cesm
 A13=$E/exp050_codificador; A15=$E/exp052_techo_digital; A16=$E/exp054_pseudo_sam
@@ -151,9 +152,11 @@ sin_vindr() {
 
 umbral() { $PY scripts/estudios/n5_cv_regla_b.py; }
 
+calibracion() { [ -f $E/exp072_calibracion/calibracion.json ] || $PY scripts/estudios/calibracion.py; }  # cuatro detectores finales, solo validacion
+
 for p in "$@"; do
   case $p in
-    detectores|diez|ultralytics|dominio|tamano|codificador|unetpp|sam|pseudomascaras|ventana|techo|sin_vindr|umbral) paso "$p"; $p ;;
+    detectores|diez|ultralytics|dominio|tamano|codificador|unetpp|sam|pseudomascaras|ventana|techo|sin_vindr|umbral|calibracion) paso "$p"; $p ;;
     *) echo "estudio desconocido: $p"; exit 2 ;;
   esac
 done

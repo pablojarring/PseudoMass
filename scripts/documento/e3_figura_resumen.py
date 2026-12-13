@@ -114,7 +114,7 @@ def figura(it_cbis, it_tom, it_cesm, ib, vindr, P, ruta: Path) -> None:
     img_caja(5.3, 0.55, 3.4, 3.2, it_tom, recorte=False)
     a = img_caja(9.05, 0.55, 3.4, 3.2, it_tom, con_mascara=True)
     ax.text(7.0, 0.38, "2.1: detected box (1,536 px image)", ha="center", fontsize=8)
-    ax.text(10.75, 0.38, "2.2: contour in a window of 3x the box", ha="center", fontsize=8)
+    ax.text(10.75, 0.38, "2.2: contour in a window of 2x the box", ha="center", fontsize=8)
     F2.flecha(ax, 8.72, 2.2, 9.02, 2.2)
     F2.flecha(ax, 12.67, 2.4, 12.95, 2.4)
     # salida

@@ -49,6 +49,7 @@ SUELTOS = [
     "exp064_e4_saml/dice_condicionado_test.json",
     "exp068_n5_cv_regla_b/n5.json",
     "exp070_n7_sin_vindr_cascada/n7.json",
+    "exp072_calibracion/calibracion.json",
     *(f"exp042_vd_{n[10:]}/faster_rcnn_r50_fpn/summary.json" for n in DETECTORES),
     *(f"exp054_pseudo_sam/saml_s{i}/summary.json" for i in (1, 2, 3, 4)),
     *(f"{e}/{r}/tabla.{x}" for e in ("exp057_prueba_unica_saml", "exp059_inbreast", "exp064_e4_saml", "exp064_e4_saml/inbreast")

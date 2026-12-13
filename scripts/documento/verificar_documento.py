@@ -27,7 +27,7 @@ import numpy as np
 from pseudomass.config import REPO_ROOT
 
 RES = REPO_ROOT / "resultados" / "experiments"
-TEX = REPO_ROOT / "entregables" / "entregable3" / "latex" / "main.tex"
+TEX = REPO_ROOT / "entregables" / "final" / "latex" / "main.tex"
 BASES = {"CBIS-DDSM": ("", "cbis_{}"), "TOMPEI-CMMD": ("", "tompei_{}_ext"), "CDD-CESM": ("", "cesm_{}_ext"), "INbreast": ("inbreast", "cesm_{}_ext")}
 PRUEBA_UNICA = {"exp064_e4_saml": "exp064_e4_saml/inbreast", "exp057_prueba_unica_saml": "exp059_inbreast"}
 PROPIO, CBIS = "igual regla (propio): candidato - campeon", "igual regla (cbis): candidato - campeon"
@@ -279,7 +279,7 @@ def esperado() -> list[tuple[str, str, str]]:
     S = leer("exp051_sam_control/sam_control.json")
     so = S["tompei_val_ext"]["oraculo"]
     caidas = [-S["cbis_val"][c]["sam_l"][k][0] for c in ("cascada_fundida", "cascada_reajustada") for k in ("dif_top", "dif_mejor")]
-    anadir("SAM como maestro", "exp051_sam_control/sam_control.json", f"with a Dice of {f(so['sam_l']['dice'])}, against {f(so['campeon']['dice'])} for our film-trained segmenter",
+    anadir("SAM como maestro", "exp051_sam_control/sam_control.json", f"with a Dice of {f(so['sam_l']['dice'])}, against {f(so['campeon']['dice'])} for the film-trained reference segmenter",
            f"with the annotated box it reached {f(so['medsam']['dice'])} on TOMPEI-CMMD", f"already reaches a Dice of {f(S['cesm_val_ext']['oraculo']['elipse']['dice'])} on its validation set",
            f"it lost about {min(caidas):.2f} of Dice on film" if f"{min(caidas):.2f}" == f"{max(caidas):.2f}" else f"it lost between {min(caidas):.2f} and {max(caidas):.2f} of Dice on film")
     el = leer("exp054_pseudo_sam/eval7_ev10/incertidumbre_elipse_ev4.json")["resultados"]["eval7_ev10/dice_por_masa_tompei_val_ext|cascada_top"]
@@ -291,9 +291,69 @@ def esperado() -> list[tuple[str, str, str]]:
     lab = lambda ns, k: float(np.mean([leer(f"exp005_lab_segmentacion/{n}/summary.json")[k] for n in ns]))  # noqa: E731
     upp, cnx = ("b4_unetpp_r34", "b4_unetpp_r34_s2", "b4_unetpp_r34_s3"), ("r1_enc_convnext_t", "r2_convnext_t_s2", "r2_convnext_t_s3")
     anadir("U-Net frente a UNet++", "exp005_lab_segmentacion/*/summary.json", f"the same shifted Dice ({f(lab(upp, 'val_dice_shifted'))} and {f(lab(cnx, 'val_dice_shifted'))})")
+    # Ventana: el recorte de k veces la caja se lleva a 768 px y la U-Net ve los 512 centrales, es decir 2k/3 veces la caja
     W = leer("exp054_pseudo_sam/eval4_ev10/evaluar_seg.json")
-    cambio = max(abs(m[k] - m["cascada_top"]) for b in ("cbis_val", "tompei_val_ext") for m in [W[b]["modelos"]["c_sam"]] for k in m if re.fullmatch(r"cascada_top_[\d.]+x", k))
-    anadir("Ventana", "exp054/eval4_ev10/evaluar_seg.json", f"changed the Dice by at most {f(cambio)}")
+    dW = {b: {k: W[b]["modelos"]["c_sam"][f"cascada_top_{k}x"] - W[b]["modelos"]["c_sam"]["cascada_top"] for k in ("2.2", "2.5", "2.75", "3.3")}
+          for b in ("cbis_val", "tompei_val_ext")}
+    cerca = max(abs(dW[b][k]) for b in dW for k in ("2.75", "3.3"))
+    o54 = "exp054/eval4_ev10/evaluar_seg.json"
+    anadir("Ventana", o54, f"a tighter window of 1.5 times the box lost {f(-dW['cbis_val']['2.2'])} of end-to-end Dice on CBIS-DDSM and {f(-dW['tompei_val_ext']['2.2'])} on TOMPEI-CMMD",
+           f"windows of 1.8 and 2.2 times the box changed the Dice by at most {f(cerca)} on both databases",
+           f"Up to {s(min(dW[b]['2.2'] for b in dW))} at 1.5; at most {f(cerca)} at 1.8--2.2")
+
+    # Tabla de seleccion (validacion)
+    anadir("Tabla de seleccion", o41, f"Film boxes only ({len(sin)} detectors); film and digital boxes ({len(digital)}); digital boxes made to look like film ({len(pelicula)})",
+           f"{f(media(sin, 'tompei_1'))} / {f(media(digital, 'tompei_1'))}; film-like digital boxes gained only {s(boot['pelicula', 'tompei_1'][0])}",
+           f"Faster R-CNN, Mammo-CLIP backbone ({len(c42)})", f"{f(c42[0])}--{f(c42[-1])} / {f(min(ycb))}--{f(max(ycb))} / {f(U['ultra_rtdetr_x_vd_s0']['cbis_1'])}",
+           f"& {f(mc['cbis_1'])} / {f(im['cbis_1'])} &")
+    anadir("Tabla de seleccion", "exp043_apuestas_dominio/tabla.json", f"{s(d43['EV|igualar'])} / {s(d43['EV|fda_0.005'])} / {s(d43['EV|adabn'])}")
+    anadir("Tabla de seleccion", "exp005, exp050", f"& {f(lab(upp, 'val_dice_shifted'))} / {f(lab(cnx, 'val_dice_shifted'))} &", f"& {s(co['dif'])} {ic(co['ic95_pacientes'], signo=True)} &")
+
+    # Regla de los cuatro detectores (scripts/sistema/e4_regla.py), sobre la misma tabla
+    sys.path.insert(0, str(REPO_ROOT / "scripts" / "sistema"))
+    import e4_regla
+    c4 = e4_regla.elegir_e4(RES / "exp041_factores_digital" / "tabla.csv", k=10 ** 6)
+    anadir("Regla E4", o41, f"among the {len(c4)} Faster R-CNN detectors trained with VinDr-Mammo that had never been run on a test set",
+           f"had means between {f(c4[3][1])} and {f(c4[0][1])} and the fifth {f(c4[4][1])}", f"{len(c4)} Faster R-CNN trained with digital boxes",
+           f"Four highest: {f(c4[3][1])}--{f(c4[0][1])}; fifth: {f(c4[4][1])}")
+    if [n for n, _ in c4[:4]] != e4_regla.lista_sh():
+        anadir("Regla E4", "scripts/entorno.sh", "LA REGLA NO DA LOS CUATRO DETECTORES QUE USA EL SISTEMA (E4 en scripts/entorno.sh)")
+
+    # Tamano del conjunto y detectores de Ultralytics anadidos a los diez
+    Cj = leer("exp048_ultra_digital/conjuntos.json")["resultados"]
+    du = {b: Cj[b]["H14|propio"]["dice_top"] - Cj[b]["E_V10|propio"]["dice_top"] for b in ("cbis_val", "tompei_val_ext")}
+    anadir("Tamano del conjunto", "exp048_ultra_digital/p4_subconjuntos.json, conjuntos.json",
+           " / ".join(f(grupo("tompei_val_ext", k)) for k in (1, 2, 4, 6, 10)) + f"; Ultralytics: {s(du['tompei_val_ext'])}",
+           f"changed the end-to-end Dice by {s(du['cbis_val'])} on CBIS-DDSM and {s(du['tompei_val_ext'])} on TOMPEI-CMMD, so they were not used")
+
+    # Calibracion (exp072, cuatro detectores finales, solo validacion)
+    Fc = leer("exp072_calibracion/calibracion.json")
+    Fr = Fc["froc"]
+    bc = ("cbis", "tompei", "cesm", "inbreast")
+    o72 = "exp072_calibracion/calibracion.json"
+    for m, nombre in (("ninguna", "None"), ("temperatura", "Temperature"), ("platt", "Platt (used)"), ("isotonica", "Isotonic")):
+        anadir("Tabla de calibracion", o72, f"{nombre} & " + " & ".join(f"{f(Fr[b][m]['1.0'])} ({f(Fr[b][m]['media'])})" for b in bc))
+    pt = [Fr[b]["platt"]["1.0"] - Fr[b]["temperatura"]["1.0"] for b in bc]
+    T = [v["T"] for v in Fc["parametros"]["temperatura"].values()]
+    anadir("Calibracion", o72, (f"Platt scaling was equal to or better than temperature scaling at 1 FP/img on all four databases, by at most {f(max(pt))}" if min(pt) >= 0
+                                else "PLATT NO ES MEJOR O IGUAL QUE LA TEMPERATURA EN LAS CUATRO BASES"),
+           f"the fitted temperatures were between {f(min(T), 2)} and {f(max(T), 2)}")
+    rango = {b: sorted(Fr[b], key=lambda m: Fr[b][m]["1.0"]) for b in bc}
+    iso = (max(Fr["cbis"], key=lambda m: Fr["cbis"][m]["1.0"]) == "isotonica"
+           and all(Fr[b]["isotonica"]["1.0"] < min(Fr[b][m]["1.0"] for m in Fr[b] if m != "isotonica") for b in ("tompei", "cesm")))
+    anadir("Calibracion", o72, "Isotonic regression was the best on the CBIS-DDSM images used to fit it but the worst on TOMPEI-CMMD and CDD-CESM" if iso
+           else "LA ISOTONICA NO ES LA MEJOR EN CBIS Y LA PEOR EN TOMPEI Y CDD-CESM")
+
+    # Maestros de las pseudo-mascaras: cuatro semillas de cada U-Net, cajas de diez detectores
+    E6 = leer("exp054_pseudo_sam/eval6b_ev10/evaluar_seg.json")
+    mt = lambda b, p: float(np.mean([E6[b]["modelos"][f"{p}_s{i}"]["cascada_top"] for i in (1, 2, 3, 4)]))  # noqa: E731
+    to, cb, ce = "tompei_val_ext", "cbis_val", "cesm_val_ext"
+    o6 = "exp054_pseudo_sam/eval6b_ev10/evaluar_seg.json"
+    anadir("Maestros", o6, f"{f(mt(to, 'ev4'))} / {s(el['dif'])} vs. none / {f(mt(to, 'saml'))} / {f(mt(to, 'sam'))} / {f(mt(to, 'medsam'))}",
+           "gave the same end-to-end Dice on TOMPEI-CMMD ({}), against {} without digital data".format(
+               f(mt(to, 'saml')) if f(mt(to, 'saml')) == f(mt(to, 'sam')) else f"{f(mt(to, 'saml'))} and {f(mt(to, 'sam'))}", f(mt(to, 'ev4'))),
+           f"on film the three teachers were within {f(max(mt(cb, p) for p in ('saml', 'sam', 'medsam')) - min(mt(cb, p) for p in ('saml', 'sam', 'medsam')))} of each other",
+           f"SAM 2.1 was better ({f(mt(ce, 'sam'))} against {f(mt(ce, 'saml'))})", f"the segmenter trained with its masks reached only {f(mt(to, 'medsam'))}")
     X = leer("exp054_pseudo_sam/saml/pseudo_sam.json")
     anadir("Pseudo-mascaras", "exp054_pseudo_sam/saml/pseudo_sam.json", f"keeps {X['aceptadas']} of the {X['n']} boxes", f"less than {100 * X['minimo_llenado']:.0f}% of the box")
 
@@ -335,7 +395,6 @@ ERRATAS = {
     "from about 0.39 to 0.29 of the box side": "dice 0.58 y 0.44; la ventana que ve la U-Net mide 2 veces la caja, no 3 (256 px = un lado)",
     "it lost about 0.06 of Dice on film": "dice entre 0.04 y 0.07, que es el rango de SAM ViT-L, SAM 2.1 y MedSAM juntos",
     "the same shifted Dice (0.842 and 0.841)": "dice 0.831 y 0.832, que son de la prueba de CBIS-DDSM (octubre) y no de validacion",
-    "changed the Dice by at most 0.023": "dice 0.003, que solo vale entre 2,75 y 3,3 veces la caja en TOMPEI-CMMD; con 2,2 se pierde 0,007 en TOMPEI-CMMD y 0,023 en CBIS-DDSM",
 }
 
 

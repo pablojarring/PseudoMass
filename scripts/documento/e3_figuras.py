@@ -5,7 +5,7 @@
   froc.png         FROC (acierto IoU >= 0,1) campeon frente a propuesto en CBIS val, TOMPEI-CMMD, CDD-CESM e INbreast val_ext.
   qualitative.png  campeon frente a propuesto en 6 imagenes elegidas con la regla fija de `p9_figuras.elegir` (hallada y no hallada por base).
 
-Reutiliza `p9_figuras` (carga de bases, deteccion de mayor puntuacion, mascara en la ventana de 3x la caja) cambiando la carpeta de
+Reutiliza `p9_figuras` (carga de bases, deteccion de mayor puntuacion, mascara en la ventana: recorte de 3x la caja, la red ve los 2x centrales) cambiando la carpeta de
 validacion y los miembros, y `tablas_tesis.curva_froc`. Nunca lee filas `test` ni `test_ext`.
 
     PYTHONPATH=src python scripts/documento/e3_figuras.py --out <carpeta> [--gpu N]
@@ -66,7 +66,7 @@ def figura_froc(ruta: Path, rol: str = "val") -> None:
     fig, axs = plt.subplots(1, 4, figsize=(14, 3.6), sharey=True)
     for ax, (carpeta, clave, base) in zip(axs, paneles):
         b = json.loads((carpeta / "tabla.json").read_text())["bases"][clave]
-        for det, col, et in (("campeon", GRIS, "Baseline (film only)"), ("ev10", NARANJA, "Proposed (4 detectors)")):
+        for det, col, et in (("campeon", GRIS, "Baseline (reference cascade)"), ("ev10", NARANJA, "Proposed (4 detectors)")):
             s_ = T.curva_froc(carpeta / f"{det}_propio" / f"dice_por_masa_{clave}.npz", "iou10", malla)
             ax.step(malla, s_, where="post", color=col, lw=1.7, label=et)
         ax.axvspan(0, 1, color="#1f4e79", alpha=0.05)
@@ -191,7 +191,7 @@ def figura_flujo(it: dict, P, ruta: Path) -> None:
     b_.set_xlim(x0, x1)
     b_.set_ylim(y1, y0)
     b_.axis("off")
-    base.text(9.17, 2.5, "window 3$\\times$box\n512$\\times$512 px", ha="center", va="top", fontsize=8.5)
+    base.text(9.17, 2.5, "window 2$\\times$box\n512$\\times$512 px", ha="center", va="top", fontsize=8.5)
     flecha(10.1, 3.75, 10.45, 3.75, azul)
     base.add_patch(Rectangle((10.5, 3.15), 1.95, 1.2, fc="white", ec=azul, lw=1))
     base.text(11.47, 3.75, "U-Net\nEfficientNet-B5\n4 seeds, averaged", ha="center", va="center", fontsize=8.5)

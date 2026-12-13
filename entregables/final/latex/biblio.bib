@@ -1,0 +1,1072 @@
+% ============================================================================
+%  biblio.bib  -  Entregable 1, Proyecto Integrador
+%  Pablo Jarrin - Tutor: Noel Perez-Perez - USFQ
+%
+%  21 entradas, de las cuales 18 se citan. PROCEDENCIA (no se anade nada sin verificar):
+%   - 11 extraidas de Investigacionpreliminar/referencias*.bib, cuyos DOI ya
+%     fueron verificados contra Crossref, Semantic Scholar y OpenAlex.
+%   - 6 obtenidas por consulta directa a la API de Crossref los dias 22 y 23 de
+%     septiembre de 2026: Cetin2023, Hussain2024, Oza2024, Lee2017,
+%     RamosPollan2012, Moreira2012.
+%     (Version 5 del Entregable 2, 23/10/2026: se quitan Oza2024 [DMID],
+%     RamosPollan2012 [BCDR] y Moreira2012 [INbreast], colecciones que no se
+%     usan; indicacion de Noel.)
+%   - 3 fuentes de los metodos de linea base, tambien verificadas por DOI el
+%     2026-09-23: Haralick1973, Rangayyan1997 y He2016.
+%   - 1 entrada web (WHO2026) leida de la ficha oficial de la OMS el 2026-09-22.
+%
+%  FORMATO: cada entrada cierra con el DOI en su propia linea, `, doi={...} }`.
+%  Dos entradas no lo llevan porque el trabajo no tiene DOI; van comentadas.
+%
+%  EDITORIALES: Elsevier, IEEE, Nature/Springer y MDPI, conforme a la
+%  restriccion de bibliografia acordada. No se incluye ningun preprint de arXiv.
+% ============================================================================
+
+% Sin DOI: ficha web de la OMS; no tiene DOI.
+@misc{WHO2026,
+  author       = {{World Health Organization}},
+  title        = {Breast cancer},
+  howpublished = {WHO Fact sheet},
+  year         = {2026},
+  note         = {Fact sheet updated 3 July 2026; figures for 2024. Accessed: 2026-09-22},
+  url          = {https://www.who.int/news-room/fact-sheets/detail/breast-cancer}
+}
+
+@article{Gommers2026,
+  author     = {Gommers, Jessie and Hernstr\"om, Veronica and Josefsson, Viktoria and Sartor, Hanna and Schmidt, David and Hjelmgren, Annie and Larsson, Anna-Maria and Hofvind, Solveig and Andersson, Ingvar and Rosso, Aldana and Hagberg, Oskar and L{\aa}ng, Kristina},
+  title      = {Interval cancer, sensitivity, and specificity comparing AI-supported mammography screening with standard double reading without AI in the MASAI study: a randomised, controlled, non-inferiority, single-blinded, population-based, screening-accuracy trial},
+  journal    = {The Lancet},
+  publisher  = {Elsevier BV},
+  volume     = {407},
+  number     = {10527},
+  pages      = {505--514},
+  year       = {2026},
+  month      = {Jan},
+  issn       = {0140-6736},
+  url        = {https://doi.org/10.1016/s0140-6736(25)02464-x}
+  , doi={10.1016/s0140-6736(25)02464-x} }
+
+@article{Ribli2018,
+  author     = {Ribli, Dezs\H{o} and Horv\'ath, Anna and Unger, Zsuzsa and Pollner, P\'eter and Csabai, Istv\'an},
+  title      = {Detecting and classifying lesions in mammograms with Deep Learning},
+  journal    = {Scientific Reports},
+  publisher  = {Springer Science and Business Media LLC},
+  volume     = {8},
+  number     = {1},
+  year       = {2018},
+  month      = {Mar},
+  issn       = {2045-2322},
+  url        = {https://doi.org/10.1038/s41598-018-22437-z}
+  , doi={10.1038/s41598-018-22437-z} }
+
+@article{Wu2020,
+  author     = {Wu, Nan and Phang, Jason and Park, Jungkyu and Shen, Yiqiu and Huang, Zhe and Zorin, Masha and Jastrzebski, Stanislaw and Fevry, Thibault and Katsnelson, Joe and Kim, Eric and Wolfson, Stacey and Parikh, Ujas and Gaddam, Sushma and Lin, Leng Leng Young and Ho, Kara and Weinstein, Joshua D. and Reig, Beatriu and Gao, Yiming and Toth, Hildegard and Pysarenko, Kristine and Lewin, Alana and Lee, Jiyon and Airola, Krystal and Mema, Eralda and Chung, Stephanie and Hwang, Esther and Samreen, Naziya and Kim, S. Gene and Heacock, Laura and Moy, Linda and Cho, Kyunghyun and Geras, Krzysztof J.},
+  title      = {Deep Neural Networks Improve Radiologists' Performance in Breast Cancer Screening},
+  journal    = {IEEE Transactions on Medical Imaging},
+  publisher  = {Institute of Electrical and Electronics Engineers (IEEE)},
+  volume     = {39},
+  number     = {4},
+  pages      = {1184--1194},
+  year       = {2020},
+  month      = {Apr},
+  issn       = {0278-0062},
+  url        = {https://doi.org/10.1109/tmi.2019.2945514}
+  , doi={10.1109/tmi.2019.2945514} }
+
+@article{Shen2021,
+  author     = {Shen, Yiqiu and Wu, Nan and Phang, Jason and Park, Jungkyu and Liu, Kangning and Tyagi, Sudarshini and Heacock, Laura and Kim, S. Gene and Moy, Linda and Cho, Kyunghyun and Geras, Krzysztof J.},
+  title      = {An interpretable classifier for high-resolution breast cancer screening images utilizing weakly supervised localization},
+  journal    = {Medical Image Analysis},
+  publisher  = {Elsevier BV},
+  volume     = {68},
+  pages      = {101908},
+  year       = {2021},
+  month      = {Feb},
+  issn       = {1361-8415},
+  url        = {https://doi.org/10.1016/j.media.2020.101908}
+  , doi={10.1016/j.media.2020.101908} }
+
+@inproceedings{Duque2024,
+  author     = {Duque, Alejandro and Zambrano, Camila and P\'erez-P\'erez, Noel and Ben\'itez, Diego and Grijalva, Felipe and Baldeon-Calisto, Maria},
+  title      = {Exploring the Use of Deformable Detection Transformers for Breast Mass Detection},
+  booktitle  = {2024 IEEE Biennial Congress of Argentina (ARGENCON)},
+  publisher  = {IEEE},
+  pages      = {1--7},
+  year       = {2024},
+  month      = {Sept},
+  url        = {https://doi.org/10.1109/ARGENCON62399.2024.10735983}
+  , doi={10.1109/ARGENCON62399.2024.10735983} }
+
+@article{Zambrano2026,
+  author     = {Zambrano, Camila and P\'erez-P\'erez, Noel and Coimbra, Miguel and Baldeon-Calisto, Maria and Flores-Moyano, Ricardo and Mora, Jos\'e Ram\'on and Camacho, Oscar and Ben\'itez, Diego},
+  title      = {MassSeg-Framework: A Breast Mass Detection and Segmentation Framework Based on Deep Learning and an Active Contour Model},
+  journal    = {Life},
+  volume     = {16},
+  number     = {4},
+  publisher  = {MDPI AG},
+  pages      = {653},
+  year       = {2026},
+  month      = {Apr},
+  issn       = {2075-1729},
+  url        = {https://doi.org/10.3390/life16040653}
+  , doi={10.3390/life16040653} }
+
+@inproceedings{Perez2014,
+  author     = {P\'erez, Noel and Guevara, Miguel Angel and Silva, Augusto and Ramos, Isabel and Loureiro, Joana},
+  title      = {Improving the performance of machine learning classifiers for Breast Cancer diagnosis based on feature selection},
+  booktitle  = {Proceedings of the 2014 Federated Conference on Computer Science and Information Systems},
+  volume     = {2},
+  series     = {FedCSIS 2014},
+  publisher  = {IEEE},
+  pages      = {209--217},
+  year       = {2014},
+  month      = {Sept},
+  issn       = {2300-5963},
+  url        = {https://doi.org/10.15439/2014F249},
+  collection = {FedCSIS 2014}
+  , doi={10.15439/2014F249} }
+
+@inproceedings{Ghosh2024,
+  author     = {Ghosh, Shantanu and Poynton, Clare B. and Visweswaran, Shyam and Batmanghelich, Kayhan},
+  title      = {Mammo-CLIP: A Vision Language Foundation Model to Enhance Data Efficiency and Robustness in Mammography},
+  booktitle  = {Lecture Notes in Computer Science},
+  publisher  = {Springer Nature Switzerland},
+  pages      = {632--642},
+  year       = {2024},
+  issn       = {0302-9743},
+  url        = {https://doi.org/10.1007/978-3-031-72390-2_59}
+  , doi={10.1007/978-3-031-72390-2_59} }
+
+@article{Amin2025,
+  author     = {Amin, Ashwini and U, Dinesh Acharya and Koteshwara, Prakashini and P C, Siddalingaswamy and Mathew, Stanley},
+  title      = {A systematic literature review on mammography: deep learning techniques for breast cancer detection with global and Asian perspectives},
+  journal    = {BMC Cancer},
+  publisher  = {Springer Science and Business Media LLC},
+  volume     = {25},
+  number     = {1},
+  year       = {2025},
+  month      = {Oct},
+  issn       = {1471-2407},
+  url        = {https://doi.org/10.1186/s12885-025-14876-5}
+  , doi={10.1186/s12885-025-14876-5} }
+
+@article{Nguyen2023,
+  author     = {Nguyen, Hieu T. and Nguyen, Ha Q. and Pham, Hieu H. and Lam, Khanh and Le, Linh T. and Dao, Minh and Vu, Van},
+  title      = {VinDr-Mammo: A large-scale benchmark dataset for computer-aided diagnosis in full-field digital mammography},
+  journal    = {Scientific Data},
+  publisher  = {Springer Science and Business Media LLC},
+  volume     = {10},
+  number     = {1},
+  year       = {2023},
+  month      = {May},
+  issn       = {2052-4463},
+  url        = {https://doi.org/10.1038/s41597-023-02100-7}
+  , doi={10.1038/s41597-023-02100-7} }
+
+@article{Cetin2023,
+  author  = {Cetin, Irem and Stephens, Maialen and Camara, Oscar and Gonz{\'a}lez Ballester, Miguel A.},
+  title   = {Attri-{VAE}: Attribute-based interpretable representations of medical images with variational autoencoders},
+  journal = {Computerized Medical Imaging and Graphics},
+  volume  = {104},
+  pages   = {102158},
+  year    = {2023}
+  , doi={10.1016/j.compmedimag.2022.102158} }
+
+@article{Hussain2024,
+  author  = {Hussain, Sadam and Naseem, Usman and Ali, Mansoor and Avenda{\~n}o Avalos, Daly Betzabeth and Cardona-Huerta, Servando and Bosques Palomo, Beatriz Alejandra and Tamez-Pe{\~n}a, Jose Gerardo},
+  title   = {{TECRR}: a benchmark dataset of radiological reports for {BI-RADS} classification with machine learning, deep learning, and large language model baselines},
+  journal = {BMC Medical Informatics and Decision Making},
+  volume  = {24},
+  number  = {1},
+  year    = {2024}
+  , doi={10.1186/s12911-024-02717-7} }
+
+% NOTA DE VERIFICACION: esta es la unica entrada del fichero que no pudo
+% comprobarse contra Crossref / Semantic Scholar / OpenAlex, porque el Atlas
+% BI-RADS es una obra de referencia del American College of Radiology y no un
+% articulo indexado con DOI. Confirmar edicion y ano antes de la entrega final.
+
+% Sin DOI: obra de referencia del American College of Radiology; no tiene DOI.
+@book{ACR2013,
+  author    = {D'Orsi, Carl J. and Sickles, Edward A. and Mendelson, Ellen B. and Morris, Elizabeth A.},
+  title     = {{ACR BI-RADS} Atlas, Breast Imaging Reporting and Data System},
+  edition   = {5},
+  publisher = {American College of Radiology},
+  address   = {Reston, VA, USA},
+  year      = {2013}
+}
+
+% Anadidas el 2026-09-22 tras el analisis comparativo de bases de datos.
+% Metadatos obtenidos por DOI desde Crossref. Ambas en editoriales permitidas.
+@article{Lee2017,
+  author  = {Lee, Rebecca Sawyer and Gimenez, Francisco and Hoogi, Assaf and Miyake, Kanae Kawai and Gorovoy, Mia and Rubin, Daniel L.},
+  title   = {A curated mammography data set for use in computer-aided detection and diagnosis research},
+  journal = {Scientific Data},
+  volume  = {4},
+  number  = {1},
+  pages   = {170177},
+  year    = {2017}
+  , doi={10.1038/sdata.2017.177} }
+
+% ============================================================================
+%  Fuentes de los metodos de linea base. Verificadas por DOI contra Crossref el
+%  2026-09-23; las tres son de IEEE.
+%
+%  TODAVIA NO SE CITAN: el epigrafe "Baseline methods" esta comentado en
+%  main.tex hasta que se trabaje esa parte. BibTeX ignora las entradas sin citar,
+%  asi que no aparecen en la lista de referencias ni estorban. Se dejan aqui ya
+%  verificadas para cuando el epigrafe entre.
+% ============================================================================
+
+@article{Haralick1973,
+  author  = {Haralick, Robert M. and Shanmugam, K. and Dinstein, Its'Hak},
+  title   = {Textural Features for Image Classification},
+  journal = {IEEE Transactions on Systems, Man, and Cybernetics},
+  publisher = {Institute of Electrical and Electronics Engineers (IEEE)},
+  volume  = {SMC-3},
+  number  = {6},
+  pages   = {610--621},
+  year    = {1973},
+  month   = {Nov}
+  , doi={10.1109/tsmc.1973.4309314} }
+
+@article{Rangayyan1997,
+  author  = {Rangayyan, Rangaraj M. and El-Faramawy, Nema M. and Desautels, J. E. Leo and Alim, Onsy A.},
+  title   = {Measures of acutance and shape for classification of breast tumors},
+  journal = {IEEE Transactions on Medical Imaging},
+  publisher = {Institute of Electrical and Electronics Engineers (IEEE)},
+  volume  = {16},
+  number  = {6},
+  pages   = {799--810},
+  year    = {1997}
+  , doi={10.1109/42.650876} }
+
+@inproceedings{He2016,
+  author     = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title      = {Deep Residual Learning for Image Recognition},
+  booktitle  = {2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  publisher  = {IEEE},
+  pages      = {770--778},
+  year       = {2016},
+  month      = {Jun},
+  url        = {https://doi.org/10.1109/cvpr.2016.90}
+  , doi={10.1109/cvpr.2016.90} }
+
+% ---------------------------------------------------------------------------
+% Entradas anadidas para el Entregable 2 (21/10/2026). Metadatos tomados de
+% doi.org por negociacion de contenido (Crossref), o de las actas oficiales
+% cuando el trabajo no tiene DOI. Las cuatro marcadas con [FUERA DE LISTA]
+% no son de Elsevier, IEEE, Nature, Springer ni MDPI: confirmar con Noel.
+% ---------------------------------------------------------------------------
+
+@inproceedings{Ronneberger2015,
+  author    = {Ronneberger, Olaf and Fischer, Philipp and Brox, Thomas},
+  title     = {{U-Net}: Convolutional Networks for Biomedical Image Segmentation},
+  booktitle = {Medical Image Computing and Computer-Assisted Intervention -- MICCAI 2015},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {9351},
+  pages     = {234--241},
+  publisher = {Springer},
+  year      = {2015},
+  url       = {https://doi.org/10.1007/978-3-319-24574-4_28},
+  doi       = {10.1007/978-3-319-24574-4_28}
+}
+
+@inproceedings{Liu2022,
+  author    = {Liu, Zhuang and Mao, Hanzi and Wu, Chao-Yuan and Feichtenhofer, Christoph and Darrell, Trevor and Xie, Saining},
+  title     = {A {ConvNet} for the 2020s},
+  booktitle = {2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {11966--11976},
+  publisher = {IEEE},
+  year      = {2022},
+  url       = {https://doi.org/10.1109/CVPR52688.2022.01167},
+  doi       = {10.1109/CVPR52688.2022.01167}
+}
+
+@article{Ren2017,
+  author    = {Ren, Shaoqing and He, Kaiming and Girshick, Ross and Sun, Jian},
+  title     = {Faster {R-CNN}: Towards Real-Time Object Detection with Region Proposal Networks},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume    = {39},
+  number    = {6},
+  pages     = {1137--1149},
+  year      = {2017},
+  url       = {https://doi.org/10.1109/TPAMI.2016.2577031},
+  doi       = {10.1109/TPAMI.2016.2577031}
+}
+
+@inproceedings{Lin2017,
+  author    = {Lin, Tsung-Yi and Doll\'ar, Piotr and Girshick, Ross and He, Kaiming and Hariharan, Bharath and Belongie, Serge},
+  title     = {Feature Pyramid Networks for Object Detection},
+  booktitle = {2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {936--944},
+  publisher = {IEEE},
+  year      = {2017},
+  url       = {https://doi.org/10.1109/CVPR.2017.106},
+  doi       = {10.1109/CVPR.2017.106}
+}
+
+@inproceedings{Selvaraju2017,
+  author    = {Selvaraju, Ramprasaath R. and Cogswell, Michael and Das, Abhishek and Vedantam, Ramakrishna and Parikh, Devi and Batra, Dhruv},
+  title     = {{Grad-CAM}: Visual Explanations from Deep Networks via Gradient-Based Localization},
+  booktitle = {2017 IEEE International Conference on Computer Vision (ICCV)},
+  pages     = {618--626},
+  publisher = {IEEE},
+  year      = {2017},
+  url       = {https://doi.org/10.1109/ICCV.2017.74},
+  doi       = {10.1109/ICCV.2017.74}
+}
+
+% [FUERA DE LISTA] AAAI. Es un resumen de estudiante de dos paginas.
+@article{Vinogradova2020,
+  author    = {Vinogradova, Kira and Dibrov, Alexandr and Myers, Gene},
+  title     = {Towards Interpretable Semantic Segmentation via Gradient-Weighted Class Activation Mapping (Student Abstract)},
+  journal   = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {34},
+  number    = {10},
+  pages     = {13943--13944},
+  year      = {2020},
+  url       = {https://doi.org/10.1609/aaai.v34i10.7244},
+  doi       = {10.1609/aaai.v34i10.7244}
+}
+
+@article{Kervadec2021,
+  author    = {Kervadec, Hoel and Bouchtiba, Jihene and Desrosiers, Christian and Granger, Eric and Dolz, Jose and Ben Ayed, Ismail},
+  title     = {Boundary loss for highly unbalanced segmentation},
+  journal   = {Medical Image Analysis},
+  volume    = {67},
+  pages     = {101851},
+  year      = {2021},
+  url       = {https://doi.org/10.1016/j.media.2020.101851},
+  doi       = {10.1016/j.media.2020.101851}
+}
+
+@inproceedings{Abraham2019,
+  author    = {Abraham, Nabila and Khan, Naimul Mefraz},
+  title     = {A Novel Focal {Tversky} Loss Function With Improved Attention {U-Net} for Lesion Segmentation},
+  booktitle = {2019 IEEE 16th International Symposium on Biomedical Imaging (ISBI)},
+  pages     = {683--687},
+  publisher = {IEEE},
+  year      = {2019},
+  url       = {https://doi.org/10.1109/ISBI.2019.8759329},
+  doi       = {10.1109/ISBI.2019.8759329}
+}
+
+@article{Dhungel2017,
+  author    = {Dhungel, Neeraj and Carneiro, Gustavo and Bradley, Andrew P.},
+  title     = {A deep learning approach for the analysis of masses in mammograms with minimal user intervention},
+  journal   = {Medical Image Analysis},
+  volume    = {37},
+  pages     = {114--128},
+  year      = {2017},
+  url       = {https://doi.org/10.1016/j.media.2017.01.009},
+  doi       = {10.1016/j.media.2017.01.009}
+}
+
+@inproceedings{Sun2017,
+  author    = {Sun, Chen and Shrivastava, Abhinav and Singh, Saurabh and Gupta, Abhinav},
+  title     = {Revisiting Unreasonable Effectiveness of Data in Deep Learning Era},
+  booktitle = {2017 IEEE International Conference on Computer Vision (ICCV)},
+  pages     = {843--852},
+  publisher = {IEEE},
+  year      = {2017},
+  url       = {https://doi.org/10.1109/ICCV.2017.97},
+  doi       = {10.1109/ICCV.2017.97}
+}
+
+@article{LiuY2022,
+  author    = {Liu, Yuhang and Zhang, Fandong and Chen, Chaoqi and Wang, Siwen and Wang, Yizhou and Yu, Yizhou},
+  title     = {Act Like a Radiologist: Towards Reliable Multi-View Correspondence Reasoning for Mammogram Mass Detection},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume    = {44},
+  number    = {10},
+  pages     = {5947--5961},
+  year      = {2022},
+  url       = {https://doi.org/10.1109/TPAMI.2021.3085783},
+  doi       = {10.1109/TPAMI.2021.3085783}
+}
+
+% [FUERA DE LISTA] TMLR, sin DOI. Verificado en HAL (hal-04376640).
+@article{Oquab2024,
+  author    = {Oquab, Maxime and Darcet, Timoth\'ee and Moutakanni, Th\'eo and Vo, Huy and Szafraniec, Marc and Khalidov, Vasil and Fernandez, Pierre and Haziza, Daniel and Massa, Francisco and El-Nouby, Alaaeldin and Assran, Mahmoud and Ballas, Nicolas and Galuba, Wojciech and Howes, Russell and Huang, Po-Yao and Li, Shang-Wen and Misra, Ishan and Rabbat, Michael and Sharma, Vasu and Synnaeve, Gabriel and Xu, Hu and J\'egou, Herv\'e and Mairal, Julien and Labatut, Patrick and Joulin, Armand and Bojanowski, Piotr},
+  title     = {{DINOv2}: Learning Robust Visual Features without Supervision},
+  journal   = {Transactions on Machine Learning Research},
+  year      = {2024}
+}
+
+% [FUERA DE LISTA] ICML, PMLR 70, sin DOI. Verificado en proceedings.mlr.press.
+@inproceedings{Guo2017,
+  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  title     = {On Calibration of Modern Neural Networks},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {70},
+  pages     = {1321--1330},
+  year      = {2017}
+}
+
+% [FUERA DE LISTA] NeurIPS, sin DOI. Verificado en papers.nips.cc.
+@inproceedings{Adebayo2018,
+  author    = {Adebayo, Julius and Gilmer, Justin and Muelly, Michael and Goodfellow, Ian and Hardt, Moritz and Kim, Been},
+  title     = {Sanity Checks for Saliency Maps},
+  booktitle = {Advances in Neural Information Processing Systems 31 (NeurIPS 2018)},
+  year      = {2018}
+}
+
+% [FUERA DE LISTA] BMVC, sin DOI. Verificado sobre el PDF de las actas.
+@inproceedings{Petsiuk2018,
+  author    = {Petsiuk, Vitali and Das, Abir and Saenko, Kate},
+  title     = {{RISE}: Randomized Input Sampling for Explanation of Black-box Models},
+  booktitle = {Proceedings of the British Machine Vision Conference (BMVC)},
+  year      = {2018}
+}
+
+@misc{ISO23053,
+  author       = {{ISO/IEC}},
+  title        = {{ISO/IEC} 23053:2022 -- Framework for Artificial Intelligence ({AI}) Systems Using Machine Learning ({ML})},
+  howpublished = {International Organization for Standardization, Geneva},
+  year         = {2022}
+}
+
+@misc{ISO4213,
+  author       = {{ISO/IEC}},
+  title        = {{ISO/IEC} {TS} 4213:2022 -- Information technology -- Artificial intelligence -- Assessment of machine learning classification performance},
+  howpublished = {International Organization for Standardization, Geneva},
+  year         = {2022}
+}
+
+@article{Zhou2020,
+  author    = {Zhou, Zongwei and Siddiquee, Md Mahfuzur Rahman and Tajbakhsh, Nima and Liang, Jianming},
+  title     = {{UNet++}: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation},
+  journal   = {IEEE Transactions on Medical Imaging},
+  volume    = {39},
+  number    = {6},
+  pages     = {1856--1867},
+  year      = {2020},
+  url       = {https://doi.org/10.1109/TMI.2019.2959609},
+  doi       = {10.1109/TMI.2019.2959609}
+}
+
+% [FUERA DE LISTA] NeurIPS, sin DOI. Verificado en proceedings.neurips.cc.
+@inproceedings{Xie2021,
+  author    = {Xie, Enze and Wang, Wenhai and Yu, Zhiding and Anandkumar, Anima and Alvarez, Jose M. and Luo, Ping},
+  title     = {{SegFormer}: Simple and Efficient Design for Semantic Segmentation with Transformers},
+  booktitle = {Advances in Neural Information Processing Systems 34 (NeurIPS 2021)},
+  year      = {2021}
+}
+
+% --- Entregable 2, version 3 (22/10/2026): bucle 3. Tomadas de doi.org (Crossref). ---
+
+@article{Polyak1992,
+  title={Acceleration of Stochastic Approximation by Averaging},
+  volume={30},
+  ISSN={1095-7138},
+  url={http://dx.doi.org/10.1137/0330046},
+  DOI={10.1137/0330046},
+  number={4},
+  journal={SIAM Journal on Control and Optimization},
+  publisher={Society for Industrial \& Applied Mathematics (SIAM)},
+  author={Polyak, B. T. and Juditsky, A. B.},
+  year={1992},
+  pages={838--855}
+}
+
+@inproceedings{Yang2020,
+  title={FDA: Fourier Domain Adaptation for Semantic Segmentation},
+  url={http://dx.doi.org/10.1109/cvpr42600.2020.00414},
+  DOI={10.1109/cvpr42600.2020.00414},
+  booktitle={2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  publisher={IEEE},
+  author={Yang, Yanchao and Soatto, Stefano},
+  year={2020},
+  pages={4084--4094}
+}
+
+@article{Liberman1998,
+  title={The breast imaging reporting and data system: positive predictive value of mammographic features and final assessment categories.},
+  volume={171},
+  ISSN={1546-3141},
+  url={http://dx.doi.org/10.2214/ajr.171.1.9648759},
+  DOI={10.2214/ajr.171.1.9648759},
+  number={1},
+  journal={American Journal of Roentgenology},
+  publisher={American Roentgen Ray Society},
+  author={Liberman, L and Abramson, A F and Squires, F B and Glassman, J R and Morris, E A and Dershaw, D D},
+  year={1998},
+  pages={35--40}
+}
+
+@article{Garrucho2022,
+  title={Domain generalization in deep learning based mass detection in mammography: A large-scale multi-center study},
+  volume={132},
+  ISSN={0933-3657},
+  url={http://dx.doi.org/10.1016/j.artmed.2022.102386},
+  DOI={10.1016/j.artmed.2022.102386},
+  journal={Artificial Intelligence in Medicine},
+  publisher={Elsevier BV},
+  author={Garrucho, Lidia and Kushibar, Kaisar and Jouide, Socayna and Diaz, Oliver and Igual, Laura and Lekadir, Karim},
+  year={2022},
+  pages={102386}
+}
+
+@article{Nyul2000,
+  title={New variants of a method of MRI scale standardization},
+  volume={19},
+  ISSN={0278-0062},
+  url={http://dx.doi.org/10.1109/42.836373},
+  DOI={10.1109/42.836373},
+  number={2},
+  journal={IEEE Transactions on Medical Imaging},
+  publisher={Institute of Electrical and Electronics Engineers (IEEE)},
+  author={Ny{\'u}l, L.G. and Udupa, J.K. and Xuan Zhang},
+  year={2000},
+  pages={143--150}
+}
+
+@inproceedings{Diaz2019,
+  title={Soft Labels for Ordinal Regression},
+  url={http://dx.doi.org/10.1109/cvpr.2019.00487},
+  DOI={10.1109/cvpr.2019.00487},
+  booktitle={2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  publisher={IEEE},
+  author={D{\'i}az, Raúl and Marathe, Amit},
+  year={2019},
+  pages={4733--4742}
+}
+
+@article{Chan2001,
+  title={Active contours without edges},
+  volume={10},
+  ISSN={1057-7149},
+  url={http://dx.doi.org/10.1109/83.902291},
+  DOI={10.1109/83.902291},
+  number={2},
+  journal={IEEE Transactions on Image Processing},
+  publisher={Institute of Electrical and Electronics Engineers (IEEE)},
+  author={Chan, T.F. and Vese, L.A.},
+  year={2001},
+  pages={266--277}
+}
+
+@article{Solovyev2021,
+  title={Weighted boxes fusion: Ensembling boxes from different object detection models},
+  volume={107},
+  ISSN={0262-8856},
+  url={http://dx.doi.org/10.1016/j.imavis.2021.104117},
+  DOI={10.1016/j.imavis.2021.104117},
+  journal={Image and Vision Computing},
+  publisher={Elsevier BV},
+  author={Solovyev, Roman and Wang, Weimin and Gabruseva, Tatiana},
+  year={2021},
+  pages={104117}
+}
+
+@article{Real2019,
+  title={Regularized Evolution for Image Classifier Architecture Search},
+  volume={33},
+  ISSN={2159-5399},
+  url={http://dx.doi.org/10.1609/aaai.v33i01.33014780},
+  DOI={10.1609/aaai.v33i01.33014780},
+  number={01},
+  journal={Proceedings of the AAAI Conference on Artificial Intelligence},
+  publisher={Association for the Advancement of Artificial Intelligence (AAAI)},
+  author={Real, Esteban and Aggarwal, Alok and Huang, Yanping and Le, Quoc V.},
+  year={2019},
+  pages={4780--4789}
+}
+
+@mastersthesis{Trujillo2026,
+  author = {Trujillo Delgado, Geovanny},
+  title  = {{MammoVLM}: Diagn{\'o}stico Mamogr{\'a}fico Asistido por {IA}},
+  school = {Universidad San Francisco de Quito},
+  year   = {2026},
+  type   = {Tesis de Maestr{\'i}a},
+  note   = {Director: Noel P{\'e}rez-P{\'e}rez}
+}
+
+% --- Entregable 3: referencias nuevas (BibTeX de doi.org, 18/11/2026; todas verificadas en docs/novedad.md o comparacion_literatura.md)
+@inproceedings{Kirillov2023,
+  title={Segment Anything},
+  author={Kirillov, Alexander and Mintun, Eric and Ravi, Nikhila and Mao, Hanzi and Rolland, Chloe and Gustafson, Laura and Xiao, Tete and Whitehead, Spencer and Berg, Alexander C. and Lo, Wan-Yen and Doll{\'a}r, Piotr and Girshick, Ross},
+  booktitle={2023 IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages={3992--4003},
+  year={2023},
+  publisher={IEEE},
+  doi={10.1109/ICCV51070.2023.00371}
+}
+
+@article{Khaled2022,
+  title={Categorized contrast enhanced mammography dataset for diagnostic and artificial intelligence research},
+  author={Khaled, Rana and Helal, Maha and Alfarghaly, Omar and Mokhtar, Omnia and Elkorany, Abeer and El Kassas, Hebatalla and Fahmy, Aly},
+  journal={Scientific Data},
+  volume={9},
+  number={1},
+  pages={122},
+  year={2022},
+  doi={10.1038/s41597-022-01238-0}
+}
+
+@article{Cai2023,
+  title={An Online Mammography Database with Biopsy Confirmed Types},
+  author={Cai, Hongmin and Wang, Jinhua and Dan, Tingting and Li, Jiao and Fan, Zhihao and Yi, Weiting and Cui, Chunyan and Jiang, Xinhua and Li, Li},
+  journal={Scientific Data},
+  volume={10},
+  number={1},
+  pages={123},
+  year={2023},
+  doi={10.1038/s41597-023-02025-1}
+}
+
+@article{Moreira2012,
+  title={{INbreast}: Toward a Full-field Digital Mammographic Database},
+  author={Moreira, In{\^e}s C. and Amaral, Igor and Domingues, In{\^e}s and Cardoso, Ant{\'o}nio and Cardoso, Maria Jo{\~a}o and Cardoso, Jaime S.},
+  journal={Academic Radiology},
+  volume={19},
+  number={2},
+  pages={236--248},
+  year={2012},
+  doi={10.1016/j.acra.2011.09.014}
+}
+
+@article{MaierHein2024,
+  title={Metrics reloaded: recommendations for image analysis validation},
+  author={Maier-Hein, Lena and Reinke, Annika and Godau, Patrick and others},
+  journal={Nature Methods},
+  volume={21},
+  number={2},
+  pages={195--212},
+  year={2024},
+  doi={10.1038/s41592-023-02151-z}
+}
+
+@article{Manolakis2025,
+  title={A Two-Stage Lightweight Deep Learning Framework for Mass Detection and Segmentation in Mammograms Using {YOLOv5} and Depthwise {SegNet}},
+  author={Manolakis, Dimitris and Bizopoulos, Paschalis and Lalas, Antonios and Votis, Konstantinos},
+  journal={Journal of Imaging Informatics in Medicine},
+  volume={38},
+  number={6},
+  pages={3852--3867},
+  year={2025},
+  doi={10.1007/s10278-025-01471-0}
+}
+
+@article{NguyenKT2026,
+  title={Lightweight Unsupervised Domain Adaptation Framework for Mass Detection in Mammography},
+  author={Nguyen, Khai-Thinh and Pham, Bach-Tung and Nguyen, Chanh-Nghiem and Shih, Huang-Chia and Le, Thi-Phuong and Wang, Jia-Ching},
+  journal={IEEE Access},
+  volume={14},
+  pages={121182--121194},
+  year={2026},
+  doi={10.1109/ACCESS.2026.3718017}
+}
+
+@misc{Kashiwada2025,
+  author={Kashiwada, Yuki and Takaya, Eichi and Hiroya, Mei and Matsuda, Nanako and Yashima, Takumi and Kobayashi, Tomoya and Tamiya, Gen and Ueda, Takuya},
+  title={{TOMPEI-CMMD} Dataset},
+  howpublished={The Cancer Imaging Archive},
+  year={2025},
+  doi={10.7937/WEZW-BH22}
+}
+
+
+% --- Entregable 3 v2 (21/11/2026): fuentes adicionales, BibTeX de doi.org, verificadas en Crossref el 21/11
+
+% Las marcadas [fuente no admitida de inicio: por presentar a Noel] son de editoriales fuera de la lista (decision del 15/11).
+
+@article{Shen2019, title={Deep Learning to Improve Breast Cancer Detection on Screening Mammography},
+  volume={9},
+  ISSN={2045-2322},
+  DOI={10.1038/s41598-019-48995-4},
+  number={1},
+  journal={Scientific Reports},
+  publisher={Springer Science and Business Media LLC},
+  author={Shen, Li and Margolies, Laurie R. and Rothstein, Joseph H. and Fluder, Eugene and McBride, Russell and Sieh, Weiva},
+  year={2019} }
+
+@article{Baccouche2021, title={Connected-UNets: a deep learning architecture for breast mass segmentation},
+  volume={7},
+  ISSN={2374-4677},
+  DOI={10.1038/s41523-021-00358-x},
+  number={1},
+  journal={npj Breast Cancer},
+  publisher={Springer Science and Business Media LLC},
+  author={Baccouche, Asma and Garcia-Zapirain, Begonya and Castillo Olea, Cristian and Elmaghraby, Adel S.},
+  year={2021} }
+
+@article{Isensee2021, title={nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation},
+  volume={18},
+  ISSN={1548-7105},
+  DOI={10.1038/s41592-020-01008-z},
+  number={2},
+  journal={Nature Methods},
+  publisher={Springer Science and Business Media LLC},
+  author={Isensee, Fabian and Jaeger, Paul F. and Kohl, Simon A. A. and Petersen, Jens and Maier-Hein, Klaus H.},
+  year={2021}, pages={203--211} }
+
+@article{Ma2024, title={Segment anything in medical images},
+  volume={15},
+  ISSN={2041-1723},
+  DOI={10.1038/s41467-024-44824-z},
+  number={1},
+  journal={Nature Communications},
+  publisher={Springer Science and Business Media LLC},
+  author={Ma, Jun and He, Yuting and Li, Feifei and Han, Lin and You, Chenyu and Wang, Bo},
+  year={2024} }
+
+@article{Agarwal2020, title={Deep learning for mass detection in Full Field Digital Mammograms},
+  volume={121},
+  ISSN={0010-4825},
+  DOI={10.1016/j.compbiomed.2020.103774},
+  journal={Computers in Biology and Medicine},
+  publisher={Elsevier BV},
+  author={Agarwal, Richa and Díaz, Oliver and Yap, Moi Hoon and Lladó, Xavier and Martí, Robert},
+  year={2020}, pages={103774} }
+
+@article{AlAntari2018, title={A fully integrated computer-aided diagnosis system for digital X-ray mammograms via deep learning detection, segmentation, and classification},
+  volume={117},
+  ISSN={1386-5056},
+  DOI={10.1016/j.ijmedinf.2018.06.003},
+  journal={International Journal of Medical Informatics},
+  publisher={Elsevier BV},
+  author={Al-antari, Mugahed A. and Al-masni, Mohammed A. and Choi, Mun-Taek and Han, Seung-Moo and Kim, Tae-Seong},
+  year={2018}, pages={44--54} }
+
+@article{Yan2021, title={Two-stage multi-scale breast mass segmentation for full mammogram analysis without user intervention},
+  volume={41},
+  ISSN={0208-5216},
+  DOI={10.1016/j.bbe.2021.03.005},
+  number={2},
+  journal={Biocybernetics and Biomedical Engineering},
+  publisher={Elsevier BV},
+  author={Yan, Yutong and Conze, Pierre-Henri and Quellec, Gwenolé and Lamard, Mathieu and Cochener, Beatrice and Coatrieux, Gouenou},
+  year={2021}, pages={746--757} }
+
+@article{Su2022, title={YOLO-LOGO: A transformer-based YOLO segmentation model for breast mass detection and segmentation in digital mammograms},
+  volume={221},
+  ISSN={0169-2607},
+  DOI={10.1016/j.cmpb.2022.106903},
+  journal={Computer Methods and Programs in Biomedicine},
+  publisher={Elsevier BV},
+  author={Su, Yongye and Liu, Qian and Xie, Wentao and Hu, Pingzhao},
+  year={2022}, pages={106903} }
+
+@article{WangXia2024, title={Weakly supervised image segmentation beyond tight bounding box annotations},
+  volume={169},
+  ISSN={0010-4825},
+  DOI={10.1016/j.compbiomed.2023.107913},
+  journal={Computers in Biology and Medicine},
+  publisher={Elsevier BV},
+  author={Wang, Juan and Xia, Bin},
+  year={2024}, pages={107913} }
+
+@article{Kervadec2019, title={Constrained-CNN losses for weakly supervised segmentation},
+  volume={54},
+  ISSN={1361-8415},
+  DOI={10.1016/j.media.2019.02.009},
+  journal={Medical Image Analysis},
+  publisher={Elsevier BV},
+  author={Kervadec, Hoel and Dolz, Jose and Tang, Meng and Granger, Eric and Boykov, Yuri and Ben Ayed, Ismail},
+  year={2019}, pages={88--99} }
+
+@article{LiAdaBN2018, title={Adaptive Batch Normalization for practical domain adaptation},
+  volume={80},
+  ISSN={0031-3203},
+  DOI={10.1016/j.patcog.2018.03.005},
+  journal={Pattern Recognition},
+  publisher={Elsevier BV},
+  author={Li, Yanghao and Wang, Naiyan and Shi, Jianping and Hou, Xiaodi and Liu, Jiaying},
+  year={2018}, pages={109--117} }
+
+@article{Oza2024, title={Evaluation of Normalization Algorithms for Breast Mammogram Mass Segmentation},
+  volume={235},
+  ISSN={1877-0509},
+  DOI={10.1016/j.procs.2024.04.236},
+  journal={Procedia Computer Science},
+  publisher={Elsevier BV},
+  author={UrviOza and Gohel, Bakul and Kumar, Pankaj},
+  year={2024},
+  pages={2508--2517} }
+
+@article{Betancourt2023, title={Transformer-based mass detection in digital mammograms},
+  volume={14},
+  ISSN={1868-5145},
+  DOI={10.1007/s12652-023-04517-9},
+  number={3},
+  journal={Journal of Ambient Intelligence and Humanized Computing},
+  publisher={Springer Science and Business Media LLC},
+  author={Betancourt Tarifa, Amparo S. and Marrocco, Claudio and Molinara, Mario and Tortorella, Francesco and Bria, Alessandro},
+  year={2023}, pages={2723--2737} }
+
+@article{ElBanby2024, title={Automated abnormalities detection in mammography using deep learning},
+  volume={10},
+  ISSN={2198-6053},
+  DOI={10.1007/s40747-024-01532-x},
+  number={5},
+  journal={Complex \& Intelligent Systems},
+  publisher={Springer Science and Business Media LLC},
+  author={El-Banby, Ghada M. and Salem, Nourhan S. and Tafweek, Eman A. and El-Azziz, Essam N. Abd},
+  year={2024}, pages={7279--7295} }
+
+@inbook{LinCOCO2014, title={Microsoft COCO: Common Objects in Context},
+  ISBN={9783319106021},
+  ISSN={1611-3349},
+  DOI={10.1007/978-3-319-10602-1_48},
+  booktitle={Computer Vision -- ECCV 2014},
+  publisher={Springer International Publishing},
+  author={Lin, Tsung-Yi and Maire, Michael and Belongie, Serge and Hays, James and Perona, Pietro and Ramanan, Deva and Dollár, Piotr and Zitnick, C. Lawrence},
+  year={2014},
+  pages={740--755} }
+
+@article{Ferreira2026, title={Pre-Processing Pipeline and Imaging Equipment Impact the Performance of CNN for Breast Cancer Detection in Mammograms: Evidence From CBIS-DDSM and VinDr-Mammo},
+  volume={14},
+  ISSN={2169-3536},
+  DOI={10.1109/access.2026.3693553},
+  journal={IEEE Access},
+  publisher={Institute of Electrical and Electronics Engineers (IEEE)},
+  author={Ferreira, Nickerson and Peres, André and Rennó-Costa, César and Moioli, Renan C.},
+  year={2026},
+  pages={75198--75208} }
+
+@inproceedings{Tian2021, title={BoxInst: High-Performance Instance Segmentation with Box Annotations},
+  DOI={10.1109/cvpr46437.2021.00540},
+  booktitle={2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  publisher={IEEE},
+  author={Tian, Zhi and Shen, Chunhua and Wang, Xinlong and Chen, Hao},
+  year={2021}, pages={5439--5448} }
+
+@inproceedings{Cheng2023, title={BoxTeacher: Exploring High-Quality Pseudo Labels for Weakly Supervised Instance Segmentation},
+  DOI={10.1109/cvpr52729.2023.00307},
+  booktitle={2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  publisher={IEEE},
+  author={Cheng, Tianheng and Wang, Xinggang and Chen, Shaoyu and Zhang, Qian and Liu, Wenyu},
+  year={2023}, pages={3145--3154} }
+
+@article{LiBox2Mask2024, title={Box2Mask: Box-Supervised Instance Segmentation via Level-Set Evolution},
+  volume={46},
+  ISSN={1939-3539},
+  DOI={10.1109/tpami.2024.3363054},
+  number={7},
+  journal={IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  publisher={Institute of Electrical and Electronics Engineers (IEEE)},
+  author={Li, Wentong and Liu, Wenyu and Zhu, Jianke and Cui, Miaomiao and Yu, Risheng and Hua, Xiansheng and Zhang, Lei},
+  year={2024}, pages={5157--5173} }
+
+@inproceedings{Mahani2022, title={Bounding Box Based Weakly Supervised Deep Convolutional Neural Network for Medical Image Segmentation Using an Uncertainty Guided and Spatially Constrained Loss},
+  DOI={10.1109/isbi52829.2022.9761558},
+  booktitle={2022 IEEE 19th International Symposium on Biomedical Imaging (ISBI)},
+  publisher={IEEE},
+  author={Mahani, Golnar K. and Li, Ruizhe and Evangelou, Nikolaos and Sotiropolous, Stamatios and Morgan, Paul S. and French, Andrew P. and Chen, Xin},
+  year={2022}, pages={1--5} }
+
+@inproceedings{Xiong2024, title={Semi- and Weakly-Supervised Learning for Mammogram Mass Segmentation with Limited Annotations},
+  DOI={10.1109/isbi56570.2024.10635566},
+  booktitle={2024 IEEE International Symposium on Biomedical Imaging (ISBI)},
+  publisher={IEEE},
+  author={Xiong, Xinyu and Wang, Churan and Li, Wenxue and Li, Guanbin},
+  year={2024}, pages={1--5} }
+
+@inproceedings{ZhaoSAM2024, title={Sam-Driven Weakly Supervised Nodule Segmentation with Uncertainty-Aware Cross Teaching},
+  DOI={10.1109/isbi56570.2024.10635682},
+  booktitle={2024 IEEE International Symposium on Biomedical Imaging (ISBI)},
+  publisher={IEEE},
+  author={Zhao, Xingyue and Li, Peiqi and Luo, Xiangde and Yang, Meng and Chang, Shi and Li, Zhongyu},
+  year={2024}, pages={1--5} }
+
+@article{Gaillochet2026, title={Prompt Learning With Bounding Box Constraints for Medical Image Segmentation},
+  volume={73},
+  ISSN={1558-2531},
+  DOI={10.1109/tbme.2025.3582749},
+  number={1},
+  journal={IEEE Transactions on Biomedical Engineering},
+  publisher={Institute of Electrical and Electronics Engineers (IEEE)},
+  author={Gaillochet, Mélanie and Noori, Mehrdad and Dastani, Sahar and Desrosiers, Christian and Lombaert, Hervé},
+  year={2026}, pages={359--368} }
+
+@inproceedings{ZhaoRTDETR2024, title={DETRs Beat YOLOs on Real-time Object Detection},
+  DOI={10.1109/cvpr52733.2024.01605},
+  booktitle={2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  publisher={IEEE},
+  author={Zhao, Yian and Lv, Wenyu and Xu, Shangliang and Wei, Jinman and Wang, Guanzhong and Dang, Qingqing and Liu, Yi and Chen, Jie},
+  year={2024}, pages={16965--16974} }
+
+@inproceedings{Redmon2016, title={You Only Look Once: Unified, Real-Time Object Detection},
+  DOI={10.1109/cvpr.2016.91},
+  booktitle={2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  publisher={IEEE},
+  author={Redmon, Joseph and Divvala, Santosh and Girshick, Ross and Farhadi, Ali},
+  year={2016}, pages={779--788} }
+
+@inproceedings{He2017, title={Mask R-CNN},
+  DOI={10.1109/iccv.2017.322},
+  booktitle={2017 IEEE International Conference on Computer Vision (ICCV)},
+  publisher={IEEE},
+  author={He, Kaiming and Gkioxari, Georgia and Dollar, Piotr and Girshick, Ross},
+  year={2017}, pages={2980--2988} }
+
+@article{Huttenlocher1993, title={Comparing images using the Hausdorff distance},
+  volume={15},
+  ISSN={0162-8828},
+  DOI={10.1109/34.232073},
+  number={9},
+  journal={IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  publisher={Institute of Electrical and Electronics Engineers (IEEE)},
+  author={Huttenlocher, D.P. and Klanderman, G.A. and Rucklidge, W.J.},
+  year={1993},
+  pages={850--863} }
+
+@article{Vicentini2026, title={Automated Segmentation of Mass Lesions in Mammography: Mask R-CNN Versus Classical Methods, Fuzzy Clustering and MedSAM},
+  volume={16},
+  ISSN={2075-4418},
+  DOI={10.3390/diagnostics16203289},
+  number={20},
+  journal={Diagnostics},
+  publisher={MDPI AG},
+  author={Vicentini, Marta and Oria, Martina and Raina, Eva and Durando, Manuela and Manzin, Alessandra},
+  year={2026}, pages={3289} }
+
+% [fuente no admitida de inicio: por presentar a Noel] (IOP)
+
+@article{Kallenberg2008, title={Computer-aided detection of masses in full-field digital mammography using screen-film mammograms for training},
+  volume={53},
+  ISSN={1361-6560},
+  DOI={10.1088/0031-9155/53/23/015},
+  number={23},
+  journal={Physics in Medicine and Biology},
+  publisher={IOP Publishing},
+  author={Kallenberg, Michiel and Karssemeijer, Nico},
+  year={2008}, pages={6879--6891} }
+
+% [fuente no admitida de inicio: por presentar a Noel] (MIT Press)
+
+@inbook{Platt2000, title={Probabilities for SV Machines},
+  ISBN={9780262283977},
+  DOI={10.7551/mitpress/1113.003.0008},
+  booktitle={Advances in Large-Margin Classifiers},
+  publisher={The MIT Press},
+  author={Platt, John C.},
+  year={2000}, pages={61--74} }
+
+% [fuente no admitida de inicio: por presentar a Noel] (ACM)
+
+@inproceedings{NiculescuMizil2005, series={ICML '05},
+  title={Predicting good probabilities with supervised learning},
+  DOI={10.1145/1102351.1102430},
+  booktitle={Proceedings of the 22nd international conference on Machine learning  - ICML '05},
+  publisher={ACM Press},
+  author={Niculescu-Mizil, Alexandru and Caruana, Rich},
+  year={2005},
+  pages={625--632},
+  collection={ICML '05} }
+
+% [fuente no admitida de inicio: por presentar a Noel] (ACM)
+
+@inproceedings{Caruana2004, series={ICML '04},
+  title={Ensemble selection from libraries of models},
+  DOI={10.1145/1015330.1015432},
+  booktitle={Twenty-first international conference on Machine learning  - ICML '04},
+  publisher={ACM Press},
+  author={Caruana, Rich and Niculescu-Mizil, Alexandru and Crew, Geoff and Ksikes, Alex},
+  year={2004},
+  pages={18},
+  collection={ICML '04} }
+
+% [fuente no admitida de inicio: por presentar a Noel] (IMS)
+
+@article{Efron1979, title={Bootstrap Methods: Another Look at the Jackknife},
+  volume={7},
+  ISSN={2168-8966},
+  DOI={10.1214/aos/1176344552},
+  number={1},
+  journal={The Annals of Statistics},
+  publisher={Institute of Mathematical Statistics},
+  author={Efron, B.},
+  year={1979}, pages={1--26} }
+
+% [fuente no admitida de inicio: por presentar a Noel] (Wiley/RSS)
+
+@article{FieldWelsh2007, title={Bootstrapping Clustered Data},
+  volume={69},
+  ISSN={1467-9868},
+  DOI={10.1111/j.1467-9868.2007.00593.x},
+  number={3},
+  journal={Journal of the Royal Statistical Society Series B: Statistical Methodology},
+  publisher={Oxford University Press (OUP)},
+  author={Field, C. A. and Welsh, A. H.},
+  year={2007}, pages={369--390} }
+
+% [fuente no admitida de inicio: por presentar a Noel] (Wiley/AAPM)
+
+@article{Chakraborty1989, title={Maximum likelihood analysis of free-response receiver operating characteristic (FROC) data},
+  volume={16},
+  ISSN={2473-4209},
+  DOI={10.1118/1.596358},
+  number={4},
+  journal={Medical Physics},
+  publisher={Wiley},
+  author={Chakraborty, Dev P.},
+  year={1989}, pages={561--568} }
+
+% [fuente no admitida de inicio: por presentar a Noel] (RSNA)
+
+@article{ChakrabortyWinter1990, title={Free-response methodology: alternate analysis and a new observer-performance experiment.},
+  volume={174},
+  ISSN={1527-1315},
+  DOI={10.1148/radiology.174.3.2305073},
+  number={3},
+  journal={Radiology},
+  publisher={Radiological Society of North America (RSNA)},
+  author={Chakraborty, D P and Winter, L H},
+  year={1990}, pages={873--881} }
+
+% [fuente no admitida de inicio: por presentar a Noel] (IOS Press/SAGE)
+
+@article{BiWang2022, title={Unsupervised domain adaptation with hyperbolic graph convolution network for segmentation of X-ray breast mass},
+  volume={42},
+  ISSN={1875-8967},
+  DOI={10.3233/jifs-202630},
+  number={6},
+  journal={Journal of Intelligent \& Fuzzy Systems},
+  publisher={SAGE Publications},
+  author={Bi, Kai and Wang, ShengSheng},
+  year={2022}, pages={4837--4850} }
+
+% [fuente no admitida de inicio: por presentar a Noel] (Wiley/ESA)
+
+@article{Dice1945, title={Measures of the Amount of Ecologic Association Between Species},
+  volume={26},
+  ISSN={1939-9170},
+  DOI={10.2307/1932409},
+  number={3},
+  journal={Ecology},
+  publisher={Wiley},
+  author={Dice, Lee R.},
+  year={1945}, pages={297--302} }
+
+% [fuente no admitida de inicio: por presentar a Noel] (PMLR, sin DOI; verificada en proceedings.mlr.press/v97/tan19a.html)
+
+@inproceedings{Tan2019,
+  title={{EfficientNet}: Rethinking Model Scaling for Convolutional Neural Networks},
+  author={Tan, Mingxing and Le, Quoc},
+  booktitle={Proceedings of the 36th International Conference on Machine Learning},
+  series={Proceedings of Machine Learning Research},
+  volume={97},
+  pages={6105--6114},
+  year={2019},
+  publisher={PMLR}
+}
+
+@inproceedings{Ravi2025,
+  title={{SAM} 2: Segment Anything in Images and Videos},
+  author={Ravi, Nikhila and Gabeur, Valentin and Hu, Yuan-Ting and Hu, Ronghang and Ryali, Chaitanya and Ma, Tengyu and Khedr, Haitham and R{\"a}dle, Roman and Rolland, Chloe and Gustafson, Laura and Mintun, Eric and Pan, Junting and Alwala, Kalyan Vasudev and Carion, Nicolas and Wu, Chao-Yuan and Girshick, Ross and Doll{\'a}r, Piotr and Feichtenhofer, Christoph},
+  booktitle={Proceedings of the International Conference on Learning Representations (ICLR)},
+  year={2025},
+  url={https://proceedings.iclr.cc/paper_files/paper/2025/hash/45c1f6a8cbf2da59ebf2c802b4f742cd-Abstract-Conference.html}
+}
+
+@inproceedings{Kuppers2020,
+  title={Multivariate Confidence Calibration for Object Detection},
+  author={K{\"u}ppers, Fabian and Kronenberger, Jan and Shantia, Amirhossein and Haselhoff, Anselm},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)},
+  year={2020},
+  url={https://openaccess.thecvf.com/content_CVPRW_2020/html/w20/Kuppers_Multivariate_Confidence_Calibration_for_Object_Detection_CVPRW_2020_paper.html}
+}
