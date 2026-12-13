@@ -1,15 +1,20 @@
-"""Huella de computo del sistema candidato real: E_V10 (10 Faster R-CNN) + c_saml (4 U-Net saml, TTA de 3 vistas) + reajuste de caja
-con el segmentador del campeon. Solo tiempo y memoria, solo imagenes `val_ext` de TOMPEI (las mismas 30 que `e3_huella.py`).
+"""Documento final: tiempo del reajuste de caja (seccion de huella computacional). Solo imagenes de validacion.
 
-Copia adaptada de `scripts/e3_huella.py` (que mide E_4 sin reajuste). Fases por mamografia:
+Mide la version de diez detectores, E_V10 (10 Faster R-CNN) + c_saml (4 U-Net, TTA de 3 vistas) + reajuste de caja con el
+segmentador de la cascada de referencia, sobre las mismas 30 imagenes `val_ext` de TOMPEI que `e3_huella.py`
+(que mide E_4 sin reajuste). Fases por mamografia:
   fase 1   : N detectores x 2 vistas (original + espejo, bf16) + Platt por miembro + WBF (CPU);
-  reajuste : `cascada_val.reajustar` tal como lo llama `evaluar_seg.py` (top-10 cajas fundidas -> ventana 768 del DICOM con contexto 3x ->
-             U-Net ConvNeXt-T del campeon con TTA de 3 vistas -> caja de mascara); incluye leer el DICOM y cortar ventanas;
-  fase 2   : por masa aceptada, 4 U-Net `saml` x 3 vistas (ventana 512 sintetica, como en e3).
-Total por mamografia = fase 1 + reajuste + k * fase 2, con k = detecciones fundidas y reajustadas con puntuacion >= umbral CBIS de E_V10.
+  reajuste : `cascada_val.reajustar` tal como lo llama `evaluar_seg.py` (top-10 cajas fundidas -> ventana 768 del DICOM con
+             contexto 3x, centro 512 = 2x la caja -> U-Net ConvNeXt-T con TTA de 3 vistas -> caja de mascara); incluye leer el
+             DICOM y cortar las ventanas;
+  fase 2   : por masa aceptada, 4 U-Net `saml` x 3 vistas (ventana 512 sintetica, como en e3_huella.py).
+El documento cita `gpu_s.reajuste_por_mamografia.mediana` (0,98 s) y `gpu_s.reajuste_solo_segmentador_GPU.mediana` (0,05 s) de
+exp067_n4_huella_ev10/huella.json. Es una medida de tiempo: al repetirla cambia con la carga de la maquina; el verificador
+compara la cifra del documento con el resultado guardado.
 
-    CUDA_VISIBLE_DEVICES=<g> PYTHONPATH=src:/home/pdjarrin/ProyectoIntegrador/TESIS/DETECTOR/src .venv/bin/python scripts/n4_huella_ev10.py \
-        --out <carpeta exp> 2> log.err
+    PYTHONPATH=src python scripts/documento/e3_huella_reajuste.py --gpu 1 --out <carpeta nueva>
+
+(Antes `scripts/n4_huella_ev10.py`, con los paquetes `massfeat` y `detmax`; solo cambian los nombres de modulo y las rutas.)
 """
 import argparse
 import json
@@ -19,8 +24,10 @@ from pathlib import Path
 
 import numpy as np
 
-EXP = Path("/home/pdjarrin/ProyectoIntegrador/BreastMassFeatureExtraction/outputs/experiments")
-CONGELADO = Path("/home/pdjarrin/ProyectoIntegrador/TESIS/AUTONOMO/estado/congelado.json")
+from pseudomass import rutas
+
+EXP = rutas.experimentos()
+CONGELADO = rutas.estado() / "congelado.json"
 VAL_EV10 = EXP / "exp057_prueba_unica_saml" / "val" / "ev10_cbis" / "evaluar_seg.json"  # solo los parametros de Platt (validacion)
 
 
@@ -36,17 +43,20 @@ def main():
     ap.add_argument("--calentamiento", type=int, default=3)
     ap.add_argument("--miembros", nargs="*", default=None, help="por defecto, los 10 de E_V10 en congelado.json")
     ap.add_argument("--saml", nargs="*", default=["saml_s1", "saml_s2", "saml_s3", "saml_s4"])
+    ap.add_argument("--gpu", type=int, default=None, help="GPU a usar (fija CUDA_VISIBLE_DEVICES); por defecto, la visible")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
+    if a.gpu is not None:
+        os.environ["CUDA_VISIBLE_DEVICES"] = str(a.gpu)
     import torch
 
-    from massfeat.autonomo import cascada_val as C
-    from massfeat.autonomo import evaluar_seg as S
-    from massfeat.autonomo import factores_digital as F
-    from massfeat.autonomo.externas import evaluar_campeon as EC
-    from massfeat.detection import seg_lab
-    from massfeat.detection import detector
-    from detmax import fuse
+    from pseudomass.deteccion import detector
+    from pseudomass.deteccion import factores_digital as F
+    from pseudomass.deteccion import wbf as fuse
+    from pseudomass.evaluacion import campeon as EC
+    from pseudomass.evaluacion import cascada_val as C
+    from pseudomass.evaluacion import evaluar_seg as S
+    from pseudomass.segmentacion import seg_lab
 
     cong = json.loads(CONGELADO.read_text())
     sha = cong["sha256"]
@@ -68,7 +78,7 @@ def main():
     segs = [S.cargar_modelo(EXP / "exp054_pseudo_sam" / n / "best.pt", dev) for n in a.saml]
     seg = S.conjunto(segs).eval()
     cv = EC.CascadaExterna(filas, EC.CACHE, json.loads(EC.ruta_rutas(EC.SALIDA).read_text()), device=dev)
-    campeon = cv.modelo  # U-Net ConvNeXt-T del campeon (reajuste de caja)
+    campeon = cv.modelo  # U-Net ConvNeXt-T de la cascada de referencia (reajuste de caja)
     npar = lambda ms: sum(sum(p.numel() for p in m.parameters()) for m in ms) / 1e6  # noqa: E731
     res["parametros_M"] = {"detector_uno": npar(dets[:1]), "detectores_total": npar(dets), "saml_uno": npar(segs[:1]), "saml_total": npar(segs),
                            "segmentador_campeon": npar([campeon])}

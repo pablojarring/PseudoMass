@@ -635,7 +635,7 @@ def inbreast() -> list[str]:
     return L + ["", f"Comparación con la literatura y qué es comparable: `docs/comparacion_literatura.md`. {MARCA_INB}", ""]
 
 # --- (8) R2: Dice de cascada segun el criterio de acierto y Tabla 2 completa ----------------------------
-R2D = EXP / "exp063_r2_dice_iou"  # `r2.json` (archivo/scripts/r2_dice_iou.sh + archivo/src/massfeat/autonomo/r2_dice_iou.py) y `tabla2.json` (archivo/scripts/r2_tabla2.py)
+R2D = EXP / "exp063_r2_dice_iou"  # `r2.json` (archivo/scripts/r2_dice_iou.sh + archivo/src/massfeat/autonomo/r2_dice_iou.py) y `tabla2.json` (archivo/scripts/r2_tabla2.py), en la etiqueta v2.0-final
 BASES_R2 = (("cbis", "CBIS val"), ("tompei", "TOMPEI val_ext"), ("cesm", "CDD-CESM val_ext"), ("inbreast", f"INbreast val_ext {MARCA_INB}"))
 CRIT_R2 = (("centro", "Centro (vigente)"), ("estricto_0.1", "IoU ≥ 0,1 (estricto)"), ("estricto_0.5", "IoU ≥ 0,5 (estricto)"))
 COTA_R2 = (("entre_0.1", "IoU ≥ 0,1 (cota: elige con la anotación)"), ("entre_0.5", "IoU ≥ 0,5 (cota: elige con la anotación)"))
@@ -662,7 +662,7 @@ def r2() -> list[str]:
     cab = ["| Base | Criterio de acierto | Campeón [IC 95 %] | Candidato [IC 95 %] | Dif. por masa [IC 95 %] | Dif. por paciente [IC 95 %] | Masas con acierto, campeón / candidato |",
            "|---|---|---|---|---|---|---|"]
     L = ["", "## 8. Dice de cascada según el criterio de acierto (R2)", "",
-         "Origen: `exp063_r2_dice_iou/r2.json` y `tabla2.json` (`archivo/scripts/r2_dice_iou.sh`, `archivo/src/massfeat/autonomo/r2_dice_iou.py`, `archivo/scripts/r2_tabla2.py`; análisis en `docs/historico/r2_dice_iou_tabla2.md`). "
+         "Origen: `exp063_r2_dice_iou/r2.json` y `tabla2.json` (`archivo/scripts/r2_dice_iou.sh`, `archivo/src/massfeat/autonomo/r2_dice_iou.py`, `archivo/scripts/r2_tabla2.py`, en la etiqueta `v2.0-final`; análisis en `docs/historico/r2_dice_iou_tabla2.md`). "
          "Solo validación (CBIS `val`, `val_ext` de las externas); descriptivo, no elige nada. Se mantiene la detección de mayor puntuación entre las que aciertan por centro (la que se segmenta) y la masa cuenta 0 si su IoU de caja "
          "con la anotada es menor que t (0,1 o 0,5); la fila «Centro» es el criterio vigente y reproduce `exp057` con diferencia 0. Las falsas alarmas no se penalizan. IC 95 % por bootstrap de pacientes † "
          "(10.000 réplicas, semilla 0); la diferencia candidato − campeón es pareada por masa y por paciente (media de las medias por paciente). Campeón con su segmentador y candidato = E_V10 + `c_saml`. "

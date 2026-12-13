@@ -1,7 +1,7 @@
 # Documento final (12/12/2026)
 
 `latex/main.tex` y `latex/main.pdf` son el documento final de la tesis. Parte de la versión 3 del entregable 3
-(`entregables/entregable3/`) con los cambios de `EntregableFinal/registro_cambios.md` (fuera del repositorio):
+(`entregables/entregable3/` en la etiqueta `v1.0-tesis`) con los cambios de `EntregableFinal/registro_cambios.md` (fuera del repositorio):
 
 - cascada de referencia descrita tal como es (dos de sus doce detectores usaron cajas de VinDr-Mammo);
 - ventana de la Fase 2 de 2 veces la caja (no 3), reajuste de cajas descrito y Platt con logit;

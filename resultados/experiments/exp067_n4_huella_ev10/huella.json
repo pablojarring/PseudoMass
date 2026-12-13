@@ -1,0 +1,113 @@
+{
+ "gpu": "NVIDIA H200",
+ "miembros": [
+  "exp017_g2_05_5a29ab1d",
+  "exp017_g3_07_db1f1c00",
+  "exp022_top3_s2",
+  "exp022_top3_s3",
+  "exp042_vd_cut_s11",
+  "exp042_vd_cut_s12",
+  "exp042_vd_cut_s13",
+  "exp042_vd_top3_s4",
+  "exp042_vd_top3_s5",
+  "exp042_vd_top3_s6"
+ ],
+ "saml": [
+  "saml_s1",
+  "saml_s2",
+  "saml_s3",
+  "saml_s4"
+ ],
+ "umbral_cbis_ev10": 0.12338901311159134,
+ "platt_de_validacion": true,
+ "parametros_M": {
+  "detector_uno": 44.804169,
+  "detectores_total": 448.04169,
+  "saml_uno": 31.216001,
+  "saml_total": 124.864004,
+  "segmentador_campeon": 31.925681,
+  "sistema_total": 604.8313750000001
+ },
+ "gpu_s": {
+  "fase1_por_mamografia": {
+   "mediana": 0.5269034928642213,
+   "p90": 0.5458208730444312,
+   "media": 0.5315641653724015,
+   "max": 0.5778554482385516,
+   "n": 30
+  },
+  "reajuste_por_mamografia": {
+   "mediana": 0.9843133026733994,
+   "p90": 1.1081383983604611,
+   "media": 0.9902697149974604,
+   "max": 1.2770241424441338,
+   "n": 30
+  },
+  "reajuste_solo_segmentador_GPU": {
+   "mediana": 0.048488456290215254,
+   "p90": 0.050012897327542306,
+   "media": 0.051029890527327856,
+   "max": 0.11350126657634974,
+   "n": 30
+  },
+  "fase2_por_masa": {
+   "mediana": 0.12833776092156768,
+   "p90": 0.15052218567579986,
+   "media": 0.13463209588080643,
+   "max": 0.20138463098555803,
+   "n": 30
+  },
+  "total_por_mamografia_con_k_masas": {
+   "mediana": 1.7562400354072452,
+   "p90": 2.0576236119959503,
+   "media": 1.791343178305154,
+   "max": 2.1978144529275596,
+   "n": 30
+  },
+  "total_por_mamografia_con_1_masa": {
+   "mediana": 1.63477523624897,
+   "p90": 1.8098722667433322,
+   "media": 1.6501716412914296,
+   "max": 1.9143839166499674,
+   "n": 30
+  }
+ },
+ "masas_aceptadas_por_mamografia": {
+  "media": 2.1,
+  "mediana": 2.0,
+  "max": 5
+ },
+ "pico_memoria_gpu_GB": {
+  "fase1_y_reajuste_GB": 4.78719232,
+  "fase2_GB": 3.759391232,
+  "maximo_allocated_GB": 4.78719232,
+  "reservada_GB": 5.639241728
+ },
+ "n_imagenes_gpu": 30,
+ "calentamiento": 3,
+ "cpu8_fp32_s": {
+  "n_imagenes": 5,
+  "nota": "sin calentamiento; ventanas del reajuste preparadas por hasta 16 procesos",
+  "fase1_por_mamografia": {
+   "mediana": 41.4539854824543,
+   "p90": 58.45757474321872,
+   "media": 47.289808093756434,
+   "max": 60.18088007811457,
+   "n": 5
+  },
+  "reajuste_por_mamografia": {
+   "mediana": 8.179959434084594,
+   "p90": 9.048119335994125,
+   "media": 7.988613658957183,
+   "max": 9.594287004321814,
+   "n": 5
+  },
+  "fase2_por_masa": {
+   "mediana": 1.8004805725067854,
+   "p90": 2.0821812592446802,
+   "media": 1.7976279228925705,
+   "max": 2.263420045375824,
+   "n": 5
+  }
+ }
+}

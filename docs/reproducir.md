@@ -26,7 +26,7 @@ El guion hace tres cosas:
 3. Lista las cifras que no puede comprobar: parámetros de entrenamiento, tamaños de imagen y cifras de otros trabajos.
 
 Por defecto lee el documento final, `entregables/final/latex/main.tex` (13/12/2026), donde todas las frases coinciden. Cualquier
-diferencia es un error y el guion termina con código 1. La versión 3 (`entregables/entregable3/latex/main.tex`) tenía cinco erratas
+diferencia es un error y el guion termina con código 1. La versión 3 (`entregables/entregable3/latex/main.tex`, en la etiqueta `v1.0-tesis`) tenía cinco erratas
 que el documento final corrige; el guion aún las reconoce y dice el valor correcto.
 
 ## 2. Entorno y datos
@@ -185,6 +185,7 @@ Las salidas son carpetas de `outputs/experiments/`. Su copia reducida está en `
 | Tabla VII, reparto entre fases | `apertura_prueba.sh` | `exp064_e4_saml/{test,inbreast/test}/tabla.json`, `diferencias` |
 | Tabla VIII, sistema completo | `apertura_prueba.sh` y `e3_dice_condicionado.py` (HD95) | los mismos archivos |
 | Tabla IX, huella computacional | `scripts/documento/e3_huella.py` | `exp064_e4_saml/huella.json` |
+| Tiempo del reajuste de caja (texto de la huella) | `scripts/documento/e3_huella_reajuste.py` | `exp067_n4_huella_ev10/huella.json` |
 | Fig. 1 y 4-5 (`crossdataset`, `froc`, `baselines`) | `scripts/documento/e3_figuras_test.py` | desde las salidas guardadas |
 | Fig. 2 (`overview`) | `scripts/documento/e3_figura_resumen.py` | |
 | Fig. 3 y 6 (`workflow`, `differences`) | `scripts/documento/e3_figuras2.py` | |
@@ -219,11 +220,12 @@ Ejecutado el 12/12/2026 con el código de este repositorio, en una carpeta apart
 | Parte | Resultado |
 |---|---|
 | Nivel A, desde un clon nuevo y un entorno recién instalado | 2.776 cifras recalculadas, ninguna distinta; 121 de 126 frases coinciden y las otras 5 son las erratas conocidas de la versión 3 |
-| Nivel A sobre el documento final (13/12) | 2.776 cifras, ninguna distinta; 154 de 154 frases y filas coinciden |
+| Nivel A sobre el documento final (13/12) | 2.776 cifras, ninguna distinta; 156 de 156 frases y filas coinciden |
+| Tiempo del reajuste de caja, con el guion pasado al paquete actual (`e3_huella_reajuste.py`, 13/12) | corre de principio a fin; con el servidor cargado midió 0,75 s por mamografía, 0,07 s de ellos de red, frente a los 0,98 s y 0,05 s guardados (es una medida de tiempo: depende de la carga) |
 | Preparación de datos, desde las bases originales | 18.363 archivos idénticos |
 | Las siete figuras del documento | idénticas píxel a píxel |
 | Figuras del documento final (13/12) | `workflow`, `overview`, `froc_test` y `crossdataset_test` cambian solo en los rótulos corregidos; `differences` y `baselines_test`, idénticas |
-| PDF del documento, compilado desde el clon | 16 páginas, sin errores |
+| PDF de la versión 3, compilado desde el clon | 16 páginas, sin errores |
 | PDF del documento final | 18 páginas, sin errores ni referencias sin resolver |
 | Fusión de la línea base, en validación | 188 predicciones idénticas |
 | Estudio `umbral`, completo | archivos idénticos |

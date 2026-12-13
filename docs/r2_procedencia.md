@@ -79,7 +79,7 @@ código en `/home/pdjarrin/ProyectoIntegrador/TESIS/DESCRIPCION_TOMPEI/desc_tomp
   `ev10_propio/tompei` (0,1847), calculado igualmente en `val_ext`.
 - Los pesos de `c_saml` (`exp054_pseudo_sam/saml_s1..s4/best.pt`) se escribieron el 14/11 entre 22:57 y 23:23, **antes** de `exp056` (15/11 19:30-19:41); los del campeón y de E_V10 son anteriores todavía. `saml_s5` y `saml_s6`
   (16/11 08:44-08:47) son posteriores pero no están en `congelado.json`.
-- Lo único de `exp056` que reutilizó el trabajo posterior es la tabla `tabla_tompei.csv`, y solo sus filas `val_ext` (R1, `archivo/scripts/r1_equipo_densidad.py:216`; `docs/historico/r1_equipo_densidad.md:46`).
+- Lo único de `exp056` que reutilizó el trabajo posterior es la tabla `tabla_tompei.csv`, y solo sus filas `val_ext` (R1, `archivo/scripts/r1_equipo_densidad.py:216` en la etiqueta `v2.0-final`; `docs/historico/r1_equipo_densidad.md:46`).
 
 **Qué dice `REGLAS.md`** (`TESIS/AUTONOMO/REGLAS.md`, líneas 6-8 y 27-28). La regla 1 prohíbe calcular métricas sobre `role == "test"` de CBIS; la regla 2 declara `test_ext` "bloqueada, misma regla". El alcance dice que la
 descripción está fuera de la tesis (confirmado 15/11). `exp056` no calculó métricas sobre `test_ext`, pero **sí leyó imágenes, máscaras y etiquetas de `test_ext` para entrenar**, y la regla 2, leída de forma estricta ("bloqueada"),

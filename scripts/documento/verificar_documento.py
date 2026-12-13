@@ -386,6 +386,12 @@ def esperado() -> list[tuple[str, str, str]]:
     g1, g2 = H["fase1_gpu_s_por_mamografia_4det"], H["fase2_gpu_s_por_masa"]
     anadir("Huella", f"{E4}/huella.json", f"Phase 1 takes {g1:.2f} s per mammogram and Phase 2 {g2:.2f} s per detected mass, so a mammogram with one mass is processed in about {g1 + g2:.2f} s with a peak memory of {H['pico_memoria_gpu_GB']:.1f} GB",
            f"about {4 * round(np.mean(mins)) / 60:.1f} GPU hours for the detectors, {sum(mu) / 60:.0f} hours for the segmenters")
+    # Reajuste de caja, medido aparte (scripts/documento/e3_huella_reajuste.py) sobre la version de diez detectores
+    Hr = leer("exp067_n4_huella_ev10/huella.json")
+    rg = Hr["gpu_s"]
+    anadir("Huella", "exp067_n4_huella_ev10/huella.json",
+           ("on the ten-detector version" if len(Hr["miembros"]) == 10 else f"EL REAJUSTE SE MIDIO CON {len(Hr['miembros'])} DETECTORES, NO CON DIEZ"),
+           f"it took a median of {rg['reajuste_por_mamografia']['mediana']:.2f} s per mammogram, of which only {rg['reajuste_solo_segmentador_GPU']['mediana']:.2f} s was network time")
     return e
 
 

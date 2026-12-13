@@ -161,6 +161,9 @@ Los YAML de `configs/experiments/` no cambiaron de sitio.
 
 ## Movido al archivo (76)
 
+El 13/12/2026 la carpeta `archivo/` salió de `main`, porque nada del documento final depende de ella. Sigue en la
+etiqueta `v2.0-final` (`git show v2.0-final:archivo/README.md`), y cada archivo está en su sitio original en `v1.0-tesis`.
+
 | Antes | Ahora |
 |---|---|
 | `.gitignore` | `archivo/gitignore_massfeat` |

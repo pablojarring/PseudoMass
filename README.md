@@ -7,7 +7,7 @@ sola masa digital a mano.
 
 Tesis de pregrado de **Pablo Jarrín**, Ingeniería en Ciencias de la Computación, Universidad San Francisco de Quito
 (USFQ), 2026. Tutor: Noel Pérez Pérez. El documento final está en
-[`entregables/final/latex/main.pdf`](entregables/final/latex/main.pdf) (la versión anterior, en `entregables/entregable3/`).
+[`entregables/final/latex/main.pdf`](entregables/final/latex/main.pdf) (la versión anterior, la del entregable 3, está en la etiqueta `v1.0-tesis`).
 
 ## El sistema
 
@@ -57,7 +57,8 @@ scripts/sistema/e4_saml_val.sh         # evaluación en validación
 ```
 
 El entorno, la descarga de cada base y de dónde sale cada tabla y figura están en
-[`docs/reproducir.md`](docs/reproducir.md).
+[`docs/reproducir.md`](docs/reproducir.md). Los estudios que justifican cada decisión de diseño se lanzan con `scripts/estudios/ablaciones.sh`, y
+[`docs/experimentos.md`](docs/experimentos.md) lista todos los experimentos, elegidos o no, con su configuración y su resultado.
 
 ## Estructura
 
@@ -72,7 +73,7 @@ src/pseudomass/         el paquete
 ├── evaluacion/           evaluar el sistema (evaluar_seg.py), métricas, intervalos y las guardas de la prueba
 ├── estudios/             experimentos que justifican decisiones de diseño
 └── caracteristicas/      codificador de Mammo-CLIP
-configs/experiments/    un YAML por entrenamiento; los 4 detectores finales están en exp042_det_digital/
+configs/experiments/    un YAML por entrenamiento, elegido o no (catálogo en docs/experimentos.md); los 4 detectores finales están en exp042_det_digital/
 scripts/
 ├── sistema/              preparar datos, entrenar, evaluar y la apertura de la prueba
 ├── linea_base/           entrenar la línea base
@@ -82,12 +83,13 @@ scripts/
 resultados/             resultados por masa, en validación y prueba, que sostienen cada cifra (4,5 MB)
 tests/                  pruebas (pytest)
 docs/                   métodos, resultados, protocolo de la prueba y guía de reproducción; `historico/` son notas de trabajo
-entregables/            el documento (LaTeX, PDF y Word)
-archivo/                experimentos descartados, sin uso en el código actual
+entregables/final/      el documento final (LaTeX y PDF)
 ```
 
-El documento cita algunos archivos con los nombres de antes de ordenar el código (`massfeat`, `detmax`). Su equivalencia
-está en [`docs/mapa_nombres.md`](docs/mapa_nombres.md), y la versión que se entregó es la etiqueta `v1.0-tesis`.
+`main` contiene solo el código que reproduce el documento final. El código de los experimentos descartados y la versión 3
+del documento siguen en las etiquetas `v1.0-tesis` (en su sitio original) y `v2.0-final` (carpeta `archivo/`). Las notas
+antiguas citan archivos con los nombres de antes de ordenar el código (`massfeat`, `detmax`); su equivalencia está en
+[`docs/mapa_nombres.md`](docs/mapa_nombres.md).
 
 ## Datos
 
