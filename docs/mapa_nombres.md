@@ -163,6 +163,9 @@ Los YAML de `configs/experiments/` no cambiaron de sitio.
 
 El 13/12/2026 la carpeta `archivo/` salió de `main`, porque nada del documento final depende de ella. Sigue en la
 etiqueta `v2.0-final` (`git show v2.0-final:archivo/README.md`), y cada archivo está en su sitio original en `v1.0-tesis`.
+Sus módulos de `src/` (los de `massfeat/autonomo`, `massfeat/detection`, `massfeat/features` y `detmax` de esta tabla) y sus
+pruebas volvieron a `main` el mismo día, con los imports del paquete actual: están en `src/pseudomass/descartados/`
+(`autonomo/`, `deteccion/` y `caracteristicas/`) y en `tests/descartados/`.
 
 | Antes | Ahora |
 |---|---|

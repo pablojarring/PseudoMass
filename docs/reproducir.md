@@ -221,6 +221,7 @@ Ejecutado el 12/12/2026 con el código de este repositorio, en una carpeta apart
 |---|---|
 | Nivel A, desde un clon nuevo y un entorno recién instalado | 2.776 cifras recalculadas, ninguna distinta; 121 de 126 frases coinciden y las otras 5 son las erratas conocidas de la versión 3 |
 | Nivel A sobre el documento final (13/12) | 2.776 cifras, ninguna distinta; 156 de 156 frases y filas coinciden |
+| Métodos descartados pasados al paquete actual (`src/pseudomass/descartados/`, 13/12) | los 26 módulos importan y cada nombre que importan existe; sus 35 pruebas pasan |
 | Tiempo del reajuste de caja, con el guion pasado al paquete actual (`e3_huella_reajuste.py`, 13/12) | corre de principio a fin; con el servidor cargado midió 0,75 s por mamografía, 0,07 s de ellos de red, frente a los 0,98 s y 0,05 s guardados (es una medida de tiempo: depende de la carga) |
 | Preparación de datos, desde las bases originales | 18.363 archivos idénticos |
 | Las siete figuras del documento | idénticas píxel a píxel |

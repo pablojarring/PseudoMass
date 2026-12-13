@@ -72,7 +72,8 @@ src/pseudomass/         el paquete
 ├── segmentacion/         Fase 2: pseudo-máscaras (pseudo_sam.py) y entrenar la U-Net (entrenar_seg.py)
 ├── evaluacion/           evaluar el sistema (evaluar_seg.py), métricas, intervalos y las guardas de la prueba
 ├── estudios/             experimentos que justifican decisiones de diseño
-└── caracteristicas/      codificador de Mammo-CLIP
+├── caracteristicas/      codificador de Mammo-CLIP
+└── descartados/          métodos que se probaron y no se adoptaron (ver su README.md)
 configs/experiments/    un YAML por entrenamiento, elegido o no (catálogo en docs/experimentos.md); los 4 detectores finales están en exp042_det_digital/
 scripts/
 ├── sistema/              preparar datos, entrenar, evaluar y la apertura de la prueba
@@ -86,10 +87,11 @@ docs/                   métodos, resultados, protocolo de la prueba y guía de 
 entregables/final/      el documento final (LaTeX y PDF)
 ```
 
-`main` contiene solo el código que reproduce el documento final. El código de los experimentos descartados y la versión 3
-del documento siguen en las etiquetas `v1.0-tesis` (en su sitio original) y `v2.0-final` (carpeta `archivo/`). Las notas
-antiguas citan archivos con los nombres de antes de ordenar el código (`massfeat`, `detmax`); su equivalencia está en
-[`docs/mapa_nombres.md`](docs/mapa_nombres.md).
+`main` contiene el código que reproduce el documento final y, aparte, en `src/pseudomass/descartados/`, los métodos que se
+probaron y no se adoptaron, con lo que probaba cada uno y qué pasó. Nada del documento final depende de esa carpeta. Los
+guiones de análisis intermedios y la versión 3 del documento siguen en las etiquetas `v1.0-tesis` (en su sitio original) y
+`v2.0-final` (carpeta `archivo/`). Las notas antiguas citan archivos con los nombres de antes de ordenar el código
+(`massfeat`, `detmax`); su equivalencia está en [`docs/mapa_nombres.md`](docs/mapa_nombres.md).
 
 ## Datos
 

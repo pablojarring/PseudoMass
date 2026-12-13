@@ -114,10 +114,15 @@ como registro:
 | `exp007_embedding_dinov2_pooling` | Cómo agrupar el embedding de DINOv2 |
 | `exp008_atributos_dinov2` | Ajustar DINOv2 para que conserve forma y margen |
 
-El código de estos experimentos (paquete `massfeat`) no está en `main`. Está en la etiqueta `v1.0-tesis`, en su sitio
-original, y en la carpeta `archivo/` de la etiqueta `v2.0-final`:
+exp001, exp006 y exp007 se ejecutan con `pseudomass families-run <yaml>` (`src/pseudomass/evaluacion/families.py` y
+`src/pseudomass/caracteristicas/`). El ajuste de DINOv2 (exp008) y el análisis de su techo (exp019) están en
+[`src/pseudomass/descartados/caracteristicas/`](../src/pseudomass/descartados/caracteristicas/).
 
-```bash
-git show v2.0-final:archivo/README.md
-git checkout v1.0-tesis
-```
+## 6. Métodos que se probaron y no se adoptaron
+
+Además de las variantes de las secciones anteriores, durante la tesis se probaron métodos completos que no entraron en el
+sistema. Algunos ejemplos: un filtro de falsos positivos, la reproducción de MassSeg-Framework con nuestra partición,
+oráculos de la cascada, el reordenamiento por dos vistas, la búsqueda evolutiva del conjunto, un umbral con garantía
+conforme, la fusión de máscaras duplicadas y el segmentador usado como detector. Su código está en
+[`src/pseudomass/descartados/`](../src/pseudomass/descartados/). Su
+[`README.md`](../src/pseudomass/descartados/README.md) dice qué probaba cada uno, qué pasó y con qué datos se midió.
