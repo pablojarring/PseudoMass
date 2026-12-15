@@ -84,6 +84,10 @@ ultralytics() {
   $PYY -m pseudomass.estudios.ultra_digital importar --out $DET    # los cuatro de solo pelicula son los de la linea base
   $PYY -m pseudomass.estudios.ultra_digital predecir yolo11l_vd_s0 yolo11l_vd_s1 yolo11x_vd_s0 rtdetr_x_vd_s0 --out $DET --gpu $(gpu_libre)
   $PYY -m pseudomass.estudios.ultra_digital tabla --out $DET --gpu $(gpu_libre)
+  # los cuatro de Ultralytics, con y sin cajas digitales, sumados a los diez Faster R-CNN (fila "Tamano del conjunto" de la Tabla 2)
+  local d=${E10// /,} v=ultra_yolo11l_vd_s0,ultra_yolo11l_vd_s1,ultra_yolo11x_vd_s0,ultra_rtdetr_x_vd_s0 p=ultra_yolo11l_s0,ultra_yolo11l_s1,ultra_yolo11x_s0,ultra_rtdetr_x_s0
+  [ -f $DET/conjuntos.json ] || $PY -m pseudomass.deteccion.factores_digital conjuntos --out $DET --gpu $(gpu_libre) \
+    --conjunto E_V10=$d H14=$d,$v H14p=$d,$p U4V=$v U4P=$p
 }
 
 dominio() {

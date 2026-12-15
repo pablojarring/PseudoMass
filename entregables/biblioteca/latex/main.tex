@@ -1,0 +1,250 @@
+% ============================================================================
+% TRABAJO DE FIN DE CARRERA - FORMATO DE BIBLIOTECA USFQ (pregrado), EN ESPANOL
+%
+% Contenido: el documento final del 13/12/2026 (EntregableFinal/latex/main.tex,
+% articulo IEEE en ingles; etiqueta v2.2-final del repositorio PseudoMass),
+% traducido al espanol el 14/12/2026 y redactado para un lector sin contexto
+% del proyecto. Ninguna cifra ni conclusion cambia; solo se explican los
+% terminos y se nombran las secciones en lugar de numerarlas.
+%
+% Forma, segun guia-biblioteca-pregrado.docx:
+%   - A4, Times 12 pt, doble espacio, margenes de 2,54 cm, una columna.
+%   - Numero de pagina arriba a la derecha en todas las paginas salvo la portada.
+%   - Paginas preliminares: portada, hoja de calificacion, derechos de autor,
+%     aclaracion para publicacion, agradecimientos (agradecimientos.tex),
+%     resumen y palabras clave, abstract y key words, tabla de contenido,
+%     indice de tablas e indice de figuras.
+%   - Titulos: nivel 1 centrado, negrita, mayusculas; nivel 2 a la izquierda,
+%     negrita; nivel 3 con sangria, negrita y terminado en punto; nivel 5 (los
+%     encabezados en cursiva del texto) con sangria, cursiva y punto.
+%   - Citas y referencias en APA 7 (biblatex-apa, biber). Las referencias
+%     estan en biblio_apa.bib, validadas contra Crossref, DataCite y las
+%     paginas de cada editor el 14/12/2026.
+%
+% Datos de portada: datos.tex. Agradecimientos: agradecimientos.tex.
+% Cuerpo: capitulos/*.tex. Figuras: images/ (generadas en espanol con
+% ../figuras_es/generar_figuras_es.sh a partir de los guiones del repositorio).
+% Compilar: sh ../compilar.sh (Docker) o en Overleaf con pdfLaTeX + Biber.
+% ============================================================================
+\documentclass[12pt,a4paper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}                 % Times
+\usepackage[english,spanish,es-tabla,es-noshorthands,es-nolists,es-nodecimaldot,es-nosectiondot]{babel}
+\usepackage[a4paper,margin=2.54cm,headheight=15pt,headsep=0.8cm]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{multirow, array, makecell}
+\usepackage[figuresright]{rotating}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=5pt]{caption}
+\usepackage{csquotes}
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{biblio_apa.bib}
+\usepackage[hidelinks]{hyperref}
+
+% Lo que va dentro de \pendiente{...} sale en rojo (falta completarlo).
+\newcommand{\pendiente}[1]{\textcolor{red}{#1}}
+\input{datos}   % portada, hoja de calificacion y derechos de autor: se editan en datos.tex
+
+\hypersetup{pdftitle={\Titulo},pdfauthor={\Estudiante}}
+
+% Pagina: numero arriba a la derecha, sin lineas.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% Texto a doble espacio, sangria de parrafo de 1,27 cm.
+\doublespacing
+\setlength{\parindent}{1.27cm}
+\raggedbottom
+\emergencystretch=2em
+\urlstyle{same}
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+% Niveles de titulo de la guia USFQ (sin numeracion).
+\makeatletter
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+% Nivel 1: centrado, negrita, todo en mayusculas, 12 pt.
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.5ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\centering\normalfont\normalsize\bfseries\MakeUppercase}}
+% Nivel 2: a la izquierda, negrita, mayuscula inicial, 12 pt.
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2ex \@plus -.5ex \@minus -.2ex}{1ex \@plus .2ex}%
+  {\raggedright\normalfont\normalsize\bfseries}}
+% Nivel 3: con sangria, negrita, en la misma linea del parrafo, terminado en punto.
+\newcommand\usfq@nivelTres{\@startsection{subsubsection}{3}{\parindent}%
+  {1.5ex \@plus .5ex \@minus .2ex}{-0.5em}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection[1]{\usfq@nivelTres{#1.}}
+% Nivel 5: con sangria, cursiva, en la misma linea del parrafo, terminado en punto.
+\newcommand{\nivelcinco}[1]{\textit{#1.}\space}
+% Tabla de contenido e indices con puntos guia.
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{0em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.27cm}{0em}}
+\renewcommand*\l@figure{\@dottedtocline{1}{0em}{5.2em}}
+\let\l@table\l@figure
+\makeatother
+\DeclareCaptionListFormat{tabla}{Tabla~#2.}
+\DeclareCaptionListFormat{figura}{Figura~#2.}
+\captionsetup[table]{listformat=tabla}
+\captionsetup[figure]{listformat=figura}
+
+% Nombres de las paginas preliminares, como en la plantilla.
+\addto\captionsspanish{%
+  \renewcommand\contentsname{Tabla de contenido}%
+  \renewcommand\listtablename{Índice de tablas}%
+  \renewcommand\listfigurename{Índice de figuras}%
+  \renewcommand\figurename{Figura}%
+  \renewcommand\tablename{Tabla}}
+
+% Referencia a una seccion por su nombre (los titulos no llevan numero).
+\newcommand{\secref}[1]{\emph{\nameref{#1}}}
+
+% Tablas: si una tabla es mas ancha que el texto, se reduce hasta caber.
+\newsavebox{\usfqtabla}
+\newcommand{\ajustar}[1]{\sbox{\usfqtabla}{#1}\typeout{AJUSTAR \the\wd\usfqtabla\space de \the\textwidth}%
+  \ifdim\wd\usfqtabla>\textwidth\resizebox{\textwidth}{!}{\usebox{\usfqtabla}}\else\usebox{\usfqtabla}\fi}
+
+% Signo menos tipografico fuera del modo matematico.
+\newcommand{\menos}{$-$}
+
+\hyphenation{mamo-gra-fía mamo-gra-fías seg-men-ta-dor seg-men-ta-do-res pseudo-más-ca-ras de-tec-to-res}
+
+\begin{document}
+
+% =================================================================== PORTADA
+\thispagestyle{empty}
+{\singlespacing\centering
+\vspace*{0pt}
+{\fontsize{18}{22}\selectfont\bfseries UNIVERSIDAD SAN FRANCISCO DE QUITO USFQ\par}
+\vspace{0.6cm}
+{\fontsize{14}{17}\selectfont\bfseries \Colegio\par}
+\vfill
+{\fontsize{16}{20}\selectfont\bfseries \Titulo\par}
+\vfill
+{\fontsize{18}{22}\selectfont\bfseries \Estudiante\par}
+\vspace{1.2cm}
+{\fontsize{16}{20}\selectfont\bfseries \Carrera\par}
+\vfill
+{\fontsize{14}{18}\selectfont Trabajo de fin de carrera presentado como requisito\\
+para la obtención del título de\\
+\TituloAcademico\par}
+\vfill
+{\normalsize Quito, \Fecha\par}
+}
+\clearpage
+
+% ======================================================= HOJA DE CALIFICACION
+\begin{center}
+\singlespacing
+{\fontsize{18}{22}\selectfont\bfseries Universidad San Francisco de Quito USFQ\par}
+\vspace{0.4cm}
+{\fontsize{14}{17}\selectfont\bfseries \Colegio\par}
+\vspace{2cm}
+{\fontsize{14}{17}\selectfont\bfseries HOJA DE CALIFICACIÓN\\ DE TRABAJO DE FIN DE CARRERA\par}
+\vspace{2cm}
+{\fontsize{14}{17}\selectfont\bfseries \Titulo\par}
+\vspace{1.5cm}
+{\fontsize{14}{17}\selectfont \Estudiante\par}
+\end{center}
+\vspace{4cm}
+\noindent{\bfseries Nombre del profesor, Título académico}\hfill \Profesor
+\vfill
+\begin{center}
+Quito, \Fecha
+\end{center}
+\clearpage
+
+% ========================================================== DERECHOS DE AUTOR
+\section*{\textcopyright{} Derechos de autor}
+Por medio del presente documento certifico que he leído todas las Políticas y Manuales de la Universidad San Francisco de Quito USFQ, incluyendo la Política de Propiedad Intelectual USFQ, y estoy de acuerdo con su contenido, por lo que los derechos de propiedad intelectual del presente trabajo quedan sujetos a lo dispuesto en esas Políticas.
+
+Asimismo, autorizo a la USFQ para que realice la digitalización y publicación de este trabajo en el repositorio virtual, de conformidad a lo dispuesto en la Ley Orgánica de Educación Superior del Ecuador.
+
+\vspace{2cm}
+\noindent\begin{tabular}{@{}p{5cm}l@{}}
+Nombres y apellidos: & \Estudiante \\[0.6cm]
+Código: & \Codigo \\[0.6cm]
+Cédula de identidad: & \Cedula \\[0.6cm]
+Lugar y fecha: & Quito, \Fecha \\
+\end{tabular}
+\clearpage
+
+% ================================================ ACLARACION PARA PUBLICACION
+\section*{Aclaración para publicación}
+\textbf{Nota:} El presente trabajo, en su totalidad o cualquiera de sus partes, no debe ser considerado como una publicación, incluso a pesar de estar disponible sin restricciones a través de un repositorio institucional. Esta declaración se alinea con las prácticas y recomendaciones presentadas por el Committee on Publication Ethics COPE descritas por Barbour et al. (2017) Discussion document on best practice for issues around theses publishing, disponible en \url{http://bit.ly/COPETheses}.
+
+\begin{otherlanguage}{english}
+\section*{Unpublished document}
+\textbf{Note:} The following capstone project is available through Universidad San Francisco de Quito USFQ institutional repository. Nonetheless, this project -- in whole or in part -- should not be considered a publication. This statement follows the recommendations presented by the Committee on Publication Ethics COPE described by Barbour et al. (2017) Discussion document on best practice for issues around theses publishing available on \url{http://bit.ly/COPETheses}.
+\end{otherlanguage}
+\clearpage
+
+% ============================================================ AGRADECIMIENTOS
+\input{agradecimientos}
+\clearpage
+
+% ==================================================================== RESUMEN
+\section*{Resumen}
+La mayoría de las mamografías públicas que incluyen contornos de masas trazados por expertos son películas digitalizadas, mientras que los hospitales adquieren hoy imágenes digitales de campo completo; por esta diferencia, los modelos de detección y segmentación entrenados con película pierden precisión en mamografías digitales. Este trabajo explora hasta qué punto las cajas delimitadoras de una base de datos digital, que solo marcan el rectángulo que contiene cada masa, pueden cerrar esa brecha cuando se usan de dos maneras: directamente, para entrenar el detector, y a través de las pseudomáscaras que el modelo Segment Anything (SAM) dibuja dentro de ellas, para entrenar el segmentador. En la Fase~1, cuatro detectores Faster R-CNN, cuya red troncal EfficientNet-B5 fue preentrenada con mamografías, se entrenan con cajas de película y cajas digitales; sus puntuaciones se calibran, sus cajas se fusionan y se conservan las que superan el umbral correspondiente a un falso positivo por imagen. En la Fase~2, cuatro redes U-Net entrenadas con distintas semillas aleatorias sobre contornos de película y sobre las pseudomáscaras de SAM delinean cada masa, y sus predicciones se promedian. Cada componente se eligió con datos de validación en comparaciones documentadas. Cada fase se evaluó por separado, y el sistema completo de extremo a extremo, frente a una cascada de referencia entrenada principalmente con película, con un protocolo entre bases de datos cuyos conjuntos de prueba se mantuvieron reservados y se abrieron una sola vez, después de registrar el análisis: CBIS-DDSM, de película, y TOMPEI-CMMD, CDD-CESM e INbreast, tres bases digitales que nunca se usaron para entrenar. En las 745 masas de prueba de TOMPEI-CMMD, la Fase~1 elevó la sensibilidad a un falso positivo por imagen de 0,817 a 0,905; la Fase~2 elevó en 0,030 el coeficiente de Dice condicionado a la detección cuando ambos segmentadores recibieron las mismas cajas; y el Dice de extremo a extremo, que cuenta como cero las masas no detectadas, aumentó de 0,594 a 0,707, mientras que el percentil 95 de la distancia de Hausdorff (HD95) entre contornos bajó de 98,7 a 74,7 píxeles en las masas encontradas por ambos sistemas. El Dice de extremo a extremo también aumentó en 0,056 en CDD-CESM y en INbreast, con todos los intervalos de confianza por encima de cero y dentro de los rangos registrados de antemano. En película, la diferencia fue de \menos0,009 [\menos0,027; +0,009], por lo que no pudo demostrarse la no inferioridad con un margen de 0,02. Por lo tanto, las cajas delimitadoras digitales bastan para adaptar a la mamografía digital la mayor parte de una cascada entrenada con película, sin contornos digitales trazados por expertos. El código que acompaña este trabajo permite, a quien tenga acceso a las bases de datos públicas, volver a entrenar el sistema completo y evaluarlo con los mismos programas usados en este documento; un reentrenamiento desde cero reprodujo su comportamiento en validación, con diferencias en el Dice de extremo a extremo de 0,007 o menos en las cuatro bases.
+
+\noindent\textbf{Palabras clave:} cáncer de mama, mamografía, detección de masas, segmentación de masas, cambio de dominio, validación entre bases de datos, Segment Anything, pseudoetiquetas
+\clearpage
+
+% =================================================================== ABSTRACT
+\begin{otherlanguage}{english}
+\section*{Abstract}
+Most public mammograms with expert mass contours are digitised films, whereas hospitals now acquire full-field digital images; because of this difference, detection and segmentation models trained on film lose accuracy on digital mammograms. This work explores how far bounding boxes from a digital database, which only mark the rectangle that contains each mass, can close that gap when they are used in two ways: directly, to train the detector, and through the pseudo-masks that the Segment Anything Model (SAM) draws inside them, to train the segmenter. In Phase~1, four Faster R-CNN detectors, whose EfficientNet-B5 backbone was pretrained on mammograms, are trained on film and digital boxes; their scores are calibrated, their boxes are fused, and the boxes above the threshold that corresponds to one false positive per image are kept. In Phase~2, four U-Nets trained with different random seeds on film contours and on the SAM pseudo-masks outline each mass, and their predictions are averaged. Every component was chosen on validation data in documented comparisons. Each phase was evaluated on its own, and the whole system end to end, against a reference cascade trained mostly on film, under a cross-dataset protocol whose test sets were held out and opened only once, after the analysis had been registered: CBIS-DDSM, on film, and TOMPEI-CMMD, CDD-CESM, and INbreast, three digital databases never used for training. On the 745 test masses of TOMPEI-CMMD, Phase~1 raised the sensitivity at one false positive per image from 0.817 to 0.905; Phase~2 raised the Dice coefficient conditioned on detection by 0.030 when both segmenters received the same boxes; and the end-to-end Dice score, which counts missed masses as zero, increased from 0.594 to 0.707, while the 95th percentile Hausdorff distance (HD95) between contours decreased from 98.7 to 74.7 pixels on the masses found by both systems. The end-to-end Dice score also increased by 0.056 on CDD-CESM and on INbreast, with all confidence intervals above zero and within the ranges registered in advance. On film, the difference was $-$0.009 [$-$0.027, +0.009], so non-inferiority within a margin of 0.02 could not be demonstrated. Digital bounding boxes are therefore enough to adapt most of a film-trained cascade to digital mammography without any digital contour drawn by experts. The accompanying code allows anyone with access to the public databases to retrain the whole system and evaluate it with the same programs used in this work; a retraining from scratch reproduced its behaviour on validation data, with end-to-end Dice differences of 0.007 or less on the four databases.
+
+\noindent\textbf{Key words:} breast cancer, mammography, mass detection, mass segmentation, domain shift, cross-dataset validation, Segment Anything, pseudo-labels
+\end{otherlanguage}
+\clearpage
+
+% ============================================================ TABLA E INDICES
+{\onehalfspacing
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\listoffigures
+\clearpage}
+
+% ===================================================================== CUERPO
+\input{capitulos/introduccion}
+\input{capitulos/trabajos_relacionados}
+\input{capitulos/metodos}
+\input{capitulos/resultados}
+\input{capitulos/conclusiones}
+
+% =============================================================== REFERENCIAS
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Referencias bibliográficas}
+% Estilo USFQAPAREFERENCIAS de la plantilla: interlineado sencillo, 12 pt despues
+% de cada referencia y sangria francesa de 1,25 cm.
+{\singlespacing
+\setlength{\bibhang}{1.25cm}
+\setlength{\bibitemsep}{12pt}
+\printbibliography[title={Referencias bibliográficas}]}
+
+% ===================================================================== ANEXOS
+\clearpage
+\input{capitulos/anexo}
+
+\end{document}

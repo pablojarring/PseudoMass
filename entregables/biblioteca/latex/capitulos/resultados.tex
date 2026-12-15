@@ -1,0 +1,214 @@
+% ============================================================================
+% RESULTADOS Y DISCUSION (traduccion de Results and Discussion)
+% ============================================================================
+\section{Resultados y discusión}
+\label{sec:results}
+
+Los conjuntos de prueba se evaluaron una sola vez, el 21 y 22 de noviembre de 2026, después de registrar el sistema, los umbrales, el análisis principal, el margen de no inferioridad y los resultados esperados. Salvo que se indique lo contrario, todas las cifras de esta sección provienen de esos conjuntos de prueba: 378 masas de CBIS-DDSM (película, el dominio de entrenamiento), 745 de TOMPEI-CMMD, 176 de CDD-CESM y 83 de INbreast (bases digitales que nunca se usaron para entrenar). Los resultados de validación aparecen solo para explicar las decisiones de diseño y para comprobar si la prueba las confirmó. En todas las comparaciones, la cascada de referencia descrita en el apartado \secref{sec:referencia} es la línea base. Los resultados se presentan fase por fase y luego para el sistema completo.
+
+% Fuente: exp064_e4_saml/test/tabla.md e inbreast/test/tabla.md (regla "propio"; abiertos el 21-22/11/2026).
+\begin{sidewaystable}
+\centering
+\small
+\caption[Fase 1: la detección evaluada por sí sola en los conjuntos de prueba]{Fase~1: la detección evaluada por sí sola en los conjuntos de prueba, cascada de referencia $\rightarrow$ sistema propuesto. Una masa se considera encontrada con IoU~$\geq$~0,1 salvo que se indique otra cosa. Entre corchetes, el intervalo del 95\,\% del sistema propuesto, calculado por paciente. En negrita, los resultados de TOMPEI-CMMD, la base externa más grande, que se comentan en el texto.}
+\label{tab:det}
+\setlength{\tabcolsep}{2pt}
+\ajustar{\begin{tabular}{lcccc}
+\hline
+Métrica & CBIS-DDSM (película) & TOMPEI-CMMD & CDD-CESM & INbreast \\
+ & 378 masas & 745 masas & 176 masas & 83 masas \\ \hline
+Sensibilidad a 0,75 FP/imagen & 0,831 $\rightarrow$ 0,823 [0,779; 0,864] & 0,756 $\rightarrow$ \textbf{0,874} [0,849; 0,900] & 0,670 $\rightarrow$ 0,750 [0,676; 0,823] & 0,988 $\rightarrow$ 1,000 [1,000; 1,000] \\
+Sensibilidad a 1 FP/imagen & 0,862 $\rightarrow$ 0,852 [0,814; 0,888] & 0,817 $\rightarrow$ \textbf{0,905} [0,883; 0,927] & 0,705 $\rightarrow$ 0,767 [0,693; 0,848] & 0,988 $\rightarrow$ 1,000 [1,000; 1,000] \\
+Sensibilidad a 1 FP/imagen, IoU~$\geq$~0,5 & 0,775 $\rightarrow$ 0,759 [0,711; 0,809] & 0,572 $\rightarrow$ \textbf{0,760} [0,728; 0,791] & 0,574 $\rightarrow$ 0,676 [0,594; 0,766] & 0,904 $\rightarrow$ 0,940 [0,882; 1,000] \\
+Área FROC, 0--1 FP/imagen & 0,736 $\rightarrow$ 0,726 [0,684; 0,769] & 0,599 $\rightarrow$ \textbf{0,770} [0,744; 0,795] & 0,587 $\rightarrow$ 0,649 [0,576; 0,733] & 0,902 $\rightarrow$ 0,939 [0,907; 0,968] \\
+mAP50 & 0,677 $\rightarrow$ 0,661 & 0,316 $\rightarrow$ 0,537 & 0,385 $\rightarrow$ 0,481 & 0,733 $\rightarrow$ 0,809 \\
+mAP50-95 & 0,308 $\rightarrow$ 0,300 & 0,144 $\rightarrow$ 0,241 & 0,164 $\rightarrow$ 0,226 & 0,379 $\rightarrow$ 0,456 \\
+\hline
+\end{tabular}}
+\end{sidewaystable}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{images/froc_test.png}
+\caption[Fase 1: curvas FROC en los conjuntos de prueba]{Fase~1: curvas FROC en los conjuntos de prueba, cascada de referencia frente al sistema propuesto. Cada curva muestra qué proporción de las masas se encuentra (eje vertical) cuando se aceptan más o menos falsos positivos por imagen (eje horizontal). Una masa cuenta como encontrada cuando una caja se superpone a ella con IoU~$\geq$~0,1. La línea punteada marca el punto de operación de 1 FP/imagen, y la banda sombreada es el rango sobre el que se calcula el área FROC.}
+\label{fig:froc}
+\end{figure}
+
+\subsection{Fase 1: detección}
+\label{sec:res_deteccion}
+En el conjunto de prueba de película (Tabla~\ref{tab:det}), la fase de detección propuesta quedó ligeramente por debajo de la cascada de referencia, con una sensibilidad de 0,852 frente a 0,862 a 1 FP/imagen y un área FROC de 0,726 frente a 0,736; los intervalos se superponen ampliamente. En las bases digitales no vistas, la mejora fue sustancial. En TOMPEI-CMMD, el sistema propuesto detectó el 90,5\,\% de las 745 masas a 1 FP/imagen, frente al 81,7\,\% de la cascada de referencia [0,787; 0,845], y el área FROC aumentó de 0,599 [0,566; 0,630] a 0,770; los intervalos de los dos sistemas no se superponen. Con la IoU más estricta de 0,5, la sensibilidad aumentó de 0,572 a 0,760, de modo que las cajas propuestas no solo son más frecuentes, sino que también están mejor ubicadas. En CDD-CESM, la sensibilidad a 1 FP/imagen aumentó de 0,705 a 0,767 y la mAP50, de 0,385 a 0,481; en INbreast, el sistema propuesto encontró las 83 masas en el punto de operación, frente a 82 de la cascada de referencia, y el área FROC aumentó de 0,902 a 0,939. Como muestra la Figura~\ref{fig:froc}, la ganancia en las bases digitales se mantiene en todo el rango de operación y es mayor con pocos falsos positivos, mientras que en película las dos curvas se superponen.
+
+Estos resultados concuerdan con la razón que motivó la Fase~1. Un detector entrenado principalmente con película aprende cómo se ve una masa frente a la textura, el contraste y el ruido de la película digitalizada. En una mamografía digital, la misma masa se ve distinta, de modo que el detector todavía propone una caja a su alrededor, pero con una puntuación más baja, a menudo inferior a la de algunas cajas falsas. Esa masa solo aparece cuando se aceptan muchas falsas alarmas, y por eso la curva de la cascada de referencia en TOMPEI-CMMD sube lentamente y solo se acerca a la curva propuesta entre 2 y 4 FP/imagen. El propio desplazamiento de las puntuaciones se ve en los umbrales: el umbral que da un falso positivo por imagen en la validación de CBIS-DDSM produce 1,36 FP/imagen para la cascada de referencia y 1,68 FP/imagen para el sistema propuesto en el conjunto de prueba de TOMPEI-CMMD, de modo que las puntuaciones de ambos sistemas cambian de la película a lo digital, y solo un detector que ha aprendido de muchas masas digitales las coloca por encima de las cajas falsas. Por tanto, entrenar con cajas digitales mejora el orden de las candidatas más que el conjunto de candidatas, y la mejora se concentra donde el orden importa más: con pocos falsos positivos. En película, los detectores propuestos pierden un poco de sensibilidad. Esto se atribuye a dos hechos: la mitad de sus imágenes de entrenamiento son digitales, de modo que la película constituye solo la mitad de lo que aprenden, y la cascada de referencia es un conjunto de doce detectores que se seleccionó precisamente por su rendimiento en CBIS-DDSM.
+
+\subsection{Comparación con los detectores de referencia y tamaño del conjunto}
+\label{sec:yolo}
+% Fuente: exp048_ultra_digital/tabla_ultra.json (YOLO11, RT-DETR) y exp041_factores_digital/tabla.csv (Faster R-CNN);
+% sensibilidad a 1 FP/img, acierto por centro, umbral de cada base. Validacion.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{images/baselines_test.png}
+\caption[Comparación con los métodos de referencia]{Comparación con los métodos de referencia. (a, b) Fase~1 durante el desarrollo (conjuntos de validación): sensibilidad a 1 FP/imagen (acierto por centro) de los 74 detectores comparados durante el desarrollo, 66 Faster R-CNN y 8 YOLOv11 o RT-DETR, agrupados por familia y coloreados según si VinDr-Mammo se usó en el entrenamiento; las estrellas marcan los cuatro detectores del sistema propuesto. (c, d) Fase~2 evaluada por sí sola en los conjuntos de prueba: el segmentador de referencia y el propuesto reciben las mismas cajas, (c) las de la Fase~1 propuesta, en las masas que esta encuentra, y (d) la caja anotada. Sobre cada par se muestran la diferencia pareada y su intervalo del 95\,\%, calculado por paciente.}
+\label{fig:baselines}
+\end{figure}
+
+La familia de detectores se eligió durante el desarrollo, con los conjuntos de validación. La Figura~\ref{fig:baselines}a--b compara los 74 detectores descritos en el apartado \secref{sec:selection}. Como MassSeg-Framework se basa en YOLOv11 \parencite{Zambrano2026}, también se entrenaron detectores YOLOv11-L, YOLOv11-X y RT-DETR-X con los mismos datos de CBIS-DDSM y VinDr-Mammo. A 1 FP/imagen en la validación de CBIS-DDSM, los detectores YOLOv11 alcanzaron sensibilidades entre 0,713 y 0,733 y RT-DETR-X llegó a 0,802, mientras que los seis detectores Faster R-CNN con red troncal de Mammo-CLIP entrenados con VinDr-Mammo alcanzaron entre 0,837 y 0,876. En TOMPEI-CMMD, los detectores YOLOv11 alcanzaron entre 0,669 y 0,716, frente a 0,875 a 0,897 de Faster R-CNN. La figura muestra también que añadir VinDr-Mammo eleva la sensibilidad en TOMPEI-CMMD en todas las familias, en 0,198 en promedio para los detectores de Ultralytics, de modo que el efecto de las cajas digitales no depende de la arquitectura. Por estas razones, el sistema final usa solo detectores Faster R-CNN con la red troncal de Mammo-CLIP.
+
+% Fuente: exp057_prueba_unica_saml/{val,test}/tabla.md y exp059_inbreast/{val,test}/tabla.md (diez detectores, mismo segmentador c_saml);
+% exp064_e4_saml/{val,test} (cuatro); tiempos y parametros: exp064_e4_saml/huella.json.
+\begin{table}[!htbp]
+\centering
+\small
+\caption[Diez frente a cuatro detectores en los conjuntos de validación y de prueba]{Diez frente a cuatro detectores (con el mismo segmentador) en los conjuntos de validación y de prueba. Sensibilidad a 1 FP/imagen (IoU~$\geq$~0,1) y Dice de extremo a extremo. Tiempo de detección por mamografía en una GPU H200.}
+\label{tab:ens}
+\setlength{\tabcolsep}{4pt}
+\ajustar{\begin{tabular}{llcccc}
+\hline
+ & & \multicolumn{2}{c}{Validación} & \multicolumn{2}{c}{Prueba} \\
+Base & Métrica & 10 det. & 4 det. & 10 det. & 4 det. \\ \hline
+CBIS-DDSM & Sensibilidad & 0,871 & 0,876 & 0,852 & 0,852 \\
+ & Dice de extremo a extremo & 0,688 & 0,696 & 0,686 & 0,684 \\
+TOMPEI-CMMD & Sensibilidad & 0,903 & 0,887 & 0,911 & 0,905 \\
+ & Dice de extremo a extremo & 0,713 & 0,707 & 0,713 & 0,707 \\
+CDD-CESM & Sensibilidad & 0,881 & 0,881 & 0,773 & 0,767 \\
+ & Dice de extremo a extremo & 0,615 & 0,623 & 0,581 & 0,578 \\
+INbreast & Sensibilidad & 0,969 & 0,969 & 1,000 & 1,000 \\
+ & Dice de extremo a extremo & 0,840 & 0,839 & 0,878 & 0,861 \\ \hline
+\multicolumn{2}{l}{Parámetros de los detectores (millones)} & 448 & 179 & 448 & 179 \\
+\multicolumn{2}{l}{Tiempo de detección por mamografía} & 0,46 s & 0,19 s & 0,46 s & 0,19 s \\
+\hline
+\end{tabular}}
+\end{table}
+
+La fase de detección se construyó primero como un conjunto de diez detectores Faster R-CNN, todos los miembros entrenados con VinDr-Mammo disponibles en ese momento, y se redujo a cuatro por razones de costo computacional antes de evaluar la versión de cuatro detectores. La Tabla~\ref{tab:ens} compara ambas versiones. Las diferencias son pequeñas: en los conjuntos de validación fueron en ambos sentidos, y en los conjuntos de prueba los diez detectores fueron iguales o ligeramente mejores, por un máximo de 0,007 de sensibilidad y 0,017 de Dice de extremo a extremo, esta última en las 83 masas de INbreast. Los seis detectores adicionales, por tanto, aportan poca precisión, mientras multiplican por 2,4 el tiempo de detección y elevan el número de parámetros de los detectores de 179 a 448 millones. Además, los cuatro detectores se eligieron entre detectores que nunca se habían ejecutado sobre un conjunto de prueba (véase el apartado \secref{sec:selection}).
+
+% Fuente: exp064_e4_saml/dice_condicionado_test.json (scripts/documento/e3_dice_condicionado.py --rol test).
+\begin{sidewaystable}
+\centering
+\small
+\caption[Fase 2: la segmentación evaluada por sí sola en los conjuntos de prueba]{Fase~2: la segmentación evaluada por sí sola en los conjuntos de prueba. Ambos segmentadores reciben las mismas cajas: a la izquierda, las cajas de la Fase~1 propuesta, en las masas que esta encuentra (Dice condicionado a la detección); a la derecha, la caja anotada. Segmentador de referencia $\rightarrow$ segmentador propuesto, con la diferencia pareada y su intervalo del 95\,\%, calculado por paciente. En la primera columna, entre paréntesis, las masas encontradas por la Fase~1 propuesta y el total de masas. En negrita, las mejoras con las cajas de la Fase~1 cuyo intervalo no incluye el cero.}
+\label{tab:seg}
+\setlength{\tabcolsep}{3.5pt}
+\ajustar{\begin{tabular}{lccccc}
+\hline
+ & \multicolumn{3}{c}{Mismas cajas de la Fase~1 (condicionado a la detección)} & & Caja anotada \\
+Base (masas) & Dice & Diferencia de Dice & Diferencia de HD95 (px) & & Dice (diferencia) \\ \hline
+CBIS-DDSM (317 / 378) & 0,813 $\rightarrow$ 0,816 & +0,003 [\menos0,003; +0,010] & +0,4 [\menos1,2; +2,1] & & 0,838 $\rightarrow$ 0,827 (\menos0,011 [\menos0,018; \menos0,004]) \\
+TOMPEI-CMMD (680 / 745) & 0,744 $\rightarrow$ 0,774 & \textbf{+0,030} [+0,025; +0,036] & \textbf{\menos4,2} [\menos5,8; \menos2,5] & & 0,789 $\rightarrow$ 0,816 (+0,026 [+0,021; +0,032]) \\
+CDD-CESM (141 / 176) & 0,709 $\rightarrow$ 0,722 & +0,013 [\menos0,001; +0,029] & \menos2,1 [\menos6,8; +1,7] & & 0,717 $\rightarrow$ 0,686 (\menos0,031 [\menos0,054; \menos0,010]) \\
+INbreast (83 / 83) & 0,832 $\rightarrow$ 0,861 & \textbf{+0,029} [+0,015; +0,045] & \menos2,7 [\menos6,7; +1,3] & & 0,877 $\rightarrow$ 0,897 (+0,021 [+0,010; +0,032]) \\
+\hline
+\end{tabular}}
+\end{sidewaystable}
+
+\subsection{Fase 2: segmentación}
+\label{sec:res_segmentacion}
+La Tabla~\ref{tab:seg} evalúa la segmentación por sí sola en los conjuntos de prueba, dando a ambos segmentadores exactamente las mismas cajas. Con las cajas de la Fase~1 propuesta, que es el escenario realista, el segmentador propuesto igualó al de referencia en película (+0,003) y mejoró el Dice condicionado a la detección en 0,030 en TOMPEI-CMMD y en 0,029 en INbreast, con intervalos por encima de cero; en CDD-CESM la ganancia fue menor (+0,013) y su intervalo toca el cero. En TOMPEI-CMMD, el HD95 bajó 4,2 píxeles, de 80,1 a 76,0.
+
+Con la caja anotada, el segmentador propuesto mejoró en TOMPEI-CMMD (+0,026) y en INbreast (+0,021), y perdió en película (\menos0,011) y en CDD-CESM (\menos0,031). Tres observaciones explican este patrón. Primero, el segmentador de referencia se entrenó solo con las máscaras de CBIS-DDSM, que fueron producidas por un algoritmo, de modo que cuando recibe la caja exacta de CBIS-DDSM reproduce muy bien ese estilo particular de anotación; en el segmentador propuesto, en cambio, parte del conjunto de entrenamiento está formada por pseudomáscaras digitales con otro estilo. Segundo, en CDD-CESM los contornos anotados son formas redondeadas trazadas a mano, de modo que el Dice con la caja exacta premia más las máscaras redondas que los bordes precisos (véanse las limitaciones más adelante). Tercero, el segmentador propuesto se entrenó con escalas de ventana aleatorias y con máscaras de SAM dibujadas dentro de cajas exactas, lo que lo hace más tolerante a las cajas imprecisas de un detector; por eso le va mejor con cajas detectadas que con cajas anotadas en CDD-CESM. Como el sistema siempre trabaja con cajas detectadas, la comparación condicionada es la que refleja su comportamiento en la práctica; la comparación con la caja anotada se reporta para que el costo en película quede a la vista. Estos resultados de prueba reproducen el patrón observado en validación (véase el apartado \secref{sec:selection}), con una ganancia menor en CDD-CESM.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption[Reparto de la ganancia de Dice de extremo a extremo entre las dos fases]{Reparto de la ganancia de Dice de extremo a extremo en los conjuntos de prueba entre la Fase~1 (detector) y la Fase~2 (segmentador), con intervalos del 95\,\% calculados por paciente.}
+\label{tab:split}
+\setlength{\tabcolsep}{6pt}
+\ajustar{\begin{tabular}{lccc}
+\hline
+Base & Fase~1 & Fase~2 & Total \\ \hline
+CBIS-DDSM & \menos0,012 & +0,002 & \menos0,009 \\
+ & [\menos0,028; +0,005] & [\menos0,003; +0,008] & [\menos0,027; +0,009] \\
+TOMPEI-CMMD & +0,086 & +0,028 & +0,113 \\
+ & [+0,071; +0,101] & [+0,023; +0,033] & [+0,097; +0,130] \\
+CDD-CESM & +0,046 & +0,010 & +0,056 \\
+ & [+0,020; +0,071] & [\menos0,001; +0,024] & [+0,027; +0,086] \\
+INbreast & +0,026 & +0,029 & +0,056 \\
+ & [+0,011; +0,043] & [+0,015; +0,045] & [+0,035; +0,078] \\
+\hline
+\end{tabular}}
+\end{table}
+
+\subsection{Contribución de cada fase al sistema completo}
+\label{sec:contribucion}
+Para cuantificar cuánto aporta cada fase al resultado final, el detector propuesto también se combinó con el segmentador de referencia (Tabla~\ref{tab:split}). Así, la diferencia entre la cascada de referencia y esta combinación mide el aporte de la Fase~1, y la diferencia entre esta combinación y el sistema propuesto mide el aporte de la Fase~2. En TOMPEI-CMMD, aproximadamente tres cuartas partes de la mejora de extremo a extremo provinieron de la Fase~1 (+0,086) y una cuarta parte de la Fase~2 (+0,028); en CDD-CESM, la ganancia provino sobre todo de la Fase~1, y en INbreast se repartió por igual, como era de esperar en una base en la que ambos detectores ya encuentran casi todas las masas. La Fase~1 contribuye de dos maneras: encuentra más masas y sus cajas están mejor ubicadas. Con el mismo segmentador de referencia, el Dice de las masas encontradas en TOMPEI-CMMD fue de 0,703 con las cajas de la cascada de referencia y de 0,744 con las cajas propuestas. En película, la pequeña pérdida del sistema completo proviene de la Fase~1 (\menos0,012), no del segmentador. Los intervalos de la ganancia de la Fase~2 tienen en cuenta el muestreo de pacientes, pero no la variación entre entrenamientos; las cuatro semillas del segmentador dieron valores de Dice de extremo a extremo a no más de 0,010 entre sí en TOMPEI-CMMD.
+
+% Fuente: exp064_e4_saml/test/tabla.md (filas "igual regla" y "registrada"); predicciones: docs/protocolo_prueba.md seccion 9.6 (commit c318f10).
+\begin{sidewaystable}
+\centering
+\small
+\caption[Sistema completo en los conjuntos de prueba]{Sistema completo en los conjuntos de prueba, cascada de referencia $\rightarrow$ sistema propuesto: Dice de extremo a extremo (masa no detectada = 0) con la diferencia pareada y su intervalo de confianza (IC) del 95\,\%, calculado por paciente, comparado con el resultado registrado antes de abrir los conjuntos de prueba, y HD95 (en píxeles de la ventana de 512~$\times$~512) de las masas encontradas por ambos sistemas. En negrita, las reducciones de HD95 cuyo intervalo no incluye el cero (véase el texto).}
+\label{tab:pred}
+\setlength{\tabcolsep}{4pt}
+\ajustar{\begin{tabular}{lccccl}
+\hline
+Base & Dice de extremo a extremo & Diferencia [IC del 95\,\%] & Expectativa registrada & Resultado & HD95, halladas por ambos (px) \\ \hline
+CBIS-DDSM (película) & 0,693 $\rightarrow$ 0,684 & \menos0,009 [\menos0,027; +0,009] & no inferior ($\delta = 0{,}02$) & no concluyente & 46,6 $\rightarrow$ 46,7 \\
+TOMPEI-CMMD & 0,594 $\rightarrow$ 0,707 & +0,113 [+0,097; +0,130] & de +0,05 a +0,13 & confirmado & 98,7 $\rightarrow$ \textbf{74,7} \\
+CDD-CESM & 0,522 $\rightarrow$ 0,578 & +0,056 [+0,027; +0,086] & de +0,02 a +0,10 & confirmado & 113,1 $\rightarrow$ \textbf{100,5} \\
+INbreast & 0,805 $\rightarrow$ 0,861 & +0,056 [+0,035; +0,078] & de 0 a +0,07 & confirmado & 59,7 $\rightarrow$ \textbf{46,6} \\
+\hline
+\end{tabular}}
+\end{sidewaystable}
+
+\subsection{Sistema completo y validación entre bases de datos}
+\label{sec:res_sistema}
+La Tabla~\ref{tab:pred} y la Figura~\ref{fig:cross} (abajo) resumen la evaluación entre bases de datos con el Dice de extremo a extremo, que combina ambas fases. En las tres bases digitales no vistas, la cascada de referencia alcanzó 0,594 en TOMPEI-CMMD, 0,522 en CDD-CESM y 0,805 en INbreast, mientras que el sistema propuesto alcanzó 0,707, 0,578 y 0,861. Las diferencias pareadas fueron +0,113 [+0,097; +0,130], +0,056 [+0,027; +0,086] y +0,056 [+0,035; +0,078]; los tres intervalos están por encima de cero y los tres valores caen dentro de los rangos registrados antes de abrir los conjuntos de prueba. La ganancia en TOMPEI-CMMD, la base que guió parte del diseño, fue casi idéntica a su valor de validación (+0,115); en CDD-CESM fue algo menor que en validación (+0,067), e INbreast, que nunca influyó en ninguna decisión, mostró una ganancia mayor que en validación (+0,034).
+
+El tamaño y el origen de la ganancia difieren entre bases, y esas diferencias se explican por las características de cada base. TOMPEI-CMMD muestra la mayor ganancia porque es donde más pierde la cascada de referencia: en el punto de operación deja sin detectar casi una de cada cinco masas (18,3\,\%), la fase de detección propuesta reduce esa proporción a la mitad (9,5\,\%) y sus cajas están mejor ubicadas, de modo que tres cuartas partes de la ganancia provienen de la detección. CDD-CESM muestra una ganancia menor por tres razones: sus imágenes de baja energía provienen de adquisiciones espectrales con contraste en equipos GE y Hologic, una apariencia distinta tanto de CBIS-DDSM como de VinDr-Mammo, cuyas imágenes son mayoritariamente de equipos Siemens y Planmed; sus contornos son formas redondeadas trazadas a mano, que limitan cuánto puede elevar el Dice un mejor borde; y sus 176 masas provienen de solo 50 pacientes, por lo que sus intervalos son amplios. INbreast es el caso opuesto en la detección, ya que ambos sistemas encuentran casi todas las masas, de modo que su ganancia proviene del contorno, con una contribución de la Fase~2 igual a la de la Fase~1. Sus imágenes se adquirieron con un equipo Siemens, el fabricante de la mayoría de las imágenes de VinDr-Mammo, y sus contornos detallados, trazados y validados por especialistas, premian un borde preciso.
+
+Los contornos del sistema completo también se volvieron más precisos en las bases digitales. Sobre las masas encontradas por ambos sistemas, el HD95 bajó 24,0 [20,1; 27,8] píxeles en TOMPEI-CMMD, de 98,7 a 74,7, es decir, de aproximadamente 0,39 a 0,29 del lado de la caja; 12,6 [5,7; 21,9] píxeles en CDD-CESM; y 13,1 [7,6; 19,0] píxeles en INbreast, mientras que en película no cambió (+0,0 [\menos2,2; +1,9]). La mayor parte de esta reducción proviene de las cajas mejor ubicadas de la Fase~1: con las mismas cajas, el segmentador por sí solo redujo el HD95 en solo 4,2 píxeles en TOMPEI-CMMD (Tabla~\ref{tab:seg}). Cuando la caja está más cerca de la masa real, la ventana que reciben las U-Net está mejor centrada y escalada, y el borde que trazan se acerca más al contorno del experto. Con el umbral de CBIS-DDSM trasladado sin cambios a todas las bases, las diferencias fueron \menos0,009, +0,112, +0,072 y +0,056, de modo que la conclusión no depende de fijar el umbral con las etiquetas de cada base.
+
+En película, la diferencia fue de \menos0,009 [\menos0,027; +0,009]. El criterio registrado exigía que el límite inferior del intervalo quedara por encima de \menos0,02 para afirmar la no inferioridad; como llegó a \menos0,027, la no inferioridad no pudo demostrarse, aunque tampoco se mostró una pérdida mayor que 0,02. El resultado es, por tanto, no concluyente: en el dominio de entrenamiento, el sistema propuesto es equivalente a la cascada de referencia dentro de unos 0,03 de Dice, y no puede descartarse una pequeña pérdida. La Tabla~\ref{tab:split} la atribuye a la Fase~1, lo que concuerda con la sensibilidad ligeramente menor en película de la Tabla~\ref{tab:det}. La versión de diez detectores, cuyos resultados esperados también se habían registrado, mostró el mismo patrón (\menos0,008 [\menos0,025; +0,010] en película, y +0,119, +0,059 y +0,073 en las bases digitales), y cumplió sus expectativas registradas para TOMPEI-CMMD y CDD-CESM.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{images/differences.png}
+\caption[Casos de validación en los que los dos sistemas difieren]{Casos de validación (no de prueba) en los que los dos sistemas difieren, elegidos con una regla fija. Fila superior: cascada de referencia; fila inferior: sistema propuesto. (a--c) Tres masas de TOMPEI-CMMD encontradas por el sistema propuesto y no detectadas por la cascada de referencia, sorteadas entre las imágenes con una sola masa. (d--f) La masa encontrada por ambos sistemas cuya diferencia pareada de Dice está más cerca de la mediana de su base. Bajo cada panel, el Dice y el HD95 de esa masa. Verde: anotación del experto (caja y contorno discontinuo); rojo: caja detectada; amarillo: máscara predicha.}
+\label{fig:diff}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{images/qualitative.png}
+\caption[Cascada de referencia y sistema propuesto en seis imágenes de validación]{Cascada de referencia (arriba) y sistema propuesto (abajo) en seis imágenes de validación (no de prueba) elegidas con una regla fija: para cada base, una masa encontrada y una masa no detectada por el sistema propuesto, sorteadas entre las imágenes con una sola masa. Bajo cada panel, el Dice de esa masa. Los colores son los de la Figura~\ref{fig:diff}.}
+\label{fig:qualitative}
+\end{figure}
+
+\subsection{Resultados cualitativos}
+\label{sec:cualitativos}
+La Figura~\ref{fig:diff} muestra, sobre imágenes de validación, en qué difieren los dos sistemas. En los tres casos de TOMPEI-CMMD (a--c), la cascada de referencia no produjo ninguna caja por encima de su umbral, mientras que el sistema propuesto encontró la masa y la delineó con un Dice entre 0,43 y 0,94. El caso (b) muestra un resultado más débil: la caja detectada es más grande que la masa y está desplazada hacia un lado, de modo que el contorno predicho se extiende hacia el tejido adyacente (Dice de 0,43, HD95 de 115 píxeles). En los casos medianos (d--f), las diferencias son pequeñas en película (e) y mayores en las imágenes digitales (d, f), donde el contorno propuesto sigue más de cerca la anotación del experto. La Figura~\ref{fig:qualitative}, elegida con otra regla aleatoria, muestra que cuando ambos sistemas encuentran la masa (a--c) sus contornos son similares, y que las masas que el sistema propuesto no detecta (d--f) tampoco las detecta la cascada de referencia; en los tres casos, la masa es difícil de distinguir del tejido circundante a esta escala. La mayor parte del error restante, por tanto, está en la Fase~1 y en masas de baja visibilidad.
+
+\subsection{Huella computacional}
+\label{sec:footprint}
+% Fuente: exp064_e4_saml/huella.json (scripts/documento/e3_huella.py; 30 imagenes de TOMPEI val_ext, H200, bf16; CPU 8 hilos fp32);
+% reajuste de cajas: docs/historico/n4_huella_ev10.md; MassSeg: Zambrano et al. 2026, Tabla 3.
+\begin{table}[!htbp]
+\centering
+\small
+\caption[Huella computacional del sistema propuesto]{Huella computacional del sistema propuesto (GPU NVIDIA H200 con precisión numérica bf16, de 16 bits; CPU con 8 hilos y precisión fp32, de 32 bits). GFLOPs: miles de millones de operaciones de punto flotante por pasada de una vista por la red. No se incluye el paso de ajuste de cajas (véase el texto).}
+\label{tab:footprint}
+\setlength{\tabcolsep}{6pt}
+\ajustar{\begin{tabular}{lcc}
+\hline
+ & Fase~1 (detección) & Fase~2 (segmentación) \\ \hline
+Modelo & 4 Faster R-CNN & 4 U-Net \\
+Parámetros por modelo (millones) & 44,8 & 31,2 \\
+GFLOPs por vista & 313 (1536~$\times$~1282) & 46,2 (512~$\times$~512) \\
+Vistas por entrada & 2 & 3 \\
+Tiempo en GPU & 0,19 s por mamografía & 0,14 s por masa \\
+Tiempo en CPU & 26,9 s por mamografía & 2,3 s por masa \\
+Memoria máxima en GPU & \multicolumn{2}{c}{2,8 GB} \\
+Tiempo de entrenamiento & 4 $\times$ 67 min & 4 $\times$ 26--33 min \\
+\hline
+\end{tabular}}
+\end{table}
+
+La Tabla~\ref{tab:footprint} resume los requisitos de hardware. Las vistas por entrada son las versiones de la imagen que procesa cada modelo: la original y la volteada en la Fase~1, y la original y las dos volteadas en la Fase~2. En una sola GPU H200, la Fase~1 tarda 0,19 s por mamografía y la Fase~2, 0,14 s por masa detectada, de modo que una mamografía con una masa se procesa en unos 0,33 s, con una memoria máxima de 2,8 GB. Estos tiempos cubren solo las redes. El paso de ajuste de cajas de la Fase~1 se cronometró por separado, en la versión de diez detectores: tomó una mediana de 0,98 s por mamografía, de los cuales solo 0,05 s fueron tiempo de red y el resto se dedicó a leer y recortar la imagen, un costo que una implementación optimizada eliminaría en su mayor parte. El tiempo de detección crece linealmente con el número de detectores, que es la principal razón para conservar cuatro en lugar de diez (Tabla~\ref{tab:ens}). En una CPU con ocho hilos, las redes tardan unos 29 s por mamografía, lo que es aceptable para una lectura diferida, pero no para un uso interactivo. El entrenamiento toma unas 4,5 horas de GPU para los detectores, 2 horas para los segmentadores y menos de 10 minutos para generar las pseudomáscaras de SAM. El sistema es considerablemente más pesado que MassSeg-Framework, cuyo detector YOLOv11-nano tiene 2,6 millones de parámetros y 3,3 GFLOPs a 640~$\times$~640 píxeles \parencite{Zambrano2026}. Este costo permite la mayor resolución de entrada y la mayor sensibilidad de Faster R-CNN que muestra la Figura~\ref{fig:baselines}, y se mantiene dentro de la capacidad de una sola GPU de estación de trabajo.
+
+\subsection{Comparación con otros trabajos}
+\label{sec:otros}
+Ningún trabajo publicado usa las mismas imágenes de prueba, de modo que estas comparaciones solo indican un orden de magnitud. \textcite{Garrucho2022} detectaron el 76,5\,\% de las masas a 0,75 FP/imagen en una base digital externa con el mismo criterio de acierto, mientras que el sistema propuesto detectó el 87,4\,\%, el 75,0\,\% y el 100\,\% en los tres conjuntos de prueba digitales externos. \textcite{Agarwal2020} necesitaron un ajuste fino con imágenes del fabricante de destino para alcanzar 0,91 a 1,69 FP/imagen, mientras que el sistema propuesto alcanzó 0,905 a 1 FP/imagen en TOMPEI-CMMD sin ninguna imagen de destino en el entrenamiento. MassSeg-Framework reportó un Dice de 0,721 en INbreast y de 0,700 en CBIS-DDSM, en cada caso después de entrenar con esa base y con su propia partición \parencite{Zambrano2026}; el sistema propuesto alcanzó un Dice de extremo a extremo de 0,861 en el conjunto de prueba de INbreast sin usar ninguna imagen de INbreast para entrenar, y de 0,684 en el conjunto de prueba oficial de CBIS-DDSM. En TOMPEI-CMMD, \textcite{Vicentini2026} reportaron un Dice medio de 0,87 para un Mask R-CNN desarrollado con imágenes de esa base y de CSAW-CC; el sistema propuesto, que nunca vio TOMPEI-CMMD durante el entrenamiento, alcanzó 0,774 condicionado a la detección y 0,816 con la caja anotada. Los valores de Dice reportados sobre recortes de la lesión anotada \parencite{Baccouche2021} miden una tarea más fácil que el Dice de extremo a extremo que se usa aquí, porque no incluyen el error del detector ni las masas no detectadas.
+
+\subsection{Limitaciones}
+\label{sec:limitaciones}
+Este trabajo tiene varias limitaciones. Primero, parte del diseño, en particular la receta de la Fase~2 y la decisión de añadir cajas digitales, se guió por el conjunto de validación de TOMPEI-CMMD y, en menor medida, por el de CDD-CESM; los conjuntos de prueba de ambas bases estaban separados por paciente de sus conjuntos de validación y confirmaron las ganancias de validación, pero provienen de las mismas fuentes. INbreast, que se evaluó solo después de congelar el sistema, es la comprobación más independiente. Segundo, la no inferioridad en película no se demostró, y no puede descartarse una pequeña pérdida en el dominio de entrenamiento. Tercero, el umbral de cada base se fija con sus propias etiquetas de validación, aunque el umbral de CBIS-DDSM trasladado sin cambios lleva a las mismas conclusiones. Cuarto, CDD-CESM e INbreast son pequeñas (176 y 83 masas de prueba), por lo que sus intervalos son amplios. Quinto, TOMPEI-CMMD comparte un fabricante de equipos de adquisición con VinDr-Mammo, de modo que debe describirse como una base distinta y no como un fabricante distinto; CDD-CESM, adquirida con equipos GE y Hologic, es la única base externa con un equipo claramente diferente. Sexto, las bases fueron anotadas por equipos distintos con estilos distintos, lo que limita el Dice que cualquier modelo puede alcanzar en cada una. CDD-CESM es el caso extremo: sus contornos son formas redondeadas trazadas a mano, y la elipse inscrita en la caja anotada ya alcanza un Dice de 0,818 en su conjunto de validación, por encima de ambos segmentadores, de modo que esta base es informativa para la detección, pero débil para juzgar la calidad del contorno. Séptimo, las pseudomáscaras de SAM se filtraron con una regla simple, pero no se revisaron una por una. Octavo, el criterio de acierto de IoU~$\geq$~0,1 es indulgente; con IoU~$\geq$~0,5 las sensibilidades bajan (Tabla~\ref{tab:det}), y el Dice de extremo a extremo bajaría en consecuencia. Noveno, el conjunto de prueba de CBIS-DDSM no es ciego para la cascada de referencia, cuyo resultado sobre él se había medido en una etapa anterior del proyecto, y dos de los doce detectores de la cascada de referencia se habían entrenado con cajas de VinDr-Mammo, de modo que la cascada de referencia no es un sistema puramente de película. Por último, una pregunta natural es por qué el segmentador no se entrenó con contornos digitales reales: las bases digitales que los tienen son precisamente los conjuntos de evaluación externa, y usarlas para entrenar eliminaría la evaluación entre bases de datos. Un diseño que deje fuera una base distinta en cada ronda, entrenando con las demás, lo permitiría y queda como trabajo futuro.

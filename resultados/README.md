@@ -13,6 +13,7 @@ pesos ni GPU.
 | Estudios de diseño | las demás carpetas de `experiments/` (cuál es cuál: `docs/reproducir.md`, sección 8) |
 | Umbrales y `sha256` de los pesos congelados antes de la prueba | `estado/congelado_e4*.json` |
 | Origen de cada archivo y `sha256` del original | `origen.csv` |
+| Reentrenamiento desde cero del 12/12/2026 (anexo de la tesis; `docs/reproducir.md`, sección 5): cifras de cada modelo, tablas de validación, comparación con la tesis y ensayo general de `evaluar_prueba.sh` | `reentrenamiento/` (con su propio `origen.csv`; lo escribe `reunir_resultados.py --reentrenamiento`) |
 
 En los `.npz`, los identificadores de paciente son números correlativos y solo se guardan las falsas alarmas de mayor puntuación (10
 por imagen; la curva FROC del documento llega a 4). Ninguna de las dos cosas cambia las cifras.

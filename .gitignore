@@ -39,3 +39,8 @@ venv/
 # --- sistema -----------------------------------------------------------
 .DS_Store
 Thumbs.db
+
+# Tesis en formato de biblioteca: el PDF compilado y las salidas de las figuras en espanol no van en git
+entregables/biblioteca/*.pdf
+entregables/biblioteca/figuras_es/salida/
+entregables/biblioteca/figuras_es/*.log

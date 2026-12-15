@@ -8,6 +8,7 @@ sola masa digital a mano.
 Tesis de pregrado de **Pablo Jarrín**, Ingeniería en Ciencias de la Computación, Universidad San Francisco de Quito
 (USFQ), 2026. Tutor: Noel Pérez Pérez. El documento final está en
 [`entregables/final/latex/main.pdf`](entregables/final/latex/main.pdf) (la versión anterior, la del entregable 3, está en la etiqueta `v1.0-tesis`).
+La versión en español para la biblioteca de la USFQ, con las mismas cifras, tiene sus fuentes en [`entregables/biblioteca/`](entregables/biblioteca/README.md).
 
 ## El sistema
 
@@ -54,7 +55,12 @@ scripts/sistema/entrenar.sh            # detectores, pseudo-máscaras y U-Net (7
 scripts/linea_base/entrenar.sh         # la línea base (18 h)
 scripts/sistema/predecir_val.sh        # predicciones en las cuatro bases
 scripts/sistema/e4_saml_val.sh         # evaluación en validación
+scripts/sistema/evaluar_prueba.sh congelar|ensayo|prueba   # congelar, ensayar y evaluar una vez en prueba
 ```
+
+Ningún entrenamiento lee una partición de prueba. Un sistema reentrenado da cifras cercanas a las del documento, no idénticas
+(el entrenamiento en GPU no es determinista); el reentrenamiento del 12/12/2026 quedó a 0,007 o menos del Dice de validación de
+cada base (`resultados/reentrenamiento/`).
 
 El entorno, la descarga de cada base y de dónde sale cada tabla y figura están en
 [`docs/reproducir.md`](docs/reproducir.md). Los estudios que justifican cada decisión de diseño se lanzan con `scripts/estudios/ablaciones.sh`, y
@@ -76,7 +82,7 @@ src/pseudomass/         el paquete
 └── descartados/          métodos que se probaron y no se adoptaron (ver su README.md)
 configs/experiments/    un YAML por entrenamiento, elegido o no (catálogo en docs/experimentos.md); los 4 detectores finales están en exp042_det_digital/
 scripts/
-├── sistema/              preparar datos, entrenar, evaluar y la apertura de la prueba
+├── sistema/              preparar datos, entrenar, evaluar, la apertura de la prueba y la prueba de un sistema reentrenado
 ├── linea_base/           entrenar la línea base
 ├── estudios/             ablaciones.sh, un estudio por palabra
 ├── documento/            tablas, figuras, auditorías y el verificador de cifras
@@ -85,6 +91,7 @@ resultados/             resultados por masa, en validación y prueba, que sostie
 tests/                  pruebas (pytest)
 docs/                   métodos, resultados, protocolo de la prueba y guía de reproducción; `historico/` son notas de trabajo
 entregables/final/      el documento final (LaTeX y PDF)
+entregables/biblioteca/ la tesis en español, formato de la biblioteca de la USFQ (LaTeX; el PDF no va en git)
 ```
 
 `main` contiene el código que reproduce el documento final y, aparte, en `src/pseudomass/descartados/`, los métodos que se

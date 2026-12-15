@@ -1,0 +1,37 @@
+{
+ "nombre": "saml_s2",
+ "spec": {
+  "name": "saml_s2",
+  "arch": "Unet",
+  "encoder": "efficientnet-b5",
+  "weights": "mammo_clip_b5"
+ },
+ "aug": "escala",
+ "semilla": 2,
+ "epochs": 60,
+ "k": [
+  0.72,
+  1.39
+ ],
+ "fuente": "hd",
+ "pesos": "detector:/home/pdjarrin/ProyectoIntegrador/REPRODUCCION/outputs/experiments/exp042_vd_top3_s4/faster_rcnn_r50_fpn/best.pt",
+ "congelar": 4,
+ "p_atenuar": 0.0,
+ "alfa_min": 0.3,
+ "sigma_textura": 0.0,
+ "p_trasplante": 0.0,
+ "modo_trasplante": "aditivo",
+ "p_negativo": 0.0,
+ "mejor_epoca": 26,
+ "extra": "/home/pdjarrin/ProyectoIntegrador/REPRODUCCION/outputs/experiments/exp054_pseudo_sam/saml/extra_sam.npz",
+ "val": {
+  "val_dice_k0.8": 0.8178696605119301,
+  "val_dice_k1": 0.8177199752446241,
+  "val_dice_k1.25": 0.8063090964590125,
+  "val_sel": 0.8139662440718555
+ },
+ "n_train": 2061,
+ "n_val": 202,
+ "minutos": 34.7,
+ "prueba": "no leida"
+}

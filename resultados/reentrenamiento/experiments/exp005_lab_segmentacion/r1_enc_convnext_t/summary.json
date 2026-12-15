@@ -1,0 +1,22 @@
+{
+  "name": "r1_enc_convnext_t",
+  "spec": {
+    "name": "r1_enc_convnext_t",
+    "arch": "Unet",
+    "encoder": "tu-convnext_tiny"
+  },
+  "seed": 20260922,
+  "epochs": 60,
+  "train_minutes": 44.9,
+  "best_epoch": 46,
+  "parameters_millions": 31.93,
+  "val_dice": 0.8407,
+  "val_dice_median": 0.8684,
+  "val_iou": 0.737,
+  "val_dice_shifted": 0.8406,
+  "val_hd95": 33.68,
+  "val_bf1": 0.2932,
+  "val_bf1_main": 0.2932,
+  "val_dice_below_0.5": 0.0149,
+  "prueba": "no leida"
+}

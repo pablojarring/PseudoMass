@@ -52,8 +52,11 @@ def git_head() -> str:
     return subprocess.run(["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parent, capture_output=True, text=True).stdout.strip()
 
 
-def archivos_congelados(out: Path) -> dict[str, Path]:
-    """Todo lo que define a los dos sistemas: pesos, parametros del campeon y umbrales / Platt fijados en validacion."""
+def archivos_congelados(out: Path, detectores: list[str] = E_V10) -> dict[str, Path]:
+    """Todo lo que define a los dos sistemas: pesos, parametros del campeon y umbrales / Platt fijados en validacion.
+
+    `detectores`: los de la prueba unica de la tesis son los diez de E_V10 (superconjunto de E_4); `prueba_reentrenada.py`
+    congela solo los cuatro de E_4 de un sistema reentrenado."""
     from pseudomass.evaluacion import cascada_val as C
     from pseudomass.deteccion import factores_digital as F
     from pseudomass.evaluacion import campeon as E
@@ -61,7 +64,7 @@ def archivos_congelados(out: Path) -> dict[str, Path]:
 
     a: dict[str, Path] = {}
     en_disco = {d["nombre"]: d for d in F.detectores_en_disco()}
-    for n in E_V10:
+    for n in detectores:
         a[f"ev10/{n}/best.pt"], a[f"ev10/{n}/config"] = Path(en_disco[n]["pesos"]), Path(en_disco[n]["cfg"])
     for s in SEG:
         a[f"{CONJUNTO}/{s}/best.pt"] = EXP / "exp054_pseudo_sam" / s / "best.pt"

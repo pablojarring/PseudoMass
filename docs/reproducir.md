@@ -8,8 +8,9 @@ Hay tres niveles, de menos a más costoso:
 | **B. El sistema** | De las bases públicas al sistema entrenado y evaluado en validación | Las bases (450 GB) y una GPU | unas 8 h de GPU (18 h más con la línea base) |
 | **C. Las decisiones de diseño** | Los estudios que justifican cada parte del método | Lo de B | de 0 a 71 h de GPU por estudio |
 
-La **prueba** no se repite. Se abrió una sola vez, el 21-22/11/2026, con el sistema ya congelado (sección 7). Sus resultados por
-masa están en `resultados/`, y con ellos el nivel A recalcula todas las tablas de prueba.
+La **prueba de la tesis** no se repite. Se abrió una sola vez, el 21-22/11/2026, con el sistema ya congelado (sección 7.1). Sus
+resultados por masa están en `resultados/`, y con ellos el nivel A recalcula todas las tablas de prueba. Un sistema **reentrenado**
+sí se puede evaluar en prueba, una vez y con el mismo protocolo (sección 7.2). Ningún entrenamiento lee una partición de prueba.
 
 ## 1. Las cifras (nivel A)
 
@@ -106,7 +107,9 @@ segmenta. Dos de los Faster R-CNN (`exp017_g2_05_5a29ab1d` y `exp022_top3_s2`) e
 otros diez detectores y la U-Net, solo con CBIS-DDSM. Son unas 18 horas de GPU.
 
 La evaluación del sistema necesita las salidas de la línea base, porque las dos se miden sobre las mismas masas. Al repetir la
-fusión solo con validación, los miembros, los pesos y las 188 predicciones salen idénticos a los congelados en octubre.
+fusión solo con validación, los miembros, los pesos y las 188 predicciones salen idénticos a los congelados en octubre. Esa fusión
+no lee la prueba de CBIS-DDSM: la predice `evaluar_prueba.sh prueba` (sección 7.2) con los mismos miembros, y comprueba que la
+fusión repetida elige lo mismo y da las mismas predicciones de validación.
 
 ## 5. Evaluar en validación
 
@@ -116,8 +119,8 @@ scripts/sistema/e4_saml_val.sh           # sistema propuesto y línea base; escr
 cat outputs/experiments/exp064_e4_saml/val/tabla.md outputs/experiments/exp064_e4_saml/inbreast/val/tabla.md
 ```
 
-Al reentrenar con la misma semilla, las pseudo-máscaras de SAM salen idénticas y la U-Net ConvNeXt-T repite sus métricas. Los
-detectores y las U-Net finales no: sus pesos cambian un poco en cada entrenamiento, y con ellos las cifras. El 12/12/2026 se volvió a
+Al reentrenar con la misma semilla, las 945 pseudo-máscaras de SAM y la U-Net ConvNeXt-T (pesos e historial de entrenamiento)
+salen idénticas byte a byte. Los detectores y las U-Net finales no: sus pesos cambian un poco en cada entrenamiento, y con ellos las cifras. El 12/12/2026 se volvió a
 entrenar el sistema completo desde cero. Estas son sus cifras en validación:
 
 | Modelo (validación de CBIS-DDSM) | Métrica | Tesis | Reentrenado |
@@ -139,8 +142,17 @@ entrenar el sistema completo desde cero. Estas son sus cifras en validación:
 El Dice es el de la detección con mayor puntuación, con cero en las masas no halladas; el umbral es el de cada base, y el intervalo, del
 95 %. La «ventaja» es la fila `registrada` de `tabla.md` (línea base con el umbral de CBIS-DDSM). El documento usa la fila
 `igual regla (propio)`, con el umbral de cada base para los dos sistemas: solo cambia en TOMPEI-CMMD (+0,115 en la tesis). Como la
-línea base no cambia, la diferencia del reentrenamiento en esa fila es la misma que la del Dice del sistema propuesto. La línea base no se volvió a entrenar, salvo la U-Net que reajusta sus cajas: con los detectores originales, sus cifras salen
-idénticas en las cuatro bases.
+línea base no cambia, la diferencia del reentrenamiento en esa fila es la misma que la del Dice del sistema propuesto. La línea
+base no se volvió a entrenar, salvo la U-Net que reajusta sus cajas (que salió idéntica): con los detectores originales, sus cifras
+salen idénticas en las cuatro bases.
+
+Las dos tablas de arriba salen de las salidas del reentrenamiento, que se guardan en `resultados/reentrenamiento/` con su
+`origen.csv` y la comparación con la tesis (`comparacion_val.md`):
+
+```bash
+python -m pseudomass.evaluacion.prueba_reentrenada comparar --rol val --b outputs/experiments/exp064_e4_saml
+python scripts/documento/reunir_resultados.py --reentrenamiento outputs/experiments
+```
 
 Para obtener las cifras exactas del documento hacen falta los pesos originales, que no están en el repositorio. Su `sha256` está en
 `resultados/estado/`.
@@ -158,6 +170,8 @@ predicciones; y `diez` va antes de `umbral`, `sin_vindr` y `calibracion`, que pa
 
 ## 7. La prueba
 
+### 7.1 La prueba de la tesis
+
 Se congelaron los pesos, los umbrales y la calibración de cada detector (`resultados/estado/congelado_e4*.json`, con el `sha256` de
 cada archivo) y se registraron los resultados esperados ([`protocolo_prueba.md`](protocolo_prueba.md), sección 9). Después,
 `scripts/sistema/apertura_prueba.sh` leyó la prueba una vez. El guion está aquí para que se vea qué se hizo, no para repetirlo: exige
@@ -170,9 +184,36 @@ source scripts/entorno.sh
 $PY -m pseudomass.evaluacion.prueba_unica verificar --out $E/exp064_e4_saml --seg saml --congelado $ESTADO/congelado_e4.json
 ```
 
+### 7.2 Evaluar en prueba un sistema reentrenado
+
+Los modelos aprenden solo de las particiones de entrenamiento; la época, los umbrales y la calibración se eligen en validación. La
+prueba entra al final, una vez, con todo congelado. `scripts/sistema/evaluar_prueba.sh` hace con los pesos reentrenados lo mismo
+que hizo la tesis con los suyos:
+
+```bash
+scripts/sistema/evaluar_prueba.sh congelar   # después de e4_saml_val.sh
+scripts/sistema/evaluar_prueba.sh ensayo     # ensayo general en validación (no lee la prueba), unos 55 min
+# quien evalúa crea a mano el archivo de desbloqueo, una vez congelado y ensayado:
+touch "$(python -c 'from pseudomass import rutas; print(rutas.estado())')/PRUEBA_DESBLOQUEADA"
+scripts/sistema/evaluar_prueba.sh prueba     # una sola vez, unas 3 h con una GPU
+```
+
+| Paso | Qué hace |
+|---|---|
+| `congelar` | guarda el `sha256` de los pesos (los 4 detectores de E_4, las 4 U-Net, la U-Net que reajusta las cajas y los 12 miembros de la línea base) y de los JSON de validación con umbrales y Platt, y los parámetros y las predicciones de validación de la fusión de la línea base, en `estado/congelado_reentrenado.json`. No sobrescribe uno que ya exista |
+| `ensayo` | repite las cuatro cascadas en validación con `--congelado`: los umbrales y Platt recalculados deben ser los congelados y la tabla debe salir igual (`exp064_e4_saml/ensayo/comparacion_val.md`) |
+| `prueba` | sin el archivo de desbloqueo, o si `exp064_e4_saml/test` ya existe, se detiene. Comprueba el congelado; predice la prueba con la línea base (en CBIS-DDSM repite la fusión y vuelve a comprobar que elige lo mismo) y con E_4, en las cuatro bases; evalúa las cuatro cascadas con los umbrales y Platt congelados; separa las fases (`e3_dice_condicionado.py`) y escribe `test/comparacion_documento.md`, la prueba de la tesis al lado de la propia |
+
+El código está en `src/pseudomass/evaluacion/prueba_reentrenada.py`. Como el entrenamiento no es determinista bit a bit, las cifras
+de prueba de un sistema reentrenado serán cercanas a las del documento, no idénticas; en validación, el reentrenamiento del
+12/12/2026 se quedó a 0,007 o menos en el Dice de cada base (sección 5). Ese reentrenamiento no se evaluó en prueba, para no volver a
+abrirla después de la evaluación única de la tesis; con él sí se comprobaron `congelar`, las negativas y el `ensayo` (sección 9).
+
 ## 8. De dónde sale cada cifra
 
 Las salidas son carpetas de `outputs/experiments/`. Su copia reducida está en `resultados/experiments/` con el mismo nombre.
+La tesis en formato de biblioteca, en español (`entregables/biblioteca/`), numera igual: Tabla 1-9 = Tabla I-IX y Figura 1-7 =
+Fig. 1-7. Sus cifras se comparan con las del documento en inglés con `entregables/biblioteca/verificar_cifras.py`.
 
 | En el documento | Guion | Salida |
 |---|---|---|
@@ -202,6 +243,11 @@ Las salidas son carpetas de `outputs/experiments/`. Su copia reducida está en `
 | Tamaño de la ventana | `ablaciones.sh ventana` | `exp054_pseudo_sam/eval4_ev10/evaluar_seg.json` |
 | Techo con contornos digitales reales | `ablaciones.sh techo` | `exp052_techo_digital/techo.json` |
 | Validación cruzada del umbral | `ablaciones.sh umbral` | `exp068_n5_cv_regla_b/n5.json` |
+| Los 74 detectores comparados en validación (Fig. 2 y 5; tesis de biblioteca, apartado de selección) | `ablaciones.sh detectores` (los 66 Faster R-CNN y los 2 entrenados solo con VinDr-Mammo que son punto de partida de 5 recetas) y `ablaciones.sh ultralytics` (los 8 de Ultralytics) | `exp041_factores_digital/tabla.csv`, `exp048_ultra_digital/tabla_ultra.json`; cada receta en [`experimentos.md`](experimentos.md) |
+| Cuántos detectores, también en CDD-CESM | `ablaciones.sh tamano` | `exp048_ultra_digital/cesm/p4_subconjuntos.json` |
+| Por qué cuatro U-Net: dispersión entre semillas | `e4_saml_val.sh` | `exp064_e4_saml/val/tabla.json`, clave `semillas_sam_propio` |
+| Reentrenamiento desde cero (anexo) | `scripts/sistema/entrenar.sh`, `e4_saml_val.sh`, `reunir_resultados.py --reentrenamiento` | `resultados/reentrenamiento/` |
+| Prueba de un sistema reentrenado | `scripts/sistema/evaluar_prueba.sh` | `exp064_e4_saml/test/comparacion_documento.md` |
 | Comparaciones hechas en validación externa | `scripts/estudios/n3_inventario_comparaciones.py` | `docs/historico/n3_comparaciones_val_ext.csv` |
 | Solapes entre particiones y casi duplicados | `scripts/documento/e3_auditoria_{fuga,duplicados_test}.py` | `exp064_e4_saml/auditoria_*.json` |
 
@@ -235,10 +281,12 @@ Ejecutado el 12/12/2026 con el código de este repositorio, en una carpeta apart
 | Estudio `diez`, completo | `exp057` y `exp059` en validación: tablas idénticas |
 | Estudio `ultralytics`, sin repetir los entrenamientos | `tabla_ultra.json` idéntico |
 | Estudio `calibracion`, desde las salidas regeneradas | `calibracion.json` idéntico |
-| Los demás estudios (`tamano`, `dominio`, `codificador`, `sam`, `pseudomascaras`, `ventana`, `techo`, `sin_vindr`) | ejecución completa en curso al 13/12 |
+| Los demás estudios (`tamano`, `dominio`, `codificador`, `sam`, `pseudomascaras`, `ventana`, `techo`, `sin_vindr`, `unetpp`), con copias de los pesos (13-14/12) | todos terminan bien. Idénticos: `p4_subconjuntos.json` (CBIS-DDSM, TOMPEI-CMMD y CDD-CESM), `conjuntos.json`, `apuestas_dominio`, `codificador`, `sam_control.json`, `pseudo_sam.json`, la elipse, `techo.json`, `n5.json` y los `summary.json` de `exp005`. En `eval4_ev10` y `eval6b_ev10`, las 315 y 711 cifras de los modelos comunes son idénticas; los archivos difieren en campos nuevos (`detector`, `rol`, `congelado`), en un campo `umbral` antiguo y, en `eval4_ev10`, en 15 modelos de otro experimento que guardaba la copia de la tesis. `n7.json` (sin VinDr-Mammo, no citado en el documento) cambia en la quinta cifra decimal en CDD-CESM. `conjuntos_v10.json` y `exp005/summary.csv` no se regeneran: solo los usa `docs/resultados_tesis.md` |
 | Pesos congelados del sistema | los `sha256` coinciden |
 | Reentrenar desde cero el sistema: 4 detectores, 945 pseudo-máscaras, 4 U-Net y la U-Net ConvNeXt-T | pseudo-máscaras idénticas; el Dice en validación cambia entre −0,007 y +0,005 (sección 5) |
 | Línea base con sus detectores originales, en validación | cifras idénticas en las cuatro bases |
+| `evaluar_prueba.sh` sobre el reentrenamiento del 12/12 (14/12, con `estado` vacío) | `congelar`: 33 archivos, todos del reentrenamiento; `verificar` coincide; un segundo `congelar` se niega (código 5) y `prueba` sin desbloqueo también (código 2); `ensayo`: las ocho corridas dicen `ENSAYO congelado COINCIDE` y la tabla sale idéntica a la de validación (`resultados/reentrenamiento/experiments/exp064_e4_saml/ensayo/comparacion_val.md`), 56 min. La orden `prueba` no se ejecutó |
+| `ablaciones.sh ultralytics`, con la orden que faltaba para `conjuntos.json` (14/12) | `conjuntos.json` idéntico |
 
 ## Más detalle
 

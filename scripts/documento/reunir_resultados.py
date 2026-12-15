@@ -8,9 +8,13 @@ imagenes, pesos ni GPU. No evalua nada: solo lee salidas que ya existen.
 - De las falsas alarmas se guardan las de mayor puntuacion (10 por imagen); la FROC del documento llega a 4 por imagen.
 
     python scripts/documento/reunir_resultados.py            # escribe resultados/ y resultados/origen.csv
+    python scripts/documento/reunir_resultados.py --reentrenamiento <carpeta experiments de un reentrenamiento>
+        # solo escribe resultados/reentrenamiento/: las cifras en validacion del sistema reentrenado desde cero (12/12/2026),
+        # su comparacion con las de la tesis y el ensayo general de `evaluar_prueba.sh ensayo`, con su propio origen.csv
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import shutil
@@ -35,6 +39,7 @@ SUELTOS = [
     "exp048_ultra_digital/tabla_ultra.json",
     "exp048_ultra_digital/conjuntos.json",
     "exp048_ultra_digital/p4_subconjuntos.json",
+    "exp048_ultra_digital/cesm/p4_subconjuntos.json",
     "exp050_codificador/eval4_ev10/incertidumbre_ev4_in.json",
     "exp051_sam_control/sam_control.json",
     "exp052_techo_digital/techo.json",
@@ -56,6 +61,21 @@ SUELTOS = [
     *(f"{e}/{r}/tabla.{x}" for e in ("exp057_prueba_unica_saml", "exp059_inbreast", "exp064_e4_saml", "exp064_e4_saml/inbreast")
       for r in ("val", "test") for x in ("json", "md")),
 ]
+
+
+# Reentrenamiento desde cero (docs/reproducir.md, seccion 5; anexo de la tesis): lo que se copia de su carpeta de experimentos
+REENTRENAMIENTO = [
+    *(f"exp042_vd_{n[10:]}/faster_rcnn_r50_fpn/summary.json" for n in DETECTORES),
+    *(f"exp054_pseudo_sam/saml_s{i}/summary.json" for i in (1, 2, 3, 4)),
+    "exp005_lab_segmentacion/r1_enc_convnext_t/summary.json",
+    "exp054_pseudo_sam/saml/pseudo_sam.json",
+    *(f"exp064_e4_saml/{r}/tabla.{x}" for r in ("val", "inbreast/val") for x in ("json", "md")),
+    "exp064_e4_saml/ensayo/comparacion_val.md",
+    *(f"exp064_e4_saml/ensayo/{r}/tabla.{x}" for r in ("val", "inbreast/val") for x in ("json", "md")),
+]
+# no se copian: se anota su sha256 junto al de la tesis (pseudo-mascaras de SAM y U-Net ConvNeXt-T que reajusta las cajas de la
+# linea base, reentrenada el 12/12/2026)
+IDENTICOS = ["exp054_pseudo_sam/saml/extra_sam.npz", "exp005_lab_segmentacion/r1_enc_convnext_t/best.pt"]
 
 
 def sha(ruta: Path) -> str:
@@ -126,5 +146,39 @@ def main() -> None:
     print(f"{len(filas)} archivos, {total / 1e6:.1f} MB en {DESTINO}")
 
 
+def reentrenamiento(carpeta: Path) -> None:
+    """Copia a `resultados/reentrenamiento/` las cifras de un reentrenamiento y las compara con las de la tesis."""
+    from pseudomass.evaluacion import prueba_reentrenada as PR
+
+    destino_raiz, exp, filas = DESTINO / "reentrenamiento", rutas.experimentos(), []
+    for s in REENTRENAMIENTO:
+        origen, destino = carpeta / s, destino_raiz / "experiments" / s
+        if not origen.exists():
+            print(f"falta {s}")
+            continue
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(origen, destino)
+        filas.append({"archivo": str(destino.relative_to(destino_raiz)), "origen": s, "sha256_origen": sha(origen), "nota": "copia"})
+    for s in IDENTICOS:
+        a, b = sha(exp / s), sha(carpeta / s)
+        filas.append({"archivo": "(no se copia)", "origen": s, "sha256_origen": b,
+                      "nota": f"sha256 en la tesis {a}: {'identico' if a == b else 'DISTINTO'}"})
+    md = PR.comparar(DESTINO / "experiments" / "exp064_e4_saml", carpeta / "exp064_e4_saml", "val", "tesis", "reentrenado")
+    (destino_raiz / "comparacion_val.md").write_text(
+        "# Sistema reentrenado desde cero frente a la tesis, en validacion\n\n"
+        "Generado por `scripts/documento/reunir_resultados.py --reentrenamiento` con "
+        "`pseudomass.evaluacion.prueba_reentrenada.comparar`. Sensibilidad con IoU >= 0,1 a 1 FP/img; Dice de extremo a extremo "
+        "con el umbral de cada base. La linea base conserva sus detectores originales; la U-Net que reajusta sus cajas se reentreno (su sha256, en origen.csv).\n\n" + md + "\n")
+    with open(destino_raiz / "origen.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(filas[0]))
+        w.writeheader()
+        w.writerows(filas)
+    print(md)
+    print(f"{len(filas)} archivos anotados en {destino_raiz}")
+
+
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--reentrenamiento", type=Path, help="carpeta experiments de un reentrenamiento: solo escribe resultados/reentrenamiento/")
+    a = ap.parse_args()
+    reentrenamiento(a.reentrenamiento) if a.reentrenamiento else main()
